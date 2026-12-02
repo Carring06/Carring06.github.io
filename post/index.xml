@@ -7,7 +7,15 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>车度空间Carring</copyright>
-        <lastBuildDate>Tue, 24 Nov 2026 11:38:36 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 27 Nov 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>EMI EMC ESD EMS</title>
+        <link>https://Carring06.github.io/p/emi-emc-esd-ems/</link>
+        <pubDate>Fri, 27 Nov 2026 11:35:29 +0800</pubDate>
+        
+        <guid>https://Carring06.github.io/p/emi-emc-esd-ems/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>AD快捷键设置_个人</title>
         <link>https://Carring06.github.io/p/ad_hotkey/</link>
         <pubDate>Tue, 24 Nov 2026 11:38:36 +0800</pubDate>
@@ -2337,10 +2345,10 @@
         
         <guid>https://Carring06.github.io/p/stackup-design/</guid>
         <description>&lt;p&gt;  Hello，吴先生，距离上次进行总结已经过了&lt;strong&gt;20天&lt;/strong&gt;了。期间的&lt;strong&gt;AD软件学习&lt;/strong&gt;，以及&lt;strong&gt;AD和EasyEDA快捷键章节&lt;/strong&gt;，我都是使用&lt;strong&gt;DeepSeek Harness&lt;/strong&gt;进行辅助完成的，为什么呢？因为我个人觉得，一些属于“&lt;strong&gt;机械&lt;/strong&gt;”的，而且在总结过程中并不会有&lt;strong&gt;新的感悟&lt;/strong&gt;的文章，确实可以交给AI去帮我们实现。而且不得不承认，AI总结的&lt;strong&gt;文章格式&lt;/strong&gt;以及对&lt;strong&gt;MarkDown语法&lt;/strong&gt;的运用，确实比&lt;strong&gt;目前的我&lt;/strong&gt;好太多了，但写的太完美（虽然也没那么完美），也是一种不完美！😆&lt;br&gt;
-  所以呢，对于我&lt;strong&gt;个人&lt;/strong&gt;来说，如果是自己在学习过程中有&lt;strong&gt;新的收获&lt;/strong&gt;时，那么，只有我自己进行博客文章的&lt;strong&gt;亲笔撰写&lt;/strong&gt;，我才会觉得这篇文章&lt;strong&gt;质量好&lt;/strong&gt;（虽然但是&amp;hellip;）！其实一部分原因也是我本人确实喜欢通过&lt;strong&gt;码字与自己整理来记录自己的心得&lt;/strong&gt;，博客文章的&lt;strong&gt;目的&lt;/strong&gt;，也是因为我自己想做一些&lt;strong&gt;学习分享&lt;/strong&gt;，但又&lt;strong&gt;不想&lt;/strong&gt;再继续通过&lt;strong&gt;手写方式&lt;/strong&gt;记录（当然我也会贴图嘿嘿），所以才创建这个网站来整理的，所以&lt;strong&gt;我不能，也不会&lt;/strong&gt;把这个网站的博客撰写全盘交给AI的😉。&lt;br&gt;
+  所以呢，对于我&lt;strong&gt;个人&lt;/strong&gt;来说，如果是自己在学习过程中有&lt;strong&gt;新的收获&lt;/strong&gt;时，那么，只有我自己进行博客文章的&lt;strong&gt;亲笔撰写&lt;/strong&gt;，我才会觉得这篇文章&lt;strong&gt;质量好&lt;/strong&gt;（虽然但是&amp;hellip;）！其实一部分原因也是我本人确实喜欢通过&lt;strong&gt;码字与自己整理来记录自己的心得&lt;/strong&gt;（当然我也会贴图嘿嘿），博客文章的&lt;strong&gt;目的&lt;/strong&gt;，也是因为我自己想做一些&lt;strong&gt;学习分享&lt;/strong&gt;，但又&lt;strong&gt;不想&lt;/strong&gt;再继续通过&lt;strong&gt;手写方式&lt;/strong&gt;记录，所以才创建这个网站来整理的，所以&lt;strong&gt;我不能，也不会&lt;/strong&gt;把这个网站的博客撰写全盘交给AI的😉。&lt;br&gt;
   那么，回到今天的重点——&lt;mark&gt;高多层_叠层设计&lt;/mark&gt;【&lt;strong&gt;偏向高速信号&lt;/strong&gt;】。&lt;/p&gt;
 &lt;h2 id=&#34;材料层压与工艺&#34;&gt;材料层压与工艺
-&lt;/h2&gt;&lt;p&gt;  讨论到&lt;strong&gt;叠层设计&lt;/strong&gt;，很多人都是会立马开展哪个&lt;strong&gt;内层作GND地平面&lt;/strong&gt;，哪个作&lt;strong&gt;PWR电源层&lt;/strong&gt;，但这里，我先来谈谈PCB板子的&lt;strong&gt;材料层压&lt;/strong&gt;与的相关科普。&lt;br&gt;
+&lt;/h2&gt;&lt;p&gt;  讨论到&lt;strong&gt;叠层设计&lt;/strong&gt;，很多人都是会立马开展对哪个&lt;strong&gt;内层作GND地平面&lt;/strong&gt;，哪个作&lt;strong&gt;PWR电源层&lt;/strong&gt;的讨论，但这里，我先来谈谈PCB板子的&lt;strong&gt;材料层压与工艺&lt;/strong&gt;的相关科普。&lt;br&gt;
   首先，要介绍&lt;strong&gt;层压&lt;/strong&gt;，那就需要先介绍两个概念，一是&lt;strong&gt;芯板&lt;/strong&gt;（Core）和&lt;strong&gt;半固化片&lt;/strong&gt;（PP）。&lt;br&gt;
   介于现在的&lt;strong&gt;AI&lt;/strong&gt;实在是方便，这里我就对这两个概念进行简单说明，大家如果实在是&lt;strong&gt;不理解&lt;/strong&gt;，可以自行使用&lt;strong&gt;AI进行查明&lt;/strong&gt;。 &lt;br&gt;
   所谓的&lt;strong&gt;芯板&lt;/strong&gt;（Core），就是在&lt;strong&gt;硬板基材&lt;/strong&gt;（大多数PCB的芯板基材是&lt;strong&gt;FR4&lt;/strong&gt;）的两面进行过&lt;strong&gt;覆铜&lt;/strong&gt;的一种基础板材【已经&lt;strong&gt;完全固化&lt;/strong&gt;】;所谓的&lt;strong&gt;半固化片&lt;/strong&gt;(PP)，就是一种可以将&lt;strong&gt;芯板和铜箔&lt;/strong&gt;进行粘黏的&lt;strong&gt;胶片&lt;/strong&gt;，他是高温下就会融化的，PP（半固化片）一般也是** FR4 体系的树脂**【&lt;strong&gt;预固化&lt;/strong&gt;，加热加压才会融化再固化】。&lt;br&gt;
