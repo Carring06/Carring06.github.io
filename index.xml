@@ -549,8 +549,8 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;Shift+R&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;切换走线模式&lt;/td&gt;
-&lt;td&gt;正交 / 45° / 任意角&lt;/td&gt;
+&lt;td&gt;切换布线模式&lt;/td&gt;
+&lt;td&gt;阻挡/忽略/环绕&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;L&lt;/code&gt;&lt;/td&gt;
