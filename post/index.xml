@@ -7,7 +7,38 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>车度空间Carring</copyright>
-        <lastBuildDate>Fri, 27 Nov 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 04 Dec 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>单片机_一键下载电路</title>
+        <link>https://Carring06.github.io/p/automatic-bootloader-circuit/</link>
+        <pubDate>Fri, 04 Dec 2026 11:35:29 +0800</pubDate>
+        
+        <guid>https://Carring06.github.io/p/automatic-bootloader-circuit/</guid>
+        <description>&lt;p&gt;  今天这篇文章来的挺突然的，其实关于一键下载电路的学习已经过去了一个多月，但是今天突然想来记录一下我自己对于一键下载电路的一些理解与想法，有感而发，那就发发发吧hh。 &lt;br&gt;
+  大家可以点击这个链接跳转视频查看：&lt;a class=&#34;link&#34; href=&#34;https://www.bilibili.com/video/BV1aT436HEFj/?share_source=copy_web&amp;amp;vd_source=06324f16efca218fdaa1fa7d1fd9bcc3&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;STM32最小系统板_一键下载电路&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;  首先要了解一键下载电路的话，那么大家就必须对BootLoader有一些概念。BootLoader中文名称叫做引导加载程序，这一段程序就是单片机上电后最先执行的一段程序（这里仅针对于原厂系统BootLoader，而不是用户BootLoader），这段程序会读取BOOT引脚的电平状态，然后根据不同的电平状态进入不同的模式，如下图：&lt;br&gt;
+&lt;img src=&#34;https://Carring06.github.io/p/automatic-bootloader-circuit/image.png&#34;
+	width=&#34;1241&#34;
+	height=&#34;756&#34;
+	srcset=&#34;https://Carring06.github.io/p/automatic-bootloader-circuit/image_hu6533968135003969190.png 480w, https://Carring06.github.io/p/automatic-bootloader-circuit/image_hu13918028468532242224.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;BOOT模式选择&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;164&#34;
+		data-flex-basis=&#34;393px&#34;
+	
+&gt;&lt;br&gt;
+  这里我进讨论前两种，后一种较为少见，我就暂不对其进行讨论。&lt;br&gt;
+  首先，当BOOT0为低电平0时，单片机会从FLASH启动/执行程序，也就是从&lt;strong&gt;0x08000000&lt;/strong&gt;地址开始执行程序（STM32 大部分型号主 Flash 起始地址就是 &lt;strong&gt;0x08000000&lt;/strong&gt;），在此期间我们可以使用STLINK什么的进行程序烧录。 &lt;br&gt;
+  然后，当BOOT0为高电平1，BOOT1为低电平0时，单片机执行完BootLoader后，识别到此电平状态后，会进入进 ST 芯片自带的 ISP，这个时候就可以串口下载程序。ISP 就是&lt;strong&gt;一段已经写好、固化在芯片内部的代码&lt;/strong&gt;（ST 出厂就烧进去），我们无法擦除或者更改该代码。而当我们下载程序后，就必须将BOOT0切换为低电平0，并且复位或者重新上电，让单片机再一次进入BootLoader模式，然后单片机才会跳转到FLASH执行我们的代码。&lt;br&gt;
+  了解完BootLoader，接下来就来解释一下什么叫一键下载电路。我们知道，如果让我们手动完成BOOT引脚切换以及复位或者重新上电的话，这个过程会比较麻烦，所以此时就出现了一键下载电路（这里以CH340X为例），就好像有个小精灵帮我们完成上述操作——&lt;strong&gt;一键下载电路 = 利用 CH340X 的 RTS、DTR 信号，配合硬件 + 下载软件，自动帮你把 STM32 的 BOOT0、复位脚调到正确时序，不用手动拨开关、按复位，点一下软件就进 ISP 下载&lt;/strong&gt;。&lt;br&gt;
+  那么今天的分享就到这里，更详细的可以去看我开头提到的视频~&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>EMI EMC ESD EMS</title>
         <link>https://Carring06.github.io/p/emi-emc-esd-ems/</link>
         <pubDate>Fri, 27 Nov 2026 11:35:29 +0800</pubDate>
