@@ -44,7 +44,25 @@
         <pubDate>Fri, 27 Nov 2026 11:35:29 +0800</pubDate>
         
         <guid>https://Carring06.github.io/p/emi-emc-esd-ems/</guid>
-        <description></description>
+        <description>&lt;p&gt;  今天想跟大家聊一下关于&lt;strong&gt;EMI、EMC、EMS以及ESD&lt;/strong&gt;的相关话题。&lt;br&gt;
+  先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好多没学。但其实准备期末期间，我应该会抽空看一下&lt;strong&gt;高速电路&lt;/strong&gt;相关的那本书籍，也会继续学一下&lt;strong&gt;哲学&lt;/strong&gt;，因为像&lt;strong&gt;沉淀&lt;/strong&gt;一下自己的&lt;strong&gt;心灵&lt;/strong&gt;。因为自打分手后，内心一直会有一个结，并不是说学哲学就可以解开这个结，但是我确实觉得，哲学可以让我想明白一些事情。然后中间可能会穿插一些&lt;strong&gt;PCB焊接或者绘制&lt;/strong&gt;，又或是开始准备明年电赛代&lt;strong&gt;码的一些基本框架&lt;/strong&gt;等等。但主要应该还是开始对&lt;strong&gt;课内&lt;/strong&gt;进行研究一下吧。然后如果这期间会有什么其他的意外收获，我就回来继续撰写我的博客，但如果没什么特别的，我应该就会暂时不进行撰写了。然后希望在这个期末准备期间，自己的心灵能得到些许释放吧。  &lt;br&gt;
+  这里在穿插三句值得我思考的话语：&lt;mark&gt;儒家说：无所为而为；道家说：无为无不为；佛家说：无心而为&lt;/mark&gt;。&lt;br&gt;
+  &lt;strong&gt;这期间，好好悟一下这三句话吧！&lt;/strong&gt;&lt;br&gt;
+  接下来就回归正题~🫠&lt;/p&gt;
+&lt;h2 id=&#34;emi的基础介绍&#34;&gt;EMI的基础介绍
+&lt;/h2&gt;&lt;p&gt;  &lt;strong&gt;EMI&lt;/strong&gt;，全称叫做：&lt;strong&gt;Electromagnetic Interference&lt;/strong&gt;，中文意思是：&lt;strong&gt;电磁干扰&lt;/strong&gt;，它指的是&lt;strong&gt;设备本体&lt;/strong&gt;（下文统一称作本体）对&lt;strong&gt;外界客体&lt;/strong&gt;（下文统一称作客体）产生的&lt;strong&gt;电磁噪声干扰&lt;/strong&gt;，而且&lt;strong&gt;也指&lt;/strong&gt;对自身&lt;strong&gt;其他电路结构&lt;/strong&gt;进行的电磁干扰。&lt;br&gt;
+  EMI具体可以分为：①&lt;mark&gt;传导骚扰&lt;/mark&gt;；②&lt;mark&gt;辐射骚扰&lt;/mark&gt;；③&lt;mark&gt;谐波电流&lt;/mark&gt;；④&lt;mark&gt;闪烁&lt;/mark&gt;。&lt;/p&gt;
+&lt;h3 id=&#34;传导骚扰conducted-emission&#34;&gt;传导骚扰——&lt;mark&gt;Conducted Emission&lt;/mark&gt;
+&lt;/h3&gt;&lt;p&gt;  &lt;strong&gt;传导骚扰&lt;/strong&gt;，就是&lt;strong&gt;电磁噪声&lt;/strong&gt;沿着&lt;strong&gt;导体&lt;/strong&gt;（电源线或信号线等）&lt;strong&gt;传播&lt;/strong&gt;，进而&lt;strong&gt;干扰&lt;/strong&gt;到&lt;strong&gt;自身设备其他电路结构&lt;/strong&gt;，或者是顺着电线跑到&lt;strong&gt;别的设备&lt;/strong&gt;上进行干扰。&lt;/p&gt;
+&lt;h3 id=&#34;辐射骚扰radiated-emission&#34;&gt;辐射骚扰——&lt;mark&gt;Radiated Emission&lt;/mark&gt;
+&lt;/h3&gt;&lt;p&gt;  &lt;strong&gt;辐射骚扰&lt;/strong&gt;，就是&lt;strong&gt;电磁噪声&lt;/strong&gt;以&lt;strong&gt;电磁波&lt;/strong&gt;的形式在&lt;strong&gt;空间&lt;/strong&gt;（空气）里&lt;strong&gt;传播&lt;/strong&gt;。既可以&lt;strong&gt;辐射隔壁电路板&lt;/strong&gt;，也可以&lt;strong&gt;辐射到远处的设备&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3 id=&#34;谐波电流harmonics&#34;&gt;谐波电流——&lt;mark&gt;Harmonics&lt;/mark&gt;
+&lt;/h3&gt;&lt;p&gt;  首先，要了解&lt;strong&gt;谐波电流&lt;/strong&gt;，那我们先来&lt;strong&gt;理清&lt;/strong&gt;一下什么叫&lt;strong&gt;谐波&lt;/strong&gt;。&lt;br&gt;
+  拿&lt;strong&gt;市电&lt;/strong&gt;举例子，我们知道，国内市电标准是：&lt;strong&gt;220V、50Hz交流电&lt;/strong&gt;，这个&lt;strong&gt;50Hz&lt;/strong&gt;我们就称为&lt;strong&gt;基波&lt;/strong&gt;。当我们将市电直接去&lt;strong&gt;接一些非线性负载&lt;/strong&gt;时。（&lt;strong&gt;非线性负载&lt;/strong&gt;指的是：&lt;mark&gt;加在其两端的电压与通过该负载的电流不成正比&lt;/mark&gt;），比如&lt;strong&gt;AC-DC开关电源，LED驱动&lt;/strong&gt;等，非线性负载&lt;strong&gt;不会&lt;/strong&gt;在整个正弦周期&lt;strong&gt;均匀吸收电流&lt;/strong&gt;，这就导致了&lt;strong&gt;电流波形会发生畸变&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3 id=&#34;闪烁flicker&#34;&gt;闪烁——&lt;mark&gt;Flicker&lt;/mark&gt;
+&lt;/h3&gt;&lt;h2 id=&#34;ems的基础介绍&#34;&gt;EMS的基础介绍
+&lt;/h2&gt;&lt;h2 id=&#34;emc的基础介绍&#34;&gt;EMC的基础介绍
+&lt;/h2&gt;</description>
         </item>
         <item>
         <title>AD快捷键设置_个人</title>

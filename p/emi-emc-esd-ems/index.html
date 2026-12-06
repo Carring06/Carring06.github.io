@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="今天想跟大家聊一下关于EMI、EMC、EMS以及ESD的相关话题。 先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好">
 <title>EMI EMC ESD EMS</title>
 
 <link rel='canonical' href='https://Carring06.github.io/p/emi-emc-esd-ems/'>
 
 <link rel="stylesheet" href="/scss/style.min.922202eb35862f3e303162be1bcbc0eea9db1bb2d77a0a85dbae28420757c6bb.css"><meta property='og:title' content="EMI EMC ESD EMS">
-<meta property='og:description' content="">
+<meta property='og:description' content="今天想跟大家聊一下关于EMI、EMC、EMS以及ESD的相关话题。 先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好">
 <meta property='og:url' content='https://Carring06.github.io/p/emi-emc-esd-ems/'>
 <meta property='og:site_name' content='车度空间'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-27T11:35:29&#43;08:00'/><meta property='article:modified_time' content='2026-11-27T00:00:00&#43;00:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-27T11:35:29&#43;08:00'/><meta property='article:modified_time' content='2026-12-06T00:00:00&#43;00:00'/>
 <meta name="twitter:title" content="EMI EMC ESD EMS">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="今天想跟大家聊一下关于EMI、EMC、EMS以及ESD的相关话题。 先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好">
     <link rel="shortcut icon" href="/favicon.ico" />
 
   
@@ -300,7 +300,47 @@
     </ol>
 </aside>
 
-    
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#emi的基础介绍">EMI的基础介绍</a>
+      <ol>
+        <li><a href="#传导骚扰conducted-emission">传导骚扰——Conducted Emission</a></li>
+        <li><a href="#辐射骚扰radiated-emission">辐射骚扰——Radiated Emission</a></li>
+        <li><a href="#谐波电流harmonics">谐波电流——Harmonics</a></li>
+        <li><a href="#闪烁flicker">闪烁——Flicker</a></li>
+      </ol>
+    </li>
+    <li><a href="#ems的基础介绍">EMS的基础介绍</a></li>
+    <li><a href="#emc的基础介绍">EMC的基础介绍</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
 
             <main class="main full-width">
     <article class="main-article">
@@ -347,12 +387,12 @@
 
 
             <time class="article-time--modified">
-                最后更新于 2026-11-27
+                最后更新于 2026-12-06
             </time>
         </div>
         
         <div>
-            <span class="article-time--words">📝 0 字</span>
+            <span class="article-time--words">📝 922 字</span>
         </div>
         
         <div>
@@ -370,7 +410,25 @@
     <section class="article-content">
     
     
-    
+    <p>  今天想跟大家聊一下关于<strong>EMI、EMC、EMS以及ESD</strong>的相关话题。<br>
+  先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好多没学。但其实准备期末期间，我应该会抽空看一下<strong>高速电路</strong>相关的那本书籍，也会继续学一下<strong>哲学</strong>，因为像<strong>沉淀</strong>一下自己的<strong>心灵</strong>。因为自打分手后，内心一直会有一个结，并不是说学哲学就可以解开这个结，但是我确实觉得，哲学可以让我想明白一些事情。然后中间可能会穿插一些<strong>PCB焊接或者绘制</strong>，又或是开始准备明年电赛代<strong>码的一些基本框架</strong>等等。但主要应该还是开始对<strong>课内</strong>进行研究一下吧。然后如果这期间会有什么其他的意外收获，我就回来继续撰写我的博客，但如果没什么特别的，我应该就会暂时不进行撰写了。然后希望在这个期末准备期间，自己的心灵能得到些许释放吧。  <br>
+  这里在穿插三句值得我思考的话语：<mark>儒家说：无所为而为；道家说：无为无不为；佛家说：无心而为</mark>。<br>
+  <strong>这期间，好好悟一下这三句话吧！</strong><br>
+  接下来就回归正题~🫠</p>
+<h2 id="emi的基础介绍">EMI的基础介绍
+</h2><p>  <strong>EMI</strong>，全称叫做：<strong>Electromagnetic Interference</strong>，中文意思是：<strong>电磁干扰</strong>，它指的是<strong>设备本体</strong>（下文统一称作本体）对<strong>外界客体</strong>（下文统一称作客体）产生的<strong>电磁噪声干扰</strong>，而且<strong>也指</strong>对自身<strong>其他电路结构</strong>进行的电磁干扰。<br>
+  EMI具体可以分为：①<mark>传导骚扰</mark>；②<mark>辐射骚扰</mark>；③<mark>谐波电流</mark>；④<mark>闪烁</mark>。</p>
+<h3 id="传导骚扰conducted-emission">传导骚扰——<mark>Conducted Emission</mark>
+</h3><p>  <strong>传导骚扰</strong>，就是<strong>电磁噪声</strong>沿着<strong>导体</strong>（电源线或信号线等）<strong>传播</strong>，进而<strong>干扰</strong>到<strong>自身设备其他电路结构</strong>，或者是顺着电线跑到<strong>别的设备</strong>上进行干扰。</p>
+<h3 id="辐射骚扰radiated-emission">辐射骚扰——<mark>Radiated Emission</mark>
+</h3><p>  <strong>辐射骚扰</strong>，就是<strong>电磁噪声</strong>以<strong>电磁波</strong>的形式在<strong>空间</strong>（空气）里<strong>传播</strong>。既可以<strong>辐射隔壁电路板</strong>，也可以<strong>辐射到远处的设备</strong>。</p>
+<h3 id="谐波电流harmonics">谐波电流——<mark>Harmonics</mark>
+</h3><p>  首先，要了解<strong>谐波电流</strong>，那我们先来<strong>理清</strong>一下什么叫<strong>谐波</strong>。<br>
+  拿<strong>市电</strong>举例子，我们知道，国内市电标准是：<strong>220V、50Hz交流电</strong>，这个<strong>50Hz</strong>我们就称为<strong>基波</strong>。当我们将市电直接去<strong>接一些非线性负载</strong>时。（<strong>非线性负载</strong>指的是：<mark>加在其两端的电压与通过该负载的电流不成正比</mark>），比如<strong>AC-DC开关电源，LED驱动</strong>等，非线性负载<strong>不会</strong>在整个正弦周期<strong>均匀吸收电流</strong>，这就导致了<strong>电流波形会发生畸变</strong>。</p>
+<h3 id="闪烁flicker">闪烁——<mark>Flicker</mark>
+</h3><h2 id="ems的基础介绍">EMS的基础介绍
+</h2><h2 id="emc的基础介绍">EMC的基础介绍
+</h2>
 </section>
 
 
@@ -399,7 +457,7 @@
 
 
         <span>
-            最后更新于 2026-11-27
+            最后更新于 2026-12-06
         </span>
     </section></footer>
 
