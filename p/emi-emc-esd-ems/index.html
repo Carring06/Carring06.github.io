@@ -10,7 +10,7 @@
 <meta property='og:description' content="今天想跟大家聊一下关于EMI、EMC、EMS以及ESD的相关话题。 先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好">
 <meta property='og:url' content='https://Carring06.github.io/p/emi-emc-esd-ems/'>
 <meta property='og:site_name' content='车度空间'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-27T11:35:29&#43;08:00'/><meta property='article:modified_time' content='2026-12-06T00:00:00&#43;00:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-11-27T11:35:29&#43;08:00'/><meta property='article:modified_time' content='2026-12-08T00:00:00&#43;00:00'/>
 <meta name="twitter:title" content="EMI EMC ESD EMS">
 <meta name="twitter:description" content="今天想跟大家聊一下关于EMI、EMC、EMS以及ESD的相关话题。 先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -342,8 +342,42 @@
       </ol>
     </li>
     <li><a href="#emc的基础介绍">EMC的基础介绍</a></li>
-    <li><a href="#emc的防护设计">EMC的防护设计</a></li>
-    <li><a href="#一些其他的小知识点">一些其他的小知识点</a></li>
+    <li><a href="#emc的防护设计">EMC的防护设计</a>
+      <ol>
+        <li><a href="#1-先做接地设计这是-emc-的根基">1. 先做接地设计，这是 EMC 的根基</a></li>
+        <li><a href="#2-减小地回路面积尤其是电源和信号环路">2. 减小地回路面积，尤其是电源和信号环路</a></li>
+        <li><a href="#3-单层板要用地槽多层板优先完整地平面">3. 单层板要用地槽，多层板优先完整地平面</a></li>
+        <li><a href="#4-通讯总线上升沿不要太陡适当做斜率控制">4. 通讯总线上升沿不要太陡，适当做斜率控制</a></li>
+        <li><a href="#5-噪声线和弱信号线必须分区走线">5. 噪声线和弱信号线必须分区走线</a></li>
+        <li><a href="#6-输入接口加滤波尤其是长线接入的端口">6. 输入接口加滤波，尤其是长线接入的端口</a></li>
+        <li><a href="#7-关键芯片加去耦电容位置比容量更重要">7. 关键芯片加去耦电容，位置比容量更重要</a></li>
+        <li><a href="#8-时钟复位片选等关键线要重点保护">8. 时钟、复位、片选等关键线要重点保护</a></li>
+        <li><a href="#9-加屏蔽罩抑制对外辐射和外界耦合">9. 加屏蔽罩，抑制对外辐射和外界耦合</a></li>
+        <li><a href="#10-敏感电路远离机箱孔缝连接器和强电区域">10. 敏感电路远离机箱孔缝、连接器和强电区域</a></li>
+        <li><a href="#11-走线尽量不要-90-直角高速线尤其要避免">11. 走线尽量不要 90° 直角，高速线尤其要避免</a></li>
+        <li><a href="#12-接口防护要把-esdeftsurge-一起考虑">12. 接口防护要把 ESD、EFT、Surge 一起考虑</a></li>
+        <li><a href="#13-强弱电隔离区要保持距离和绝缘">13. 强弱电隔离区要保持距离和绝缘</a></li>
+        <li><a href="#14-线缆屏蔽层要规范接地">14. 线缆屏蔽层要规范接地</a></li>
+        <li><a href="#15-最后按-布局--接地--走线--接口--屏蔽--滤波-顺序检查">15. 最后按 “布局 → 接地 → 走线 → 接口 → 屏蔽 → 滤波” 顺序检查</a></li>
+        <li><a href="#16-信号换层时回流路径也要跟着换层">16. 信号换层时，回流路径也要跟着换层</a></li>
+        <li><a href="#17-高速信号不要跨分割区">17. 高速信号不要跨分割区</a></li>
+        <li><a href="#18-输入接口可用-gdt--tvs-抑制-esd-和浪涌">18. 输入接口可用 GDT + TVS 抑制 ESD 和浪涌</a></li>
+        <li><a href="#19-重要线路避免走板边尤其是复位线">19. 重要线路避免走板边，尤其是复位线</a></li>
+        <li><a href="#20-禁止无连接的悬空布线">20. 禁止无连接的悬空布线</a></li>
+        <li><a href="#21-连接线加磁环抑制线缆上的传导干扰">21. 连接线加磁环，抑制线缆上的传导干扰</a></li>
+        <li><a href="#22-把-回流路径-当成-emc-第一视觉">22. 把 “回流路径” 当成 EMC 第一视觉</a></li>
+        <li><a href="#23-高速接口要做阻抗和端接处理">23. 高速接口要做阻抗和端接处理</a></li>
+        <li><a href="#24-复位中断等敏感线要加滤波或下拉--上拉">24. 复位、中断等敏感线要加滤波或下拉 / 上拉</a></li>
+        <li><a href="#25-最终检查时按这个顺序过一遍">25. 最终检查时按这个顺序过一遍</a></li>
+      </ol>
+    </li>
+    <li><a href="#一些其他的小知识点">一些其他的小知识点</a>
+      <ol>
+        <li><a href="#去耦设计分享">去耦设计分享</a></li>
+        <li><a href="#差模共模干扰">差模、共模干扰</a></li>
+        <li><a href="#趋肤效应">趋肤效应</a></li>
+      </ol>
+    </li>
   </ol>
 </nav>
         </div>
@@ -399,12 +433,12 @@
 
 
             <time class="article-time--modified">
-                最后更新于 2026-12-06
+                最后更新于 2026-12-08
             </time>
         </div>
         
         <div>
-            <span class="article-time--words">📝 2051 字</span>
+            <span class="article-time--words">📝 6636 字</span>
         </div>
         
         <div>
@@ -608,8 +642,654 @@
 	
 ></p>
 <h2 id="emc的防护设计">EMC的防护设计
-</h2><h2 id="一些其他的小知识点">一些其他的小知识点
-</h2>
+</h2><p>  对于<strong>EMC</strong>的<strong>防护设计</strong>，我本想说等细致学习后再来进行撰写，但发现，EMC防护也算是一个专门的课题，在短时间内是无法将其都仔细学习下来的。所以我决定先把这几天的一些感悟以及一些学习截图，先记录下来，等后续境界有所提升后，再来补充！哈哈，不多我也是叫豆姐根据我提供的进行整理总结我再加以整改的~😘</p>
+<p><img src="/p/emi-emc-esd-ems/image-1.png"
+	width="1599"
+	height="1669"
+	srcset="/p/emi-emc-esd-ems/image-1_hu12577612143688175099.png 480w, /p/emi-emc-esd-ems/image-1_hu1566213843953815750.png 1024w"
+	loading="lazy"
+	
+		alt="豆包一说"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="95"
+		data-flex-basis="229px"
+	
+></p>
+<h3 id="1-先做接地设计这是-emc-的根基">1. <mark>先做接地设计，这是 EMC 的根基</mark>
+</h3><p>EMC 很多问题不是 “加个器件” 解决，而是<strong>回流路径</strong>没处理好。</p>
+<p>重点：</p>
+<ul>
+<li>优先使用完整地平面，不要把地分割得太碎；</li>
+<li>高速信号、时钟、接口信号的回流路径要短、要连续；</li>
+<li>模拟地、数字地、功率地如果必须分开，要谨慎处理连接点，避免形成大环路；</li>
+<li>接口、ESD、屏蔽件的接地，要靠近入口，不要绕远。</li>
+</ul>
+<p>一句话：
+<strong>接地不是接上去就行，关键是给干扰电流一条低阻抗的泄放路径。</strong></p>
+<hr>
+<h3 id="2-减小地回路面积尤其是电源和信号环路">2. <mark>减小地回路面积，尤其是电源和信号环路</mark>
+</h3><p>这一点非常关键：<strong>信号线和回流线不要拉开太远。</strong></p>
+<p>电流回流路径包围的面积越大，越容易：</p>
+<ul>
+<li>接收外界干扰；</li>
+<li>向外辐射噪声；</li>
+<li>形成环路天线。</li>
+</ul>
+<p>做法：</p>
+<ul>
+<li>信号线旁边尽量有连续地参考；</li>
+<li>电源走线和地走线紧密并行；</li>
+<li>高速时钟、差分信号、复位信号重点控制回流路径；</li>
+<li>单层板无法避免长回路时，尽量把环路压扁、压窄。</li>
+</ul>
+<p>一句话：
+<strong>环路面积越大，EMC 越难受；环路越小，干扰越弱。</strong></p>
+<hr>
+<h3 id="3-单层板要用地槽多层板优先完整地平面">3. <mark>单层板要用地槽，多层板优先完整地平面</mark>
+</h3><p><img src="/p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%953.png"
+	width="2477"
+	height="1163"
+	srcset="/p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%953_hu11957101679381994263.png 480w, /p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%953_hu3265419436539052305.png 1024w"
+	loading="lazy"
+	
+		alt="这个得去思考思考"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="212"
+		data-flex-basis="511px"
+	
+>   <br>
+图里对比了单层板两种走法：
+左边好，右边差。</p>
+<p>原因：</p>
+<ul>
+<li>左边地线和电源线靠近，环路小；</li>
+<li>右边地线绕远，形成大回路，容易耦合噪声。</li>
+</ul>
+<p>补充建议：</p>
+<ul>
+<li>单层板：关键信号周围可以布置地走线，形成 “地栅栏”；</li>
+<li>多层板：最好有独立地层，不要让信号走在没有参考平面的区域；</li>
+<li>高速板不要为了布线方便，把地平面切得乱七八糟。</li>
+</ul>
+<p>一句话：
+<strong>多层板靠平面，单层板靠地栅栏和紧凑走线。</strong></p>
+<hr>
+<h3 id="4-通讯总线上升沿不要太陡适当做斜率控制">4. <mark>通讯总线上升沿不要太陡，适当做斜率控制</mark>
+</h3><p>信号沿越陡，高频分量越多，越容易：</p>
+<ul>
+<li>辐射；</li>
+<li>串扰；</li>
+<li>反射；</li>
+<li>地弹。</li>
+</ul>
+<p>做法：</p>
+<ul>
+<li>高速总线比如 CAN、RS485、USB、时钟线，在满足时序的前提下，不要一味追求最快沿；</li>
+<li>可以加小阻值串联电阻、RC 滤波或可调斜率器件；</li>
+<li>但不要把敏感小信号滤得太狠，否则会影响通信质量。</li>
+</ul>
+<p>注意：
+<strong>这不是所有信号都要慢，而是高速信号要 “干净、可控”。</strong></p>
+<hr>
+<h3 id="5-噪声线和弱信号线必须分区走线">5. <mark>噪声线和弱信号线必须分区走线</mark>
+</h3><p>噪声线旁边不要放弱信号线。</p>
+<p>典型组合：</p>
+<ul>
+<li>开关电源走线、电机线、强电控制线 ←→ 远离 ←→ ADC 模拟输入、小信号传感器、复位线；</li>
+<li>高速时钟 ←→ 远离 ←→ 低速敏感信号；</li>
+<li>大电流线 ←→ 远离 ←→ 微弱采样线。</li>
+</ul>
+<p>走线原则：</p>
+<ul>
+<li>不同类信号不要平行长距离走线；</li>
+<li>必须交叉时，尽量垂直交叉；</li>
+<li>中间加地线或地过孔隔离更好。</li>
+</ul>
+<p>一句话：
+<strong>强干扰和弱敏感，能远则远，能隔则隔。</strong></p>
+<hr>
+<h3 id="6-输入接口加滤波尤其是长线接入的端口">6. <mark>输入接口加滤波，尤其是长线接入的端口</mark>
+</h3><p>“通讯线路 IO 输入端口加上低通滤波器”。</p>
+<p>外接线缆很容易把干扰带进板子，所以接口处要先处理。</p>
+<p>常用方式：</p>
+<ul>
+<li>RC 滤波；</li>
+<li>LC 滤波；</li>
+<li>共模电感；</li>
+<li>TVS/ESD 器件；</li>
+<li>磁珠。</li>
+</ul>
+<p>注意搭配：</p>
+<ul>
+<li>静电防护器件要靠近接口；</li>
+<li>滤波器件也要靠近入口，不要让干扰先进主控再滤波；</li>
+<li>高速通信接口滤波不能过度，否则会影响信号质量。</li>
+</ul>
+<p>一句话：
+<strong>接口是干扰进入板子的大门，EMC 防护要从入口开始。</strong></p>
+<hr>
+<h3 id="7-关键芯片加去耦电容位置比容量更重要">7. <mark>关键芯片加去耦电容，位置比容量更重要</mark>
+</h3><p>PCB 实操里，芯片电源脚附近必须加去耦电容。</p>
+<p>要求：</p>
+<ul>
+<li>每个芯片电源入口就近放陶瓷电容；</li>
+<li>电容引脚和过孔尽量短，减小寄生电感；</li>
+<li>高频器件、时钟器件、接口芯片重点处理；</li>
+<li>不要把去耦电容放得很远，那等于效果大打折扣。</li>
+</ul>
+<p>建议组合：</p>
+<ul>
+<li>高频小容量电容：100 nF 等；</li>
+<li>大容量电容：10 μF、100 μF 等，视电源情况而定；</li>
+<li>二者搭配，分别对付高频噪声和低频波动。</li>
+</ul>
+<p>一句话：
+<strong>去耦电容不是摆设，是给芯片本地提供干净电源的小水库。</strong></p>
+<hr>
+<h3 id="8-时钟复位片选等关键线要重点保护">8. <mark>时钟、复位、片选等关键线要重点保护</mark>
+</h3><p>这些线很容易成为干扰入口，也容易让系统误动作。</p>
+<p>处理方式：</p>
+<ul>
+<li>时钟线尽量短，少过孔；</li>
+<li>不要让时钟线走板边；</li>
+<li>复位线加 RC 滤波或施密特触发；</li>
+<li>片选、使能、中断线不要悬空，要有明确电平；</li>
+<li>关键信号周围加地保护线。</li>
+</ul>
+<p>一句话：
+<strong>系统最怕 “关键线被干扰”，所以它们要优先被保护。</strong></p>
+<hr>
+<h3 id="9-加屏蔽罩抑制对外辐射和外界耦合">9. <mark>加屏蔽罩，抑制对外辐射和外界耦合</mark>
+</h3><p><img src="/p/emi-emc-esd-ems/image-2.png"
+	width="1175"
+	height="786"
+	srcset="/p/emi-emc-esd-ems/image-2_hu5763700734904189720.png 480w, /p/emi-emc-esd-ems/image-2_hu13580769144766975878.png 1024w"
+	loading="lazy"
+	
+		alt="屏蔽罩"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="149"
+		data-flex-basis="358px"
+	
+>
+图里这种金属屏蔽罩，主要针对：</p>
+<ul>
+<li>高频模块；</li>
+<li>无线电路；</li>
+<li>时钟电路；</li>
+<li>敏感模拟电路；</li>
+<li>容易辐射的开关电源部分。</li>
+</ul>
+<p>使用要点：</p>
+<ul>
+<li>屏蔽罩要可靠接地，不是盖上就行；</li>
+<li>屏蔽罩下方尽量不要走关键信号线；</li>
+<li>输入输出穿过屏蔽区时要做滤波；</li>
+<li>屏蔽罩能减少对外辐射，但如果接地不好，反而可能形成天线。</li>
+</ul>
+<p>一句话：
+<strong>屏蔽罩是 “隔离场”，不是简单的金属盖子。</strong></p>
+<hr>
+<h3 id="10-敏感电路远离机箱孔缝连接器和强电区域">10. <mark>敏感电路远离机箱孔缝、连接器和强电区域</mark>
+</h3><p>孔缝附近干扰更容易进出。</p>
+<p>机箱上的通风孔、接口孔、按键缝，都是电磁泄漏和耦合路径。</p>
+<p>布局建议：</p>
+<ul>
+<li>敏感模拟电路、小信号采样电路不要靠近孔缝；</li>
+<li>高频辐射源也不要紧贴孔缝；</li>
+<li>接口电路靠近入口，不要把噪声源放在接口附近；</li>
+<li>强电部分和弱电部分分区，中间留隔离或接地缓冲区。</li>
+</ul>
+<p>一句话：
+<strong>孔缝不是通风那么简单，它也是干扰进出的通道。</strong></p>
+<hr>
+<h3 id="11-走线尽量不要-90-直角高速线尤其要避免">11. <mark>走线尽量不要 90° 直角，高速线尤其要避免</mark>
+</h3><p>这条是 PCB 基本常识。</p>
+<p>90° 直角的问题：</p>
+<ul>
+<li>线宽变化，引起阻抗不连续；</li>
+<li>产生反射；</li>
+<li>增加高频辐射；</li>
+<li>拐角处电场集中。</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li>45° 斜角；</li>
+<li>圆弧过渡；</li>
+<li>高速时钟、差分信号、射频线更要注意。</li>
+</ul>
+<p>注意：
+<strong>低速、普通电源线影响不大，但高速信号必须处理。</strong></p>
+<hr>
+<h3 id="12-接口防护要把-esdeftsurge-一起考虑">12. <mark>接口防护要把 ESD、EFT、Surge 一起考虑</mark>
+</h3><p>很多人只想到 ESD，但接口还要考虑：</p>
+<ul>
+<li>ESD：静电；</li>
+<li>EFT：电快速瞬变；</li>
+<li>Surge：浪涌；</li>
+<li>共模干扰；</li>
+<li>地电位差。</li>
+</ul>
+<p>所以接口防护不能只放一个 TVS。</p>
+<p>完整思路：</p>
+<ul>
+<li>端口滤波；</li>
+<li>限压保护；</li>
+<li>隔离；</li>
+<li>屏蔽层接地；</li>
+<li>线缆选型；</li>
+<li>接口参考地处理。</li>
+</ul>
+<p>一句话：
+<strong>接口 EMC 是系统工程，不是单器件问题。</strong></p>
+<hr>
+<h3 id="13-强弱电隔离区要保持距离和绝缘">13. <mark>强弱电隔离区要保持距离和绝缘</mark>
+</h3><p>如果板子同时有强电和弱电：</p>
+<ul>
+<li>强电区和弱电区分开布局；</li>
+<li>中间留隔离带或开槽；</li>
+<li>光耦、隔离变压器、继电器附近不要混走敏感小信号；</li>
+<li>爬电距离、电气间隙要满足要求。</li>
+</ul>
+<p>一句话：
+<strong>强弱电不能只靠器件隔离，板上空间也要隔离。</strong></p>
+<hr>
+<h3 id="14-线缆屏蔽层要规范接地">14. <mark>线缆屏蔽层要规范接地</mark>
+</h3><p>EMC 问题里线缆非常关键。</p>
+<p>要点：</p>
+<ul>
+<li>屏蔽线屏蔽层不要两端随便乱接；</li>
+<li>低频电路可能单端接地；</li>
+<li>高频或干扰环境常采用两端接地或 360° 环接；</li>
+<li>屏蔽层不要当信号线用；</li>
+<li>线缆出口处尽量做屏蔽处理。</li>
+</ul>
+<p>一句话：
+<strong>线缆是天线，屏蔽层是抑制天线效应的重要手段。</strong></p>
+<hr>
+<h3 id="15-最后按-布局--接地--走线--接口--屏蔽--滤波-顺序检查">15. <mark>最后按 “布局 → 接地 → 走线 → 接口 → 屏蔽 → 滤波” 顺序检查</mark>
+</h3><p>PCB 的 EMC 不要等到测试失败再补。</p>
+<p>推荐检查顺序：</p>
+<ol>
+<li>布局是否分区；</li>
+<li>地平面是否完整；</li>
+<li>关键信号回流路径是否短；</li>
+<li>环路面积是否小；</li>
+<li>噪声线和弱信号线是否分开；</li>
+<li>接口是否有滤波和防护；</li>
+<li>时钟、复位、中断是否被保护；</li>
+<li>是否需要屏蔽罩；</li>
+<li>是否预留整改位置。</li>
+</ol>
+<h3 id="16-信号换层时回流路径也要跟着换层">16. <mark>信号换层时，回流路径也要跟着换层</mark>
+</h3><p>强调的是：
+<strong>信号线过孔换层，回流不能绕远。</strong></p>
+<p>高频信号从一层换到另一层时，如果相邻参考平面变了，回流也要通过地过孔或相邻平面尽快返回。</p>
+<p>重点：</p>
+<ul>
+<li>高速信号过孔附近，尽量安排地过孔；</li>
+<li>不要让信号换层后，回流必须绕整个板子一圈；</li>
+<li>多层板中，信号层最好靠近完整地平面；</li>
+<li>回流路径越长，环路面积越大，辐射和抗干扰能力都会变差。</li>
+</ul>
+<p>一句话：
+<strong>信号线换层，回流路径也要换层。</strong></p>
+<p>一句话：
+<strong>EMC 不是后期加几个元件解决的，而是从布局和接地开始设计的。</strong></p>
+<h3 id="17-高速信号不要跨分割区">17. <mark>高速信号不要跨分割区</mark>
+</h3><p>地平面如果有分割、开槽，高速信号穿过时，回流会被迫绕过分割区，形成大环路。</p>
+<p>后果：</p>
+<ul>
+<li>环路面积增大；</li>
+<li>辐射增强；</li>
+<li>容易耦合噪声；</li>
+<li>信号质量变差。</li>
+</ul>
+<p>正确做法：</p>
+<ul>
+<li>高速线、时钟线、差分线尽量走在完整参考平面上；</li>
+<li>必须跨分割时，要确认回流有连续路径；</li>
+<li>敏感高速信号优先避开地缝、接口区、开槽区。</li>
+</ul>
+<p>一句话：
+<strong>高速线不要跨过没有连续回流路径的分割区。</strong></p>
+<h3 id="18-输入接口可用-gdt--tvs-抑制-esd-和浪涌">18. <mark>输入接口可用 GDT + TVS 抑制 ESD 和浪涌</mark>
+</h3><ul>
+<li><strong>GDT（气体放电管）</strong>：主要对付大能量冲击，比如浪涌、强 ESD；</li>
+<li><strong>TVS 二极管</strong>：主要快速钳位瞬态高压，保护后级电路；</li>
+<li><strong>电容 C</strong>：配合滤波，抑制高频干扰。</li>
+</ul>
+<p>实际设计注意：</p>
+<ul>
+<li>TVS 要靠近被保护芯片；</li>
+<li>GDT 适合接口前端，但要注意响应速度和续流问题；</li>
+<li>信号速率高时，保护器件的结电容不能太大；</li>
+<li>保护电路的接地路径要短，否则泄放效果会变差。</li>
+</ul>
+<p>一句话：
+<strong>接口防护要 “先泄放、再钳位、最后滤波”。</strong></p>
+<h3 id="19-重要线路避免走板边尤其是复位线">19. <mark>重要线路避免走板边，尤其是复位线</mark>
+</h3><p><strong>单片机复位线不要走板边。</strong></p>
+<p>板边是干扰容易耦合进来的位置，尤其是：</p>
+<ul>
+<li>静电；</li>
+<li>辐射；</li>
+<li>机械应力；</li>
+<li>接口附近的共模干扰。</li>
+</ul>
+<p>重点保护对象：</p>
+<ul>
+<li>复位线；</li>
+<li>中断线；</li>
+<li>片选线；</li>
+<li>使能线；</li>
+<li>低速敏感控制线。</li>
+</ul>
+<p>建议：</p>
+<ul>
+<li>重要信号线走板内；</li>
+<li>旁边加地线或地过孔保护；</li>
+<li>不要让复位线靠近接口、孔缝、金属外壳边缘。</li>
+</ul>
+<p>一句话：
+<strong>关键控制线别裸奔到板边。</strong></p>
+<h3 id="20-禁止无连接的悬空布线">20. <mark>禁止无连接的悬空布线</mark>
+</h3><p><strong>不要有未连接的悬空线段。</strong></p>
+<p>悬空线相当于小天线，容易：</p>
+<ul>
+<li>接收干扰；</li>
+<li>耦合噪声；</li>
+<li>引起逻辑误触发；</li>
+<li>在高频下产生辐射。</li>
+</ul>
+<p>处理方式：</p>
+<ul>
+<li>不用的走线不要半截留在板上；</li>
+<li>不用的输入脚要接地或上拉；</li>
+<li>预留测试线如果不用，最好做明确处理；</li>
+<li>板子上不要遗留 “看起来像天线” 的孤立线段。</li>
+</ul>
+<p>一句话：
+<strong>没用的线要么连好，要么处理掉，别悬空。</strong></p>
+<h3 id="21-连接线加磁环抑制线缆上的传导干扰">21. <mark>连接线加磁环，抑制线缆上的传导干扰</mark>
+</h3><p><img src="/p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%9514.png"
+	width="2322"
+	height="1077"
+	srcset="/p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%9514_hu10615213169008431931.png 480w, /p/emi-emc-esd-ems/%E7%94%B5%E7%A3%81%E9%98%B2%E6%8A%A4%E6%96%B9%E6%B3%9514_hu3323816035406421881.png 1024w"
+	loading="lazy"
+	
+		alt="磁环"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="215"
+		data-flex-basis="517px"
+	
+>
+上图是外包磁环，主要用于：</p>
+<ul>
+<li>抑制共模干扰；</li>
+<li>减少线缆充当天线的效应；</li>
+<li>改善传导和辐射发射；</li>
+<li>对 EFT、ESD 耦合上来的高频噪声有抑制作用。</li>
+</ul>
+<p>使用要点：</p>
+<ul>
+<li>磁环尽量靠近线缆出口或接口端；</li>
+<li>干扰大的线缆可以多绕几圈；</li>
+<li>不同磁环材质对应不同频率范围；</li>
+<li>磁环是辅助手段，不能替代板上滤波和接地设计。</li>
+</ul>
+<p>一句话：
+<strong>线缆是天线，磁环是给线缆加 “高频阻尼”。</strong></p>
+<h3 id="22-把-回流路径-当成-emc-第一视觉">22. <mark>把 “回流路径” 当成 EMC 第一视觉</mark>
+</h3><p>补充一个总原则：</p>
+<p>很多人看 PCB 只看信号线，这是不够的。
+EMC 设计里，真正重要的是：</p>
+<p><strong>信号路径 + 回流路径 = 完整电流环路。</strong></p>
+<p>所以看板子时要同时问：</p>
+<ul>
+<li>信号从哪里来？</li>
+<li>回流从哪里回去？</li>
+<li>环路面积多大？</li>
+<li>有没有被孔缝、分割、过孔拉长？</li>
+</ul>
+<p>一句话：
+<strong>只看信号走线，不看回流路径，EMC 一定看不全。</strong></p>
+<hr>
+<h3 id="23-高速接口要做阻抗和端接处理">23. <mark>高速接口要做阻抗和端接处理</mark>
+</h3><p>虽然这组图没重点讲，但和前面内容相关。</p>
+<p>高速线比如：</p>
+<ul>
+<li>USB；</li>
+<li>CAN；</li>
+<li>LVDS；</li>
+<li>HDMI；</li>
+<li>高速时钟；</li>
+<li>高速串行总线。</li>
+</ul>
+<p>如果阻抗不连续，容易产生：</p>
+<ul>
+<li>反射；</li>
+<li>过冲；</li>
+<li>振铃；</li>
+<li>辐射增强。</li>
+</ul>
+<p>做法：</p>
+<ul>
+<li>控制特性阻抗；</li>
+<li>匹配端接；</li>
+<li>减少过孔；</li>
+<li>保持参考平面完整；</li>
+<li>避免直角走线。</li>
+</ul>
+<p>一句话：
+<strong>高速信号不仅要连通，还要阻抗连续。</strong></p>
+<hr>
+<h3 id="24-复位中断等敏感线要加滤波或下拉--上拉">24. <mark>复位、中断等敏感线要加滤波或下拉 / 上拉</mark>
+</h3><p>这些线有个特点：
+系统对它们很敏感，但它们不一定有很强的驱动能力。</p>
+<p>建议：</p>
+<ul>
+<li>复位线加 RC 滤波；</li>
+<li>中断线不要悬空；</li>
+<li>使能线要有明确电平；</li>
+<li>关键控制线远离接口和板边；</li>
+<li>必要时加施密特触发器，提高抗噪能力。</li>
+</ul>
+<p>一句话：
+<strong>关键控制线要 “电平确定、路径短、干扰少”。</strong></p>
+<hr>
+<h3 id="25-最终检查时按这个顺序过一遍">25. <mark>最终检查时按这个顺序过一遍</mark>
+</h3><p>结合你前面和这几张图，建议最终按这个顺序检查：</p>
+<ol>
+<li><strong>接地设计是否完整</strong></li>
+<li><strong>回流路径是否连续</strong></li>
+<li><strong>环路面积是否尽量小</strong></li>
+<li><strong>高速信号是否跨分割</strong></li>
+<li><strong>信号换层是否有地过孔配合</strong></li>
+<li><strong>接口是否有 ESD / 浪涌 / 滤波保护</strong></li>
+<li><strong>复位、中断、片选是否被保护</strong></li>
+<li><strong>重要线是否远离板边和孔缝</strong></li>
+<li><strong>噪声线和弱信号线是否分区</strong></li>
+<li><strong>时钟、高速线是否做阻抗和走线优化</strong></li>
+<li><strong>线缆出口是否加磁环或共模处理</strong></li>
+<li><strong>是否存在悬空线、不合理开槽、不完整地平面</strong></li>
+</ol>
+<h2 id="一些其他的小知识点">一些其他的小知识点
+</h2><h3 id="去耦设计分享">去耦设计分享
+</h3><p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB.png"
+	width="2538"
+	height="1377"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB_hu9974193997937545898.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB_hu5974398867834206090.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享1"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="184"
+		data-flex-basis="442px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB2.png"
+	width="2560"
+	height="1600"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB2_hu15223443097170000424.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB2_hu18031635062274657513.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享2"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB3.png"
+	width="2560"
+	height="1600"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB3_hu7513470349114235566.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB3_hu634543874816624303.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享3"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB4.png"
+	width="2560"
+	height="1600"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB4_hu3750325997940559303.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB4_hu12806343712252981417.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享4"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB5.png"
+	width="2560"
+	height="1600"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB5_hu3090439529855000124.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB5_hu12663895972642493072.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享5"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB6.png"
+	width="2560"
+	height="1600"
+	srcset="/p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB6_hu16943297039655008712.png 480w, /p/emi-emc-esd-ems/%E5%8E%BB%E8%80%A6%E8%AE%BE%E8%AE%A1%E5%88%86%E4%BA%AB6_hu12609803923140509358.png 1024w"
+	loading="lazy"
+	
+		alt="去耦设计分享6"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E8%BF%99%E6%A0%B7%E7%94%B5%E5%AE%B9%E7%9A%84%E6%94%BE%E7%BD%AE%E6%98%AF%E5%90%88%E7%90%86%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%913V3%E7%BB%8F%E8%BF%87%E8%BF%99%E4%B8%AA%E7%94%B5%E5%AE%B9%E6%BB%A4%E6%B3%A2%E5%90%8E%E6%89%8D%E7%BB%99%E8%8A%AF%E7%89%87%E4%BE%9B%E7%94%B5.png"
+	width="1301"
+	height="797"
+	srcset="/p/emi-emc-esd-ems/%E8%BF%99%E6%A0%B7%E7%94%B5%E5%AE%B9%E7%9A%84%E6%94%BE%E7%BD%AE%E6%98%AF%E5%90%88%E7%90%86%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%913V3%E7%BB%8F%E8%BF%87%E8%BF%99%E4%B8%AA%E7%94%B5%E5%AE%B9%E6%BB%A4%E6%B3%A2%E5%90%8E%E6%89%8D%E7%BB%99%E8%8A%AF%E7%89%87%E4%BE%9B%E7%94%B5_hu8182762438134426182.png 480w, /p/emi-emc-esd-ems/%E8%BF%99%E6%A0%B7%E7%94%B5%E5%AE%B9%E7%9A%84%E6%94%BE%E7%BD%AE%E6%98%AF%E5%90%88%E7%90%86%E7%9A%84%EF%BC%8C%E5%9B%A0%E4%B8%BA%E6%88%913V3%E7%BB%8F%E8%BF%87%E8%BF%99%E4%B8%AA%E7%94%B5%E5%AE%B9%E6%BB%A4%E6%B3%A2%E5%90%8E%E6%89%8D%E7%BB%99%E8%8A%AF%E7%89%87%E4%BE%9B%E7%94%B5_hu2746410136008829401.png 1024w"
+	loading="lazy"
+	
+		alt="这样电容的放置是合理的，因为我3V3经过这个电容滤波后才给芯片供电.png"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="163"
+		data-flex-basis="391px"
+	
+></p>
+<p><img src="/p/emi-emc-esd-ems/%E4%B8%80%E4%BA%9B%E5%8E%BB%E8%80%A6%E7%94%B5%E5%AE%B9%E7%9A%84%E5%9C%B0%E8%BF%87%E5%AD%94%E4%B8%80%E8%88%AC%E8%AE%A4%E4%B8%BA%E8%A6%81%E5%92%8C%E7%84%8A%E7%9B%98%E6%88%9090%C2%B0%E7%9A%84%E6%89%93%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E5%92%8C%E7%94%B5%E5%AE%B9%E6%88%9090%C2%B0.png"
+	width="1229"
+	height="596"
+	srcset="/p/emi-emc-esd-ems/%E4%B8%80%E4%BA%9B%E5%8E%BB%E8%80%A6%E7%94%B5%E5%AE%B9%E7%9A%84%E5%9C%B0%E8%BF%87%E5%AD%94%E4%B8%80%E8%88%AC%E8%AE%A4%E4%B8%BA%E8%A6%81%E5%92%8C%E7%84%8A%E7%9B%98%E6%88%9090%C2%B0%E7%9A%84%E6%89%93%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E5%92%8C%E7%94%B5%E5%AE%B9%E6%88%9090%C2%B0_hu16016945280623578310.png 480w, /p/emi-emc-esd-ems/%E4%B8%80%E4%BA%9B%E5%8E%BB%E8%80%A6%E7%94%B5%E5%AE%B9%E7%9A%84%E5%9C%B0%E8%BF%87%E5%AD%94%E4%B8%80%E8%88%AC%E8%AE%A4%E4%B8%BA%E8%A6%81%E5%92%8C%E7%84%8A%E7%9B%98%E6%88%9090%C2%B0%E7%9A%84%E6%89%93%EF%BC%8C%E4%B9%9F%E5%B0%B1%E6%98%AF%E5%92%8C%E7%94%B5%E5%AE%B9%E6%88%9090%C2%B0_hu3085297198140950600.png 1024w"
+	loading="lazy"
+	
+		alt="一些去耦电容的地过孔一般认为要和焊盘成90°的打，也就是和电容成90°.png"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="206"
+		data-flex-basis="494px"
+	
+></p>
+<h3 id="差模共模干扰">差模、共模干扰
+</h3><ul>
+<li><strong>差模、共模</strong>：是描述两根线上信号变化的两种形态，反向一上一下为差模，同升同降同步变化为共模。</li>
+<li><strong>差模信号</strong>：我们主动发送的有效数据，设计成差模形态。</li>
+<li><strong>共模干扰</strong>：噪声同步变化，差分接收电路依靠共模抑制比（CMRR）可以抑制它，一般用共模电感处理。</li>
+<li><strong>差模干扰</strong>：噪声反向变化，和有效差模信号外形一样，会改变两根线电压差，容易造成误码，使用普通滤波电容、电感抑制。</li>
+<li>补充：共模不一定都是干扰，还有正常的直流偏置共模电平；差模也不一定都是有用信号，也可以是差模噪声。</li>
+</ul>
+<p><mark>这个也是差模干扰，就是一条信号线没干扰，另一条有1V波动干扰，则可以等效成一条＋0.5V，另一条-0.5V的差模干扰</mark><br>
+<img src="/p/emi-emc-esd-ems/%E5%85%B1%E6%A8%A1%E4%BF%A1%E5%8F%B7%E5%B7%AE%E6%A8%A1%E4%BF%A1%E5%8F%B73-%E8%BF%99%E4%B8%AA%E4%B9%9F%E6%98%AF%E5%B7%AE%E6%A8%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%B0%B1%E6%98%AF%E4%B8%80%E6%9D%A1%E4%BF%A1%E5%8F%B7%E7%BA%BF%E6%B2%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%8F%A6%E4%B8%80%E6%9D%A1%E6%9C%89.png"
+	width="698"
+	height="669"
+	srcset="/p/emi-emc-esd-ems/%E5%85%B1%E6%A8%A1%E4%BF%A1%E5%8F%B7%E5%B7%AE%E6%A8%A1%E4%BF%A1%E5%8F%B73-%E8%BF%99%E4%B8%AA%E4%B9%9F%E6%98%AF%E5%B7%AE%E6%A8%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%B0%B1%E6%98%AF%E4%B8%80%E6%9D%A1%E4%BF%A1%E5%8F%B7%E7%BA%BF%E6%B2%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%8F%A6%E4%B8%80%E6%9D%A1%E6%9C%89_hu15154244985965411149.png 480w, /p/emi-emc-esd-ems/%E5%85%B1%E6%A8%A1%E4%BF%A1%E5%8F%B7%E5%B7%AE%E6%A8%A1%E4%BF%A1%E5%8F%B73-%E8%BF%99%E4%B8%AA%E4%B9%9F%E6%98%AF%E5%B7%AE%E6%A8%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%B0%B1%E6%98%AF%E4%B8%80%E6%9D%A1%E4%BF%A1%E5%8F%B7%E7%BA%BF%E6%B2%A1%E5%B9%B2%E6%89%B0%EF%BC%8C%E5%8F%A6%E4%B8%80%E6%9D%A1%E6%9C%89_hu3214452420147300937.png 1024w"
+	loading="lazy"
+	
+		alt="这个也是差模干扰，就是一条信号线没干扰，另一条有"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="104"
+		data-flex-basis="250px"
+	
+></p>
+<p><mark>这个既有共模又有差模，相同的为共模，多出的为差模</mark>
+<img src="/p/emi-emc-esd-ems/image-3.png"
+	width="632"
+	height="587"
+	srcset="/p/emi-emc-esd-ems/image-3_hu17017553888916268304.png 480w, /p/emi-emc-esd-ems/image-3_hu1204757314755800036.png 1024w"
+	loading="lazy"
+	
+		alt="这个既有共模又有差模"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="107"
+		data-flex-basis="258px"
+	
+></p>
+<h3 id="趋肤效应">趋肤效应
+</h3><p><img src="/p/emi-emc-esd-ems/%E4%BB%80%E4%B9%88%E5%8F%AB%E8%B6%8B%E8%82%A4%E6%95%88%E5%BA%94.png"
+	width="1566"
+	height="747"
+	srcset="/p/emi-emc-esd-ems/%E4%BB%80%E4%B9%88%E5%8F%AB%E8%B6%8B%E8%82%A4%E6%95%88%E5%BA%94_hu16923665857789221664.png 480w, /p/emi-emc-esd-ems/%E4%BB%80%E4%B9%88%E5%8F%AB%E8%B6%8B%E8%82%A4%E6%95%88%E5%BA%94_hu13211853724962726759.png 1024w"
+	loading="lazy"
+	
+		alt="趋肤效应"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="209"
+		data-flex-basis="503px"
+	
+></p>
+
 </section>
 
 
@@ -638,7 +1318,7 @@
 
 
         <span>
-            最后更新于 2026-12-06
+            最后更新于 2026-12-08
         </span>
     </section></footer>
 
