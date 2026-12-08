@@ -438,7 +438,7 @@
         </div>
         
         <div>
-            <span class="article-time--words">📝 6636 字</span>
+            <span class="article-time--words">📝 6633 字</span>
         </div>
         
         <div>
@@ -457,8 +457,8 @@
     
     
     <p>  今天想跟大家聊一下关于<strong>EMI、EMC、EMS以及ESD</strong>的相关话题。<br>
-  先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好多没学。但其实准备期末期间，我应该会抽空看一下<strong>高速电路</strong>相关的那本书籍，也会继续学一下<strong>哲学</strong>，因为像<strong>沉淀</strong>一下自己的<strong>心灵</strong>。因为自打分手后，内心一直会有一个结，并不是说学哲学就可以解开这个结，但是我确实觉得，哲学可以让我想明白一些事情。然后中间可能会穿插一些<strong>PCB焊接或者绘制</strong>，又或是开始准备明年<strong>电赛代码的一些基本框架</strong>等等。但主要应该还是开始对<strong>课内</strong>进行研究一下吧。然后如果这期间会有什么其他的意外收获，我就回来继续撰写我的博客，但如果没什么特别的，我应该就会暂时不进行撰写了。然后希望在这个期末准备期间，自己的心灵能得到些许释放吧。  <br>
-  这里在穿插三句值得我思考的话语：<mark>儒家说：无所为而为；道家说：无为无不为；佛家说：无心而为</mark>。<br>
+  先说说今后的安排吧：这篇博客撰写完，我就要去准备我的期末考试了，感觉还有好多没学。但其实准备期末期间，我应该会抽空看一下<strong>高速电路</strong>相关的那本书籍，也会继续学一下<strong>哲学</strong>，因为想<strong>沉淀</strong>一下自己的<strong>心灵</strong>。因为自打分手后，内心一直会有一个结，并不是说学哲学就可以解开这个结，但是我确实觉得，哲学可以让我想明白一些事情。然后中间可能会穿插一些<strong>PCB焊接或者绘制</strong>，又或是开始准备明年<strong>电赛代码的一些基本框架</strong>等等。但主要应该还是开始对<strong>课内</strong>进行研究一下吧。然后如果这期间会有什么其他的意外收获，我就回来继续撰写我的博客，但如果没什么特别的，我应该就会暂时不进行撰写了。然后希望在这个期末准备期间，自己的心灵能得到些许释放吧。  <br>
+  这里在穿插三句值得我思考的话语：<mark>儒家说：无所为而为；道家说：无为而无不为；佛家说：无心而为</mark>。<br>
   <strong>这期间，好好悟一下这三句话吧！</strong><br>
   接下来就回归正题~🫠</p>
 <h2 id="emi的基础介绍">EMI的基础介绍
@@ -467,7 +467,7 @@
 <h3 id="传导骚扰conducted-emission">传导骚扰——<mark>Conducted Emission</mark>
 </h3><p>  <strong>传导骚扰</strong>，就是<strong>电磁噪声</strong>沿着<strong>导体</strong>（电源线或信号线等）<strong>传播</strong>，进而<strong>干扰</strong>到<strong>自身设备其他电路结构</strong>，或者是顺着电线跑到<strong>别的设备</strong>上进行干扰。</p>
 <h3 id="辐射骚扰radiated-emission">辐射骚扰——<mark>Radiated Emission</mark>
-</h3><p>  <strong>辐射骚扰</strong>，就是<strong>电磁噪声</strong>以<strong>电磁波</strong>的形式在<strong>空间</strong>（空气）里<strong>传播</strong>。既可以<strong>辐射隔壁电路板</strong>，也可以<strong>辐射到远处的设备</strong>。</p>
+</h3><p>  <strong>辐射骚扰</strong>，就是<strong>电磁噪声</strong>以<strong>电磁波</strong>的形式在<strong>空间</strong>里<strong>传播</strong>。既可以<strong>辐射隔壁电路板</strong>，也可以<strong>辐射到远处的设备</strong>。</p>
 <h3 id="谐波电流harmonics">谐波电流——<mark>Harmonics</mark>
 </h3><p>  拿<strong>市电</strong>举例子，我们知道，国内市电标准是：<strong>220V、50Hz交流电</strong>，这个<strong>50Hz</strong>我们就称为<strong>基波</strong>。当我们将市电直接去<strong>接一些非线性负载</strong>时。（<strong>非线性负载</strong>指的是：<mark>加在其两端的电压与通过该负载的电流不成正比</mark>），比如<strong>AC-DC开关电源，LED驱动</strong>等，非线性负载<strong>不会</strong>在整个正弦周期<strong>均匀吸收电流</strong>，这就导致了<strong>电流波形会发生畸变</strong>。根据<strong>傅里叶变换</strong>，这些<strong>畸变的电流</strong>可以拆成：<strong>50Hz基波</strong> + <strong>100Hz、150Hz</strong>等整数倍频率的分量，这些<strong>分量</strong>就是<strong>谐波电流</strong>。 <br>
   <strong>谐波电流</strong>会顺着<strong>电源线</strong>流回电网，会<strong>污染电网</strong>，影响同电网上的其他设备。</p>
@@ -492,11 +492,11 @@
 </h2><p>  <strong>EMS</strong>，全称叫做：<strong>Electromagnetic Susceptibility</strong>，中文意思叫做：<strong>电磁敏感度</strong>，大多是叫做：<strong>电磁抗扰度</strong>。<br>
   <strong>EMS</strong>具体可分为：①<mark>传导抗扰度</mark>；②<mark>辐射抗扰度</mark>；③<mark>静电抗扰度</mark>；④<mark>电快速瞬变脉冲群</mark>；⑤<mark>浪涌抗扰度</mark>；⑥<mark>工频磁场抗扰度</mark>；⑦<mark>电压跌落、短时中断</mark>。</p>
 <h3 id="传导抗扰度radiated-immunity">传导抗扰度——<mark>Radiated Immunity</mark>
-</h3><p>  <strong>RS（Radiated Immunity，辐射抗扰度）</strong>
-外部电磁场通过空间辐射耦合至设备，模拟射频设备、电机等辐射源产生的空间电磁波干扰。用于验证设备在电磁场照射下功能是否稳定，干扰传播介质为自由空间。</p>
-<h3 id="辐射抗扰度conducted-immunity">辐射抗扰度——<mark>Conducted Immunity</mark>
 </h3><p>  <strong>CS（Conducted Immunity，传导抗扰度）</strong>
 射频干扰信号耦合在电源线、信号线缆上，沿导体传导进入设备内部。考核线缆引入的射频噪声对电路的影响，干扰依托导线传输。</p>
+<h3 id="辐射抗扰度conducted-immunity">辐射抗扰度——<mark>Conducted Immunity</mark>
+</h3><p>  <strong>RS（Radiated Immunity，辐射抗扰度）</strong>
+外部电磁场通过空间辐射耦合至设备，模拟射频设备、电机等辐射源产生的空间电磁波干扰。用于验证设备在电磁场照射下功能是否稳定，干扰传播介质为自由空间。</p>
 <h3 id="静电抗扰度electrostatic-discharge">静电抗扰度——<mark>Electrostatic Discharge</mark>
 </h3><p>  <strong>ESD（Electrostatic Discharge，静电抗扰度）</strong>
 模拟人体静电放电现象，静电具备极高瞬时电压。分为接触放电与空气放电，容易造成器件损伤、程序异常、逻辑误触发，是人机交互端口重点防护项。</p>
