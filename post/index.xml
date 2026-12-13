@@ -7,7 +7,517 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>车度空间Carring</copyright>
-        <lastBuildDate>Fri, 04 Dec 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 13 Dec 2026 14:45:13 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>三个电容值的“神话”</title>
+        <link>https://Carring06.github.io/p/the-myth-of-three-capacitor-values/</link>
+        <pubDate>Sun, 13 Dec 2026 14:45:13 +0800</pubDate>
+        
+        <guid>https://Carring06.github.io/p/the-myth-of-three-capacitor-values/</guid>
+        <description>&lt;p&gt;  &lt;strong&gt;原文出处&lt;/strong&gt;：本文英文原题为 &lt;strong&gt;《The Myth of Three Capacitor Values》&lt;/strong&gt;，刊载于 &lt;strong&gt;Signal Integrity Journal（信号完整性杂志）2020 年 1 月刊&lt;/strong&gt;，为该期封面文章，作者是著名信号完整性专家 &lt;strong&gt;Eric Bogatin&lt;/strong&gt;。中文转载页面见电子工程专辑（EET-China）：&lt;a class=&#34;link&#34; href=&#34;https://www.eet-china.com/mp/a13090.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;《三个电容值的“神话”》&lt;/a&gt;（发布者：电子森林，2020-03-09）。本页为&lt;strong&gt;全文完整中文翻译&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;使用声明&lt;/strong&gt;：本文翻译&lt;strong&gt;仅用于个人学习用途，无任何商业用途&lt;/strong&gt;。原文文字、插图、图表的著作权均归原作者 &lt;strong&gt;Eric Bogatin&lt;/strong&gt; 及 &lt;strong&gt;Signal Integrity Journal&lt;/strong&gt; 所有，本页仅作个人笔记留存，不作任何形式的商业传播。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;  如今许多设计都会在电源去耦时使用&lt;strong&gt;三个不同容值的电容&lt;/strong&gt;；而当只需要用一颗电容时，也往往选 &lt;strong&gt;0.1 uF&lt;/strong&gt; 这样的小容值。这些推荐做法都建立在&lt;mark&gt;五十年前的假设&lt;/mark&gt;之上，而这些假设在今天早已不再成立。是时候重新审视这些&lt;strong&gt;过时的、遗留的设计准则&lt;/strong&gt;了。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/cover-bogatin.jpeg&#34;
+	width=&#34;650&#34;
+	height=&#34;400&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/cover-bogatin_hu13044939443999940391.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/cover-bogatin_hu14992908242907044706.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;题图：通孔电容与上方贴片 MLCC 的尺寸对照（图片来源：原文）&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;162&#34;
+		data-flex-basis=&#34;390px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;题图　通孔电容（电解电容、瓷片电容）与上方对应的贴片 MLCC：同一容值下，封装形态决定了引线（互连）电感的大小（图片来源：原文）。&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;神话作为一种遗留代码&#34;&gt;神话，作为一种“遗留代码”
+&lt;/h2&gt;&lt;p&gt;  自电子工业诞生之日起，它就一直被&lt;strong&gt;更快、更小、更便宜、更及时（faster, smaller, cheaper, now）&lt;strong&gt;这四股力量拽向未来。正是这四股力量，持续推动着技术、材料、制造与设计领域不断发生&lt;/strong&gt;革命性&lt;/strong&gt;与&lt;strong&gt;渐进性&lt;/strong&gt;的演进。&lt;/p&gt;
+&lt;p&gt;  有时，我们在上一代技术中所采用的设计原则，到了下一代就变成了“&lt;mark&gt;遗留代码&lt;/mark&gt;”（legacy code），不再适用。对某一种互连技术组合行之有效的方法，未必适用于另一种新的组合。于是，这条遗留的设计准则就变成了一个&lt;strong&gt;神话（myth）&lt;/strong&gt;，理应被重新评估。&lt;/p&gt;
+&lt;h2 id=&#34;唯一不变的就是变化&#34;&gt;唯一不变的就是变化
+&lt;/h2&gt;&lt;p&gt;  我们这个行业经历过一次次革命性的跨越：从&lt;strong&gt;电子管&lt;/strong&gt;到&lt;strong&gt;晶体管&lt;/strong&gt;，到&lt;strong&gt;集成电路&lt;/strong&gt;，再到&lt;strong&gt;封装内系统（SiP）&lt;/strong&gt;；我们也经历过从&lt;strong&gt;分立导线&lt;/strong&gt;，到&lt;strong&gt;单层／双层印制电路板&lt;/strong&gt;，到&lt;strong&gt;多层板&lt;/strong&gt;，再到 &lt;strong&gt;HDI 技术&lt;/strong&gt;的跨越；我们还见证了器件封装从早期的&lt;strong&gt;通孔器件&lt;/strong&gt;（如简单的金属壳封装）到 &lt;strong&gt;DIP&lt;/strong&gt;，到&lt;strong&gt;大尺寸针栅阵列（PGA）&lt;/strong&gt;，再到带引线框架的&lt;strong&gt;表面贴装封装&lt;/strong&gt;，到&lt;strong&gt;小型有机印制电路基板&lt;/strong&gt;，到&lt;strong&gt;球栅阵列（BGA）&lt;/strong&gt;，到&lt;strong&gt;芯片级封装（CSP）&lt;/strong&gt;，直至**多芯片模块（MCM）**的演进。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;图 1&lt;/strong&gt; 给出了四个具有代表性的电路板与封装技术世代的“时间切片”。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig1-four-generations.jpeg&#34;
+	width=&#34;814&#34;
+	height=&#34;156&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig1-four-generations_hu3939787519097292367.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig1-four-generations_hu15077738064142841480.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 1　四个时代的时间切片&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;521&#34;
+		data-flex-basis=&#34;1252px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 1　四个时代的时间切片。从左至右依次为：电子管与分立导线、电子管与电路板、分立晶体管与电路板、以及表面贴装 BGA 封装配合多层电路板。&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;技术世代对设计的影响&#34;&gt;技术世代对设计的影响
+&lt;/h2&gt;&lt;p&gt;  信号与互连之间相互作用所遵循的&lt;strong&gt;基本原理并没有改变&lt;/strong&gt;——它们依然建立在已经有 &lt;strong&gt;150 年历史&lt;/strong&gt;的&lt;strong&gt;麦克斯韦方程组&lt;/strong&gt;之上。真正发生演变的，是我们&lt;strong&gt;如何落实&lt;/strong&gt;这些设计原理、并&lt;strong&gt;如何把它们转化&lt;/strong&gt;为设计准则的方式，而这种演变是与每一代封装与互连技术同步发生的。&lt;/p&gt;
+&lt;p&gt;  在使用分立导线的&lt;strong&gt;电子管时代早期&lt;/strong&gt;，互连往往是“透明”的、可以忽略的。一旦互连开始变得重要，第一个出问题的通常是由于&lt;strong&gt;大回路电感&lt;/strong&gt;引起的&lt;strong&gt;串扰&lt;/strong&gt;。当时流行两条设计原则：&lt;strong&gt;“越短越好”&lt;/strong&gt;，以及&lt;strong&gt;把电源线与地线捆在一起走&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  当&lt;strong&gt;多层板&lt;/strong&gt;问世之后，一部分“遗留代码”仍然被沿用：人们依旧把电源和地当作&lt;strong&gt;分立导线&lt;/strong&gt;来布线，而不去使用&lt;strong&gt;地平面&lt;/strong&gt;。这种“电源与地必须捆在一起”的遗留习惯，在早期的一些设计中&lt;strong&gt;阻碍了地平面的引入&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  当&lt;strong&gt;时钟频率上升到 20 MHz 以上&lt;/strong&gt;，&lt;strong&gt;传输线效应&lt;/strong&gt;开始占据主导地位，&lt;strong&gt;受控阻抗、布线拓扑与端接策略&lt;/strong&gt;成了互连设计的重要驱动力。而“越短越好”这条遗留代码，则使一些工程师&lt;strong&gt;不太愿意&lt;/strong&gt;采用&lt;strong&gt;菊花链（daisy chain）布线拓扑&lt;/strong&gt;——尽管这种拓扑可能带来更长的路径，却能换来更低的反射噪声。&lt;/p&gt;
+&lt;p&gt;  当我们进入 &lt;strong&gt;1 Gbps&lt;/strong&gt; 时代，&lt;strong&gt;损耗&lt;/strong&gt;变得重要起来，我们开始选用常见的&lt;strong&gt;环氧-玻璃布&lt;/strong&gt;之外的其他材料，以工程化地获得更低的损耗。在使用这些&lt;strong&gt;低损耗层压板&lt;/strong&gt;时我们发现：当速率超过 &lt;strong&gt;5 Gbps&lt;/strong&gt; 后，&lt;strong&gt;铜损&lt;/strong&gt;比预期更高，而且&lt;strong&gt;铜箔越光滑越好&lt;/strong&gt;。当速率超过 &lt;strong&gt;10 Gbps&lt;/strong&gt;，我们又发现：这个沿用五十年的、用&lt;strong&gt;玻璃纤维增强&lt;/strong&gt;方式制造电路板的老办法，会带来一个&lt;strong&gt;新问题&lt;/strong&gt;——&lt;strong&gt;玻璃纤维编织歪斜（glass / fiber weave skew）&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;新技术需要新规则。&lt;strong&gt;在多千兆互连的时代，那些关于&lt;/strong&gt;高剥离强度、环氧玻璃电路板&lt;/strong&gt;的老规则，未必还是最好的设计准则。&lt;/p&gt;
+&lt;h2 id=&#34;行业专家引领方向&#34;&gt;行业专家引领方向
+&lt;/h2&gt;&lt;p&gt;  我们在电子产品中&lt;strong&gt;日常使用&lt;/strong&gt;的设计准则，都是由&lt;strong&gt;行业领军企业&lt;/strong&gt;发展出来的。这些公司拥有专职从事&lt;strong&gt;信号完整性、电源完整性、EMC、材料、制造、可靠性与系统集成&lt;/strong&gt;的专家，他们总是在&lt;strong&gt;技术最前沿&lt;/strong&gt;推出产品。这些专家会把基本原理应用到他们所引入的&lt;strong&gt;新材料、IC 工艺与互连技术&lt;/strong&gt;上，据此建立新的设计准则。&lt;/p&gt;
+&lt;p&gt;  但有时，在某一代技术中行之有效的做法，到了下一代就变成了&lt;strong&gt;神话&lt;/strong&gt;。由于这些设计规则是由专家建立的，行业里的其他人往往&lt;strong&gt;不愿意舍弃&lt;/strong&gt;旧的设计准则，而是继续把它们沿用到&lt;strong&gt;可能并不适用&lt;/strong&gt;的新一代技术中。于是它们就变成了&lt;strong&gt;盘踞在我们工具箱里的神话&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  如果上一次设计按照这些旧准则做成功了，人们往往会认为&lt;strong&gt;正是这些准则&lt;/strong&gt;带来了成功——尽管事实可能恰恰相反，成功是&lt;strong&gt;无视&lt;/strong&gt;这些准则的结果。有时遗留代码是中性的，有时它是有害的。即便它是中性的，只要它&lt;strong&gt;阻碍了更好准则的建立&lt;/strong&gt;，它就变成了负面因素，变成了一个&lt;strong&gt;随时应被取代的神话&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  像“每个电源引脚配三个不同容值的电容做去耦”这类会&lt;strong&gt;损害下一代设计性能&lt;/strong&gt;的设计准则神话，永远都应该被重新评估。&lt;/p&gt;
+&lt;h2 id=&#34;高频电容的由来&#34;&gt;“高频电容”的由来
+&lt;/h2&gt;&lt;p&gt;  当&lt;strong&gt;安装电感大于约 1 nH&lt;/strong&gt; 时，一颗真实电容的理想等效电路可以用一个简单的&lt;strong&gt;串联 RLC 电路&lt;/strong&gt;很好地描述。而当安装电感&lt;strong&gt;低于 1 nH&lt;/strong&gt; 时，会出现新的效应，此时用&lt;strong&gt;传输线模型&lt;/strong&gt;来描述真实电容才更准确。&lt;/p&gt;
+&lt;p&gt;  这个简单的 RLC 模型适用于&lt;strong&gt;大多数世代的电容&lt;/strong&gt;。&lt;strong&gt;图 2&lt;/strong&gt; 给出了一颗真实的 &lt;strong&gt;SMT MLCC&lt;/strong&gt; 电容的实测阻抗，以及理想 RLC 串联电路的仿真阻抗。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig2-measured-impedance.jpeg&#34;
+	width=&#34;392&#34;
+	height=&#34;524&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig2-measured-impedance_hu7851824902978223085.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig2-measured-impedance_hu13028119250562566378.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 2　真实 SMT 电容的实测阻抗（蓝色）与相位，以及简单 RLC 电路模型的仿真阻抗（红色）&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;74&#34;
+		data-flex-basis=&#34;179px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 2　真实 SMT 电容的实测阻抗（蓝色）与相位，以及简单 RLC 电路模型的仿真阻抗（红色）。实测相位与仿真相位之间的差异，反映了真实电容中存在、而简单 RLC 模型未包含的 ESR 行为。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  这个串联 RLC 模型，是&lt;strong&gt;在电解电容、钽电容、陶瓷电容、MLCC 电容&lt;/strong&gt;（无论通孔还是表面贴装）这一整个技术范围内&lt;strong&gt;普遍适用&lt;/strong&gt;的最简模型。它只是一个&lt;strong&gt;一阶模型&lt;/strong&gt;，许多真实电容用&lt;strong&gt;二阶模型&lt;/strong&gt;可以匹配得好得多；但这个一阶模型已经足以让我们看清&lt;strong&gt;三个重要参数&lt;/strong&gt;各自的作用。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;理想电容 C&lt;/strong&gt; 对应&lt;strong&gt;低频&lt;/strong&gt;下的阻抗行为；&lt;strong&gt;电阻 R&lt;/strong&gt; 通常被称为&lt;strong&gt;等效串联电阻（ESR）&lt;/strong&gt;，它来自真实电容的&lt;strong&gt;引线、极板的金属化&lt;/strong&gt;，以及（程度较小的）电容内部的其他损耗机制；&lt;strong&gt;电感 L&lt;/strong&gt; 被称为&lt;strong&gt;等效串联电感（ESL）&lt;/strong&gt;，它主要来自电容的&lt;strong&gt;内部结构&lt;/strong&gt;，以及电路板上从电容连接到 IC 引脚的那段&lt;strong&gt;电源与地路径&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  在&lt;strong&gt;通孔电容&lt;/strong&gt;的年代——那已经是五十多年前的事了——常用的两类电容技术是&lt;strong&gt;电解电容&lt;/strong&gt;和&lt;strong&gt;瓷片电容&lt;/strong&gt;，&lt;strong&gt;图 3&lt;/strong&gt; 给出了它们的实例。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc.jpeg&#34;
+	width=&#34;477&#34;
+	height=&#34;296&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc_hu4072377933494534112.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc_hu11621674036750605065.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 3　电解电容与瓷片电容的实例&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;161&#34;
+		data-flex-basis=&#34;386px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 3　电解电容与瓷片电容的实例。物理尺寸更小的电容，容值更小、ESL 更小、ESR 更大。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  无论是电解电容还是瓷片电容技术，&lt;strong&gt;能做到的容值&lt;/strong&gt;与它的&lt;strong&gt;物理尺寸和引线长度&lt;/strong&gt;之间都存在&lt;strong&gt;直接的绑定关系&lt;/strong&gt;：容值越大，电容的物理尺寸就越大。&lt;/p&gt;
+&lt;p&gt;  而由于 &lt;strong&gt;ESL 同样取决于电容的物理尺寸和引线长度&lt;/strong&gt;，&lt;strong&gt;大容值电容的 ESL 也就更大&lt;/strong&gt;。举例来说，一颗 &lt;strong&gt;47 uF&lt;/strong&gt; 的电解电容，其 ESL 可能高达 &lt;strong&gt;30 nH&lt;/strong&gt;；而一颗小小的 &lt;strong&gt;0.1 uF&lt;/strong&gt; 瓷片电容，ESL 可能低至 &lt;strong&gt;7 nH&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  连 &lt;strong&gt;ESR&lt;/strong&gt; 也会随电容技术与尺寸而变化。电解电容的 ESR 大约在 &lt;strong&gt;0.1～5 Ω&lt;/strong&gt; 量级；尺寸更小的电容通常 ESR 更大；瓷片电容的 ESR 则在 &lt;strong&gt;0.1～1 Ω&lt;/strong&gt; 量级。&lt;/p&gt;
+&lt;p&gt;  容值与 ESL 之间的这种绑定关系，会&lt;strong&gt;显著改变&lt;/strong&gt;大容值电容与小容值电容的&lt;strong&gt;阻抗曲线&lt;/strong&gt;。在&lt;strong&gt;低频&lt;/strong&gt;下，真实电容的阻抗基本就是它的&lt;strong&gt;容抗&lt;/strong&gt;；在&lt;strong&gt;高频&lt;/strong&gt;下，真实电容的阻抗基本就是它的&lt;strong&gt;引线感抗&lt;/strong&gt;。&lt;strong&gt;图 4&lt;/strong&gt; 给出了三颗不同电容、三条不同阻抗曲线的例子，它们一阶模型的元件参数大致如图 4（a）所示：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4a-spice-values.jpeg&#34;
+	width=&#34;496&#34;
+	height=&#34;123&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4a-spice-values_hu1103751572947994071.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4a-spice-values_hu3171833352934535382.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 4（a）　三颗示例电容一阶 RLC 模型的元件参数取值&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;403&#34;
+		data-flex-basis=&#34;967px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 4（a）　三颗示例电容一阶 RLC 模型的元件参数取值：C = 10 uF / 1 uF / 0.1 uF，ESL = 30 nH / 15 nH / 7 nH，ESR = 1 Ω / 0.1 Ω / 0.1 Ω（图片来源：原文）。注意这里“容值越大、ESL 越大”的关系，正是通孔器件时代的特征。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles.jpeg&#34;
+	width=&#34;469&#34;
+	height=&#34;324&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles_hu1644441737660132742.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles_hu18115031370112835999.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 4　这三颗电容的仿真阻抗曲线&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;144&#34;
+		data-flex-basis=&#34;347px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 4　这三颗电容的仿真阻抗曲线。容值最小的那颗，在高频处提供了最低的阻抗。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  对于带引线的&lt;strong&gt;通孔电容&lt;/strong&gt;来说，一般确实成立：&lt;strong&gt;容值越小、尺寸越小，就能以更低的回路电感安装&lt;/strong&gt;。这意味着它们在&lt;strong&gt;更高频率&lt;/strong&gt;上具有&lt;strong&gt;更低的阻抗&lt;/strong&gt;。因此，当需要一颗在&lt;strong&gt;高频&lt;/strong&gt;下阻抗很低的通孔电容时，就选&lt;strong&gt;小容值、小尺寸&lt;/strong&gt;的那颗。&lt;/p&gt;
+&lt;p&gt;  这正是小容值电容常被称为“&lt;mark&gt;高频电容&lt;/mark&gt;”的原因：由于引线更短，只要以&lt;strong&gt;低回路电感&lt;/strong&gt;的方式装到电路板上，它们就能在&lt;strong&gt;高频&lt;/strong&gt;处提供&lt;strong&gt;最低的阻抗&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  如果我们希望&lt;strong&gt;既&lt;/strong&gt;在低频获得最低阻抗，&lt;strong&gt;又&lt;/strong&gt;在高频获得最低阻抗，一种常见做法就是把&lt;strong&gt;两颗或三颗电容并联&lt;/strong&gt;：&lt;strong&gt;大容值电容&lt;/strong&gt;负责提供&lt;strong&gt;低频&lt;/strong&gt;低阻抗，&lt;strong&gt;小容值电容&lt;/strong&gt;凭借更低的 ESL 负责提供&lt;strong&gt;高频&lt;/strong&gt;低阻抗。并联组合把两种配置的优点都利用了起来。&lt;/p&gt;
+&lt;h2 id=&#34;mlcc-电容以及高频电容神话的破灭&#34;&gt;MLCC 电容，以及“高频电容”神话的破灭
+&lt;/h2&gt;&lt;p&gt;  当我们转向基于 &lt;strong&gt;MLCC 表面贴装技术&lt;/strong&gt;的电容时，电容的特性与&lt;strong&gt;带引线电容&lt;/strong&gt;就&lt;strong&gt;大不相同&lt;/strong&gt;了。&lt;strong&gt;图 5&lt;/strong&gt; 给出了 &lt;strong&gt;1206&lt;/strong&gt; 封装 MLCC 的实例，它们的容值与对应瓷片电容的容值相同。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig5-mlcc-1206.jpeg&#34;
+	width=&#34;275&#34;
+	height=&#34;451&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig5-mlcc-1206_hu17483988488694716610.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig5-mlcc-1206_hu6003710371169138656.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 5　1206 封装的 MLCC 电容（上）与对应容值的瓷片电容（下）&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;60&#34;
+		data-flex-basis=&#34;146px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 5　1206 封装的 MLCC 电容（上）与对应容值的瓷片电容（下）。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  通常，&lt;strong&gt;在完全相同的本体尺寸内&lt;/strong&gt;，可以做出&lt;strong&gt;范围极宽&lt;/strong&gt;的各种容值：在 &lt;strong&gt;0402&lt;/strong&gt; 封装里做出 &lt;strong&gt;10 uF&lt;/strong&gt;，和在 0402 里做出 &lt;strong&gt;0.01 uF&lt;/strong&gt;，难度是一样的。这意味着：只要 MLCC 被&lt;strong&gt;最优地集成&lt;/strong&gt;到电路板上，它的 &lt;strong&gt;ESL 就与自身容值无关&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  事实上，采用&lt;strong&gt;低回路电感设计&lt;/strong&gt;，即使在&lt;strong&gt;两层板&lt;/strong&gt;上，MLCC 的 ESL 也能被做到&lt;strong&gt;小于 1 nH&lt;/strong&gt;。&lt;strong&gt;图 6&lt;/strong&gt; 是一颗 &lt;strong&gt;1 uF&lt;/strong&gt; MLCC 在&lt;strong&gt;两层、63 mil 厚&lt;/strong&gt;电路板上的实测阻抗曲线，其 ESL 为 &lt;strong&gt;0.620 nH&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured.jpeg&#34;
+	width=&#34;469&#34;
+	height=&#34;506&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured_hu965804083610043330.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured_hu12452621336485488909.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 6　一颗 1 uF MLCC 在 ESL 为 0.620 nH 的电路板上的实测阻抗曲线&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;92&#34;
+		data-flex-basis=&#34;222px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 6　一颗 1 uF MLCC 在 ESL 为 0.620 nH 的电路板上的实测阻抗曲线。这同时也说明了：当安装电感小于 1 nH 时，需要用到二阶模型。测量数据由 Picotest 提供。图中还对比了“仅 1 个地过孔（L ≈ 620 pH）”与“12 个地过孔（L ≈ 450 pH）”两种安装方式——同一颗电容，&lt;mark&gt;安装方式不同，高频阻抗就不同&lt;/mark&gt;。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  一颗 &lt;strong&gt;10 uF&lt;/strong&gt; 的 MLCC 和一颗 &lt;strong&gt;0.1 uF&lt;/strong&gt; 的 MLCC，会具有&lt;strong&gt;完全相同的高频阻抗&lt;/strong&gt;。&lt;mark&gt;小容值的那颗不再是“高频电容”了&lt;/mark&gt;——事实上，&lt;strong&gt;10 uF 的 MLCC 同样也是“高频电容”&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  如果设计中&lt;strong&gt;低 ESL 是有价值的&lt;/strong&gt;，那就&lt;strong&gt;永远应该用 MLCC&lt;/strong&gt;。哪怕是一颗 &lt;strong&gt;10 uF&lt;/strong&gt; 的 MLCC，其 ESL 也可以&lt;strong&gt;不到&lt;/strong&gt;“高频”瓷片电容 ESL 的 &lt;strong&gt;10%&lt;/strong&gt;，阻抗同样如此。&lt;/p&gt;
+&lt;p&gt;  在&lt;strong&gt;较老的产品&lt;/strong&gt;中，当人们用&lt;strong&gt;通孔电容&lt;/strong&gt;时，小容值确实意味着更低的 ESL、以及更高频率下更低的阻抗。当板上&lt;strong&gt;一个电源引脚只有一颗电容的位置&lt;/strong&gt;、而该引脚的瞬态电流又很小时，就会指定用一颗&lt;strong&gt;低电感的“高频”电容&lt;/strong&gt;，也就是一个&lt;strong&gt;小容值&lt;/strong&gt;——典型值是 &lt;strong&gt;0.1 uF&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  当&lt;strong&gt;一个引脚有三个电容的位置&lt;/strong&gt;时，通常会指定&lt;strong&gt;三个不同容值&lt;/strong&gt;的电容。这样相比只用一种容值，可以&lt;strong&gt;同时&lt;/strong&gt;获得高频低阻抗和低频低阻抗。&lt;strong&gt;图 7&lt;/strong&gt; 就是一张体现这些常见规格的典型原理图。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig7-typical-schematic.jpeg&#34;
+	width=&#34;474&#34;
+	height=&#34;346&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig7-typical-schematic_hu11328814771202251798.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig7-typical-schematic_hu9512968671319277595.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 7　一张典型电路示例：三个不同容值组成的去耦网络，以及一个小容值的单颗电容&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;136&#34;
+		data-flex-basis=&#34;328px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 7　一张典型电路示例：由三个不同容值组成的去耦网络，以及一颗小容值的单颗电容。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  然而，这张原理图示例&lt;strong&gt;并不是&lt;/strong&gt;取自某个使用通孔元件、通孔电容的&lt;strong&gt;老设计&lt;/strong&gt;，而是取自一块 &lt;strong&gt;120 MHz 的、处于技术前沿的 Cortex M4 微控制器板&lt;/strong&gt;——它&lt;strong&gt;全部&lt;/strong&gt;使用 &lt;strong&gt;MLCC&lt;/strong&gt; 设计并装配。&lt;strong&gt;“高频电容”的神话&lt;/strong&gt;就这样被带进了这份设计，正如它也被带进了许多其他设计一样：那些设计依然会指定用&lt;strong&gt;小容值电容作为唯一电容&lt;/strong&gt;，并对&lt;strong&gt;大电流引脚使用三个不同容值&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  &lt;mark&gt;“高频电容”的神话&lt;/mark&gt;，以及“使用三个不同容值”的做法，就是一段至今仍残留在许多现代设计中的&lt;strong&gt;遗留代码&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id=&#34;孰优孰劣&#34;&gt;孰优孰劣？
+&lt;/h2&gt;&lt;p&gt;  那么，究竟哪个更好：&lt;strong&gt;三个容值各差十倍&lt;/strong&gt;的电容，还是&lt;strong&gt;三个容值完全相同&lt;/strong&gt;的电容？&lt;/p&gt;
+&lt;p&gt;  很遗憾，&lt;strong&gt;只有&lt;/strong&gt;在拥有&lt;strong&gt;所有元件的精确模型&lt;/strong&gt;的前提下做&lt;strong&gt;系统级分析&lt;/strong&gt;，才有可能回答这个问题。&lt;/p&gt;
+&lt;p&gt;  如果规格书里的建议是“使用三个不同容值的电容”，那么&lt;strong&gt;写这份规格书的工程师很可能根本没有做过任何分析&lt;/strong&gt;，只是在套用一条&lt;strong&gt;基于“高频电容”神话、已沿用五十年&lt;/strong&gt;的设计准则。这条建议背后的理由，随着 &lt;strong&gt;20 年前 MLCC 电容的问世&lt;/strong&gt;就已经消失了。&lt;strong&gt;请对这样的 PDN 设计保持怀疑。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  在这种情况下，你用什么都&lt;strong&gt;可能无所谓&lt;/strong&gt;。你的产品也许&lt;strong&gt;照样能工作&lt;/strong&gt;——但很可能&lt;strong&gt;并不是因为这些电容值&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  当&lt;strong&gt;三个不同容值、ESL 相同&lt;/strong&gt;的电容并联时，在它们各自的自谐振频率之间，会产生&lt;strong&gt;两个并联谐振峰&lt;/strong&gt;。峰值阻抗的大小与&lt;strong&gt;相邻电容的容值和电感&lt;/strong&gt;、以及&lt;strong&gt;电容的 ESR&lt;/strong&gt; 有关。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;图 8&lt;/strong&gt; 给出了三组、每组三颗电容的组合的仿真阻抗曲线。第一组是&lt;strong&gt;用通孔技术实现的 10 uF、1 uF、0.1 uF&lt;/strong&gt; 推荐组合；第二组是&lt;strong&gt;用 MLCC 技术实现的同一组合&lt;/strong&gt;；第三组是&lt;strong&gt;三颗完全相同的 10 uF MLCC&lt;/strong&gt;。MLCC 的 ESL 取 &lt;strong&gt;1 nH&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig8-three-vs-identical.jpeg&#34;
+	width=&#34;471&#34;
+	height=&#34;309&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig8-three-vs-identical_hu1962555356853079727.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig8-three-vs-identical_hu10419312468216133892.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 8　三颗不同容值 MLCC 与三颗相同容值 MLCC 的仿真阻抗曲线对比&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;152&#34;
+		data-flex-basis=&#34;365px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 8　三颗不同容值 MLCC 与三颗相同容值 MLCC 的仿真阻抗曲线对比。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  三颗&lt;strong&gt;同为一个大容值&lt;/strong&gt;的电容，可能在整个频段上提供&lt;strong&gt;比三颗不同容值更低的阻抗&lt;/strong&gt;（而且在中间频段&lt;strong&gt;没有并联谐振峰&lt;/strong&gt;），但这&lt;strong&gt;并不意味着&lt;/strong&gt;它就是更稳健的方案。&lt;/p&gt;
+&lt;p&gt;  上一个产品也许能正常工作，但你&lt;strong&gt;完全不知道&lt;/strong&gt;这个设计到底有多稳健，也不知道那些&lt;strong&gt;无法追溯、无法复现的故障&lt;/strong&gt;，是否恰恰是因为&lt;strong&gt;数据图样的某种特定组合&lt;/strong&gt;遇上了&lt;strong&gt;并联谐振处那个略偏高的阻抗&lt;/strong&gt;，从而产生了过大的开关噪声。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;不要被误导&lt;/strong&gt;，以为“三个不同容值”是稳健策略，或者“三个相同容值”就更稳健。&lt;strong&gt;没有系统级分析&lt;/strong&gt;，这两种做法可能&lt;strong&gt;同样可接受、同样勉强、或者因同样的缺陷而失效&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id=&#34;测出来的质量test-in-quality&#34;&gt;“测出来”的质量（Test-In Quality）
+&lt;/h2&gt;&lt;p&gt;  如果你不打算自己做系统级分析，那就&lt;strong&gt;准备一套彻底的测试方案&lt;/strong&gt;，以便找出 PDN 中的薄弱环节，把质量**“测进去”（test-in the quality）**。&lt;/p&gt;
+&lt;p&gt;  彻底测试方案的一部分，是&lt;strong&gt;在 PDN 上做面向测试的设计（DFT）&lt;/strong&gt;。你越能用&lt;strong&gt;高带宽的检测线（sense line）&lt;strong&gt;刻画噪声——&lt;strong&gt;不仅&lt;/strong&gt;在板级、&lt;strong&gt;还要到芯片焊盘（die pad）上&lt;/strong&gt;——你就越能&lt;/strong&gt;把一个去耦策略和另一个去耦策略&lt;/strong&gt;放在一起比较。&lt;strong&gt;图 9&lt;/strong&gt; 是在 I/O 翻转时，&lt;strong&gt;芯片内部电源轨&lt;/strong&gt;与&lt;strong&gt;板级&lt;/strong&gt;上测得的电压噪声示例：在 &lt;strong&gt;5 V&lt;/strong&gt; 电源轨上，&lt;strong&gt;片上电压噪声峰峰值达 600 mV&lt;/strong&gt;，而&lt;strong&gt;板级电压噪声峰峰值只有 75 mV&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise.jpeg&#34;
+	width=&#34;492&#34;
+	height=&#34;251&#34;
+	srcset=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise_hu2221721923151305139.jpeg 480w, https://Carring06.github.io/p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise_hu15327986062226105199.jpeg 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图 9　同一条电源轨上，通过检测线在芯片内部测得的电压噪声，与板级测得的电压噪声&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;196&#34;
+		data-flex-basis=&#34;470px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;图 9　同一条电源轨上，通过检测线在芯片内部测得的电压噪声，与板级测得的电压噪声。两者量程相同，均为 200 mV/div。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  无论是什么应用，&lt;strong&gt;更低的安装回路电感永远都是有价值的&lt;/strong&gt;。这正是为什么 &lt;strong&gt;MLCC 去耦电容应该永远是板上第二个被摆放的元件&lt;/strong&gt;——这样它们才能以&lt;strong&gt;实际可行的最低安装电感&lt;/strong&gt;完成布线。&lt;/p&gt;
+&lt;p&gt;  如果某个引脚上&lt;strong&gt;只指定一颗电容&lt;/strong&gt;（这是许多小电流应用的常见做法），那么在&lt;strong&gt;可接受的额定电压&lt;/strong&gt;下，&lt;strong&gt;永远选用实际可行范围内最小本体尺寸所能提供的最大容值&lt;/strong&gt;。不过，在没有系统级分析的情况下，这依然&lt;strong&gt;不能保证&lt;/strong&gt;产品稳健，&lt;strong&gt;一套彻底的测试方案是必不可少的&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id=&#34;设计进去的质量正确的去耦电容策略&#34;&gt;“设计进去”的质量：正确的去耦电容策略
+&lt;/h2&gt;&lt;p&gt;  “使用三个不同容值的去耦电容”这一做法，建立在**“小容值电容就是高频电容”这个过时假设&lt;strong&gt;之上。在我们这个 &lt;strong&gt;MLCC 电容&lt;/strong&gt;的时代，这个假设已不成立，那么&lt;/strong&gt;更好的建议&lt;strong&gt;是什么？很遗憾，答案是：&lt;/strong&gt;“要看具体情况。”（it depends）**&lt;/p&gt;
+&lt;p&gt;  不过，仍有一些&lt;strong&gt;适用于大多数系统&lt;/strong&gt;的通用设计准则。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;任何 PDN 的目标&lt;/strong&gt;，都是为需要供电的元件提供一个&lt;strong&gt;直流电压&lt;/strong&gt;，并使其&lt;strong&gt;噪声水平在该应用可接受的范围内&lt;/strong&gt;。用于去耦的 MLCC 电容，只是&lt;strong&gt;一个好的 PDN 策略的一部分&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  PDN 设计的基本原则之一，是&lt;strong&gt;让从 IC 焊盘看进去的阻抗曲线保持平坦&lt;/strong&gt;，并保持在一个&lt;strong&gt;可接受的低&lt;/strong&gt;数值上。这意味着：通常要&lt;strong&gt;通过增加电容&lt;/strong&gt;来&lt;strong&gt;压低并联谐振峰&lt;/strong&gt;，&lt;strong&gt;降低回路电感&lt;/strong&gt;，并&lt;strong&gt;通过使用不同容值的电容或采用受控 ESR&lt;/strong&gt;（这会降低谐振峰的 Q 值）来**“雕琢”这条阻抗曲线**。&lt;/p&gt;
+&lt;p&gt;  这有时会转化为&lt;strong&gt;足够的体电容（bulk capacitance）&lt;/strong&gt;，使&lt;strong&gt;VRM 与体电容之间的谐振峰&lt;/strong&gt;被压低。而在&lt;strong&gt;高频端&lt;/strong&gt;，&lt;strong&gt;板级平坦的阻抗曲线&lt;/strong&gt;有助于&lt;strong&gt;抑制&lt;/strong&gt;由&lt;strong&gt;片上电容与封装引线电感并联谐振&lt;/strong&gt;所形成的 &lt;strong&gt;Bandini 山（Bandini Mountain）&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  选电容值，需要在&lt;strong&gt;一端是 VRM、另一端是耗电元件&lt;/strong&gt;的范围内做&lt;strong&gt;系统级分析&lt;/strong&gt;。在通过各项安装设计把电容的回路电感做到实际可行的最低的同时，&lt;strong&gt;始终&lt;/strong&gt;值得用 &lt;strong&gt;3D 仿真器&lt;/strong&gt;与&lt;strong&gt;基于测量的建模工具&lt;/strong&gt;，为 PDN 各元件建立&lt;strong&gt;精确模型&lt;/strong&gt;，从而对整个系统进行仿真。&lt;strong&gt;VRM 的精确模型、每条电源轨的片上电容、以及封装引线电感&lt;/strong&gt;，都是为得到稳健设计而做的整体分析的一部分。&lt;/p&gt;
+&lt;p&gt;  当&lt;strong&gt;封装上存在大量去耦&lt;/strong&gt;时，&lt;strong&gt;体电容与 MLCC 的低频特性&lt;/strong&gt;就更为重要；而当&lt;strong&gt;片上电容与封装引线电感占据主导&lt;/strong&gt;、二者并联谐振形成一座巨大的 &lt;strong&gt;Bandini 山&lt;/strong&gt;时，由&lt;strong&gt;板级 MLCC 所塑造的平坦阻抗曲线来提供阻尼&lt;/strong&gt;就非常重要。&lt;/p&gt;
+&lt;p&gt;  很遗憾，&lt;strong&gt;除了使用受控 ESR 电容之外，任何“只挑三个电容值”的组合，都无法在板级为 Bandini 山提供任何阻尼&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  以上只是对&lt;strong&gt;真正支撑一个优化且高性价比去耦策略的那些设计驱动力&lt;/strong&gt;的一瞥。&lt;strong&gt;第一步是识别问题，第二步是找出问题的根本原因，第三步是确定整体的 PDN 设计策略&lt;/strong&gt;——使其提供可接受的噪声，而&lt;strong&gt;优化的去耦策略只是其中的一部分&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  各系统的&lt;strong&gt;目标阻抗&lt;/strong&gt;跨越了&lt;strong&gt;六个数量级以上&lt;/strong&gt;：从许多 &lt;strong&gt;IoT 应用中高于 10 Ω&lt;/strong&gt;，到&lt;strong&gt;大型网络处理器产品中小于 10 µΩ&lt;/strong&gt;。因此&lt;strong&gt;并不存在唯一一种高性价比策略&lt;/strong&gt;，而是&lt;strong&gt;有很多种&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  不过，那就是另一章的故事了。&lt;/p&gt;
+&lt;h2 id=&#34;总结&#34;&gt;总结
+&lt;/h2&gt;&lt;p&gt;  “使用三个不同容值电容”这一做法的&lt;strong&gt;起源&lt;/strong&gt;，是基于&lt;strong&gt;通孔、带引线电容&lt;/strong&gt;的使用。&lt;strong&gt;容值更小的电容，一般 ESL 更低、高频阻抗更低&lt;/strong&gt;。在通孔电容时代，使用三个不同容值&lt;strong&gt;确实具有性能优势&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  但对于已经使用了 &lt;strong&gt;20 多年&lt;/strong&gt;的 &lt;strong&gt;MLCC 电容&lt;/strong&gt;而言，这些&lt;strong&gt;老的、遗留的设计准则已不再适用&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  当设计里&lt;strong&gt;只指定一颗、或指定三颗电容&lt;/strong&gt;做去耦时，很可能是因为&lt;strong&gt;根本没有对这个设计做过任何分析&lt;/strong&gt;；被沿用的只是“&lt;strong&gt;上一次设计什么能用，下一次设计就推荐什么&lt;/strong&gt;”。这个设计&lt;strong&gt;确实能用&lt;/strong&gt;——尽管用了三个不同容值；而且很可能，&lt;strong&gt;换成三个相同容值也一样能用&lt;/strong&gt;。在这种情况下，你的设计的稳健性是**“测进去的（tested in）”&lt;strong&gt;，而不是&lt;/strong&gt;“设计进去的（designed in）”**。&lt;/p&gt;
+&lt;p&gt;  最好的做法，&lt;strong&gt;永远是自己做分析&lt;/strong&gt;：把&lt;strong&gt;供电系统的其余部分&lt;/strong&gt;一并纳入，并在条件允许时，为&lt;strong&gt;所有元件&lt;/strong&gt;——按照它们&lt;strong&gt;实际安装进系统&lt;/strong&gt;的状态——建立&lt;strong&gt;精确模型&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  如果你的设计指定了三个不同容值的电容，那你可能正在遵循一条&lt;strong&gt;已经沿用了 20 多年&lt;/strong&gt;的遗留设计准则。&lt;strong&gt;也许，是时候为你的下一个设计重新审视这条准则，并自己做一次分析了。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;知识总结与内容扩展&#34;&gt;知识总结与内容扩展
+&lt;/h2&gt;&lt;blockquote&gt;
+&lt;p&gt;  &lt;strong&gt;说明&lt;/strong&gt;：以下内容为译者（个人学习笔记）在原文基础上的&lt;strong&gt;总结、推导与扩展&lt;/strong&gt;，&lt;strong&gt;不属于原文正文&lt;/strong&gt;。凡涉及外部结论的地方均标注了参考出处；凡由公式&lt;strong&gt;自行计算&lt;/strong&gt;得出的数值，均标明“按公式计算”。所有扩展内容均以公开的器件手册、应用笔记与教材级文献为依据，力求&lt;strong&gt;不臆造、不夸大&lt;/strong&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;一一句话讲清全文&#34;&gt;一、一句话讲清全文
+&lt;/h3&gt;&lt;p&gt;  如果只允许用一句话概括 Eric Bogatin 这篇文章，那就是：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;“小容值电容＝高频电容”这个等式，在通孔电容时代成立，在 MLCC 时代不再成立；三个不同容值的去耦组合，是前一个技术世代留下的“遗留代码”，而不是经过分析得出的结论。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;  原文的论证链条其实非常清晰，可以画成下面这条线：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;通孔时代：容值 ↑ → 本体尺寸 ↑ → 引线长度 ↑ → ESL ↑      （C 与 ESL 强绑定）
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        小容值电容天然 = 高频低阻抗电容（“高频电容”）
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        大电容管低频 + 小电容管高频 → 三容值并联“看起来”最优
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;MLCC 时代：同一封装内可做 0.01 uF ~ 10 uF，ESL 只由封装与安装决定
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        C 与 ESL 解耦 → 10 uF 与 0.1 uF 的高频阻抗完全相同
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        前提消失 → “三容值”变成神话 → 而三容值并联反而引入两个反谐振峰
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        结论：不要抄准则，要么做系统级分析（design-in），要么做完整测试（test-in）
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;二把-rlc-模型算到底一条-v-形曲线的三段&#34;&gt;二、把 RLC 模型算到底：一条 V 形曲线的三段
+&lt;/h3&gt;&lt;p&gt;  原文说“低频看容抗、高频看感抗”，这句话用公式写出来就是一颗真实电容的&lt;strong&gt;阻抗幅值&lt;/strong&gt;：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;频段&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;主导元件&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;阻抗表达式&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;阻抗随频率的变化&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;低频区&lt;/strong&gt;（f ≪ f_SRF）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;电容 C&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;|Z| ≈ 1 / (2πfC)&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;频率升高，阻抗&lt;strong&gt;下降&lt;/strong&gt;（−20 dB/dec）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;自谐振点&lt;/strong&gt;（f = f_SRF）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;电阻 ESR&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;|Z| = ESR&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;阻抗达到&lt;strong&gt;最小值&lt;/strong&gt;，呈纯阻性&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&lt;strong&gt;高频区&lt;/strong&gt;（f ≫ f_SRF）&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;电感 ESL&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;|Z| ≈ 2πfL&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;频率升高，阻抗&lt;strong&gt;上升&lt;/strong&gt;（+20 dB/dec）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;  其中&lt;strong&gt;自谐振频率&lt;/strong&gt;（Self-Resonant Frequency，SRF）由电容与 ESL 共同决定：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;f_SRF = 1 / ( 2π · √(L_ESL · C) )
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;  这条公式是理解全文的&lt;strong&gt;钥匙&lt;/strong&gt;：它说明&lt;strong&gt;谐振点位置&lt;/strong&gt;由 L 和 C 共同决定，而&lt;strong&gt;谐振点之后的阻抗&lt;/strong&gt;只由 L 决定。也就是说——&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;决定“高频阻抗”的，从来不是 C，而是 &lt;mark&gt;ESL&lt;/mark&gt;。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;  原文图 4（a）中给出的那三颗通孔电容（10 uF、1 uF、0.1 uF），之所以阻抗曲线在低频端一条比一条高、在高频端一条比一条低，正是因为：&lt;strong&gt;容值小的那颗，ESL 也小&lt;/strong&gt;——而这在通孔器件上是&lt;strong&gt;物理必然&lt;/strong&gt;（引线短、本体小）。&lt;/p&gt;
+&lt;h3 id=&#34;三mlcc-为什么把这条链条打断了&#34;&gt;三、MLCC 为什么把这条链条打断了
+&lt;/h3&gt;&lt;h4 id=&#34;1-esl-由封装安装决定而不是由容值决定&#34;&gt;1. ESL 由“封装＋安装”决定，而不是由容值决定
+&lt;/h4&gt;&lt;p&gt;  MLCC 采用&lt;strong&gt;多层叠印&lt;/strong&gt;工艺，容值靠&lt;strong&gt;增加介质层数、减薄介质厚度&lt;/strong&gt;来堆出来，而不是靠&lt;strong&gt;加大本体&lt;/strong&gt;。因此在&lt;strong&gt;同一封装尺寸&lt;/strong&gt;内，容值可以从 0.01 uF 一直做到 10 uF（甚至更高），而 ESL 几乎不变。&lt;/p&gt;
+&lt;p&gt;  业内常被引用的 AVX 陶瓷电容典型数据大致是：&lt;strong&gt;0402 约 0.4 nH、0603 约 0.5 nH、0805 约 0.6 nH&lt;/strong&gt;（见参考资料 [9]）。可以看到，&lt;strong&gt;ESL 随封装尺寸增大而增大，却与容值基本无关&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  一个容易被忽略的细节是：&lt;strong&gt;ESL 并不总是“封装越大越高”&lt;/strong&gt;。ADI 的应用笔记 EE-253 指出，&lt;strong&gt;1210 封装的 ESL 与 ESR 反而低于 1206、0805、1812&lt;/strong&gt;，原因是它“又短又宽的方形”外形有利于降低回路电感（见参考资料 [3]）。所以选型时不能只盯尺寸代号，还要看&lt;strong&gt;长宽比与焊盘、过孔构成的实际回路&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4 id=&#34;2-用公式算一遍10-uf-和-01-uf-的高频阻抗真的相同&#34;&gt;2. 用公式算一遍：10 uF 和 0.1 uF 的高频阻抗真的相同
+&lt;/h4&gt;&lt;p&gt;  下面这张表是按 &lt;code&gt;f_SRF = 1/(2π√(LC))&lt;/code&gt; 与 &lt;code&gt;|Z| = 2πfL&lt;/code&gt; &lt;strong&gt;手工计算&lt;/strong&gt;的结果（取 ESL = 0.5 nH 的理想化条件）：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;容值 C&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;自谐振频率 f_SRF&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;100 MHz 处的阻抗（≈ 2πfL）&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;10 uF&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 2.25 MHz&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 0.31 Ω&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1 uF&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 7.12 MHz&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 0.31 Ω&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.1 uF&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 22.5 MHz&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 0.31 Ω&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.01 uF&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 71.2 MHz&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;≈ 0.31 Ω&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;  结论一目了然：&lt;strong&gt;在远高于自谐振频率的频段上，四颗电容的阻抗完全相同&lt;/strong&gt;，因为它们的高频阻抗&lt;strong&gt;只由那 0.5 nH 的 ESL 决定&lt;/strong&gt;。所谓“0.1 uF 是高频电容、10 uF 不是”，在 MLCC 上&lt;strong&gt;只是一句没有物理依据的口号&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  反过来，容值越大，&lt;strong&gt;自谐振频率越低、低频段阻抗越低&lt;/strong&gt;。所以 &lt;strong&gt;MLCC 的正确用法是“尽量用大容值”&lt;/strong&gt;——这正是原文“若一个引脚只放一颗电容，就选可行范围内最大容值”的依据。&lt;/p&gt;
+&lt;h3 id=&#34;四并联之后会发生什么反谐振峰与并联不改变-q&#34;&gt;四、并联之后会发生什么：反谐振峰与“并联不改变 Q”
+&lt;/h3&gt;&lt;p&gt;  原文提到“三个不同容值并联会产生两个并联谐振峰”，但没有展开。这里补上它背后的机理。&lt;/p&gt;
+&lt;h4 id=&#34;1-反谐振anti-resonance是怎么来的&#34;&gt;1. 反谐振（anti-resonance）是怎么来的
+&lt;/h4&gt;&lt;p&gt;  不同容值的电容，&lt;strong&gt;自谐振频率不同&lt;/strong&gt;。在&lt;strong&gt;低频电容已经呈感性、高频电容仍呈容性&lt;/strong&gt;的那个频段里，两条支路的电抗&lt;strong&gt;符号相反、相互抵消&lt;/strong&gt;，并联后的总导纳出现&lt;strong&gt;极小值&lt;/strong&gt;，于是阻抗出现&lt;strong&gt;尖峰&lt;/strong&gt;——这就是&lt;mark&gt;反谐振峰（anti-resonance peak）&lt;/mark&gt;。&lt;/p&gt;
+&lt;p&gt;  直观地说：&lt;strong&gt;大电容在它自己谐振点以上“变成了电感”，与还在“当电容用”的小电容并联，就构成了一个 LC 并联谐振回路。&lt;/strong&gt; 峰值的大小最终由&lt;strong&gt;ESR 提供的阻尼&lt;/strong&gt;限制：&lt;strong&gt;ESR 越小，峰越高、越尖锐&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;  这也解释了一个反直觉的现象：&lt;strong&gt;低 ESR 并不总是好事&lt;/strong&gt;。在需要&lt;strong&gt;阻尼&lt;/strong&gt;的场合，适度偏大的 ESR（或专门的&lt;strong&gt;受控 ESR 电容&lt;/strong&gt;）反而能把谐振峰压平——这正是原文反复强调 &lt;strong&gt;controlled ESR&lt;/strong&gt; 的原因。&lt;/p&gt;
+&lt;h4 id=&#34;2-用同一容值并联为什么没有中间峰&#34;&gt;2. 用同一容值并联，为什么没有中间峰
+&lt;/h4&gt;&lt;p&gt;  把 &lt;strong&gt;n 颗完全相同&lt;/strong&gt;的电容并联，等效参数变为：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;R_eq = R / n     L_eq = L / n     C_eq = n·C
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;  代入品质因数公式可得：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Q = (1/R_eq) · √(L_eq / C_eq) = (1/R) · √(L / C)   ← 与 n 无关
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;  也就是说：&lt;strong&gt;并联更多同容值电容，不会改变 Q 值，只会把整条阻抗曲线“等比例下移”&lt;/strong&gt;（谐振点阻抗由 R 降为 R/n），而且&lt;strong&gt;不会在中间频段凭空造出新的谐振峰&lt;/strong&gt;。这是原文“三颗相同的 10 uF 可能比三个不同容值更平”的数学依据。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;但要提醒一点&lt;/strong&gt;：曲线下移不等于“更稳健”。峰虽然被压低，&lt;strong&gt;Q 并没有变&lt;/strong&gt;；如果系统里存在别的谐振源（例如封装电感与片上电容），它照样会被激发。这就是原文说“两者可能同样勉强”的原因。&lt;/p&gt;
+&lt;h3 id=&#34;五被原文点名却没解释的bandini-山&#34;&gt;五、被原文点名却没解释的“Bandini 山”
+&lt;/h3&gt;&lt;p&gt;  原文两次提到 &lt;strong&gt;Bandini Mountain&lt;/strong&gt;，但没有解释这个名字的来历。补充如下：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;物理含义&lt;/strong&gt;：从&lt;strong&gt;芯片内部（die）看进去&lt;/strong&gt;，&lt;strong&gt;片上电容 C_die&lt;/strong&gt; 与&lt;strong&gt;封装引线电感 L_pkg&lt;/strong&gt; 会形成一个&lt;strong&gt;并联谐振&lt;/strong&gt;，在 PDN 阻抗曲线上表现为一座&lt;mark&gt;高耸的尖峰&lt;/mark&gt;。这个峰是&lt;strong&gt;所有 PDN 的固有特征&lt;/strong&gt;，几乎无法彻底消除。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;典型频率&lt;/strong&gt;：常见落在 &lt;strong&gt;MHz 量级到 100 MHz 区间&lt;/strong&gt;，具体取决于芯片与封装工艺（见参考资料 [7]）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;名字来历&lt;/strong&gt;：这个词由已故的 &lt;strong&gt;Steve Weir&lt;/strong&gt; 提出，借用的是加州 &lt;strong&gt;Bandini 化肥公司&lt;/strong&gt;在 1984 年洛杉矶奥运会前堆起的一座约 100 英尺高的&lt;strong&gt;肥料山&lt;/strong&gt;——公司破产后那座“臭山”留在原地，人人都希望它消失。PDN 工程师面对这个谐振峰时的心情，与之如出一辙（见参考资料 [6][8]）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;如何压制&lt;/strong&gt;：靠&lt;strong&gt;板级平坦的低阻抗&lt;/strong&gt;去&lt;strong&gt;阻尼&lt;/strong&gt;它，而不是靠“多堆几个不同容值的电容”。原文的结论正是：&lt;strong&gt;除了受控 ESR 电容，任何“三个容值”的组合都无法在板级为它提供阻尼。&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;六原文没有展开但工程上必须知道的三件事&#34;&gt;六、原文没有展开、但工程上必须知道的三件事
+&lt;/h3&gt;&lt;p&gt;  原文讨论的是“&lt;strong&gt;该不该用三个容值&lt;/strong&gt;”，属于方法论层面。真正落到板子上，还有三个会让“标称容值”大幅缩水（或产生副作用）的现实因素。原文没有涉猎，但会&lt;strong&gt;直接影响上面所有结论的适用性&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4 id=&#34;1-dc-偏压降额标称-10-uf实际可能只剩-23-uf&#34;&gt;1. DC 偏压降额：标称 10 uF，实际可能只剩 2～3 uF
+&lt;/h4&gt;&lt;p&gt;  &lt;strong&gt;Class II 陶瓷介质（X5R、X7R、Y5V 等）是铁电材料&lt;/strong&gt;，施加直流电压后，介质内的电畴被“锁定”在极化方向上，&lt;strong&gt;有效介电常数下降，容值随之下降&lt;/strong&gt;。偏压越高、介质层越薄（即&lt;strong&gt;小封装大容值&lt;/strong&gt;的型号），降额越严重（见参考资料 [4]）。&lt;/p&gt;
+&lt;p&gt;  这意味着：&lt;strong&gt;写在原理图上的 10 uF，在 3.3 V 或 5 V 偏压下可能只有标称值的 20%～50%&lt;/strong&gt;。而这恰恰会&lt;strong&gt;抬高&lt;/strong&gt;低频段的阻抗、&lt;strong&gt;推高&lt;/strong&gt;自谐振频率，让“大容值管低频”的效果打折。&lt;/p&gt;
+&lt;p&gt;  &lt;strong&gt;工程对策&lt;/strong&gt;：选型时到厂家官网（如 Murata SimSurfing、TDK SEAT 等）查&lt;strong&gt;实际偏压下的 C-V 曲线&lt;/strong&gt;，而不是只看规格书的标称值；必要时&lt;strong&gt;降额使用&lt;/strong&gt;（如用 10 V 耐压件跑 3.3 V），或改用&lt;strong&gt;更高耐压、更大封装&lt;/strong&gt;的型号。&lt;/p&gt;
+&lt;h4 id=&#34;2-温度老化与容差x7r-的-15-只是温度项&#34;&gt;2. 温度、老化与容差：X7R 的 ±15% 只是“温度项”
+&lt;/h4&gt;&lt;p&gt;  EIA 对 &lt;strong&gt;X7R&lt;/strong&gt; 的定义是：&lt;strong&gt;−55 ℃～+125 ℃ 范围内，容值变化不超过 ±15%&lt;/strong&gt;。但请注意，这&lt;strong&gt;只是温度一项&lt;/strong&gt;，并不包含偏压、老化与容差。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;老化&lt;/strong&gt;：Class II 陶瓷的容值会&lt;strong&gt;随时间对数下降&lt;/strong&gt;，业界常用的经验值是 &lt;strong&gt;每十倍时间约 2.5%&lt;/strong&gt;（X7R/X5R 量级，Y5V 更差）。这个下降是&lt;strong&gt;可逆的&lt;/strong&gt;——加热到居里点以上（如回流焊）会让“时钟重新开始”（见参考资料 [5]）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;容差&lt;/strong&gt;：常见 &lt;strong&gt;K 档 = ±10%、M 档 = ±20%&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;温度&lt;/strong&gt;：X7R 为 ±15%，&lt;strong&gt;C0G/NP0 则为 ±30 ppm/℃&lt;/strong&gt;，几乎不随温度变化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;  &lt;strong&gt;一句话&lt;/strong&gt;：X7R 的“10 uF”在真实工况下可能是 &lt;strong&gt;10 uF × 0.5（偏压）× 0.9（老化）× 0.9（容差）≈ 4 uF&lt;/strong&gt;。做 PDN 分析时若直接拿标称值代入，结论会&lt;strong&gt;系统性偏乐观&lt;/strong&gt;。&lt;/p&gt;
+&lt;h4 id=&#34;3-压电效应与会唱歌的电容&#34;&gt;3. 压电效应与“会唱歌的电容”
+&lt;/h4&gt;&lt;p&gt;  Class II 陶瓷的钛酸钡（BaTiO₃）是&lt;strong&gt;铁电体&lt;/strong&gt;，具有&lt;strong&gt;压电性&lt;/strong&gt;：施加电场会产生&lt;strong&gt;机械形变&lt;/strong&gt;，反之机械应力也会产生&lt;strong&gt;电压&lt;/strong&gt;。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;正向效应（电致伸缩 / 压电）&lt;/strong&gt;：电源纹波会让电容本体&lt;strong&gt;周期性形变&lt;/strong&gt;，在音频频段（几百 Hz～十几 kHz）表现为&lt;strong&gt;可听噪声&lt;/strong&gt;，即所谓**“会唱歌的电容”（singing capacitors）**（见参考资料 [10]）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;反向效应（微音效应 / microphonics）&lt;/strong&gt;：板子的机械振动会&lt;strong&gt;在电容两端感应出电压噪声&lt;/strong&gt;，对&lt;strong&gt;高阻抗、小信号&lt;/strong&gt;的模拟前端（如运放输入端、ADC 基准）影响尤其明显。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C0G/NP0 不是铁电体&lt;/strong&gt;，因此&lt;strong&gt;没有明显的压电效应&lt;/strong&gt;，这也是精密模拟电路偏爱 C0G 的原因之一。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;  &lt;strong&gt;工程对策&lt;/strong&gt;：音频或高精度模拟区域尽量用 &lt;strong&gt;C0G&lt;/strong&gt;；必须用 X7R 时，避免让电容&lt;strong&gt;贴装在板子边缘、螺丝孔附近或会受机械应力的位置&lt;/strong&gt;，并注意&lt;strong&gt;降低其两端的纹波电压&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3 id=&#34;七目标阻抗把要不要三个容值换成够不够低&#34;&gt;七、目标阻抗：把“要不要三个容值”换成“够不够低”
+&lt;/h3&gt;&lt;p&gt;  原文反复说“要做系统级分析”，但没给入门方法。工程上最常用、也最容易落地的判据，就是&lt;mark&gt;目标阻抗法（Target Impedance）&lt;/mark&gt;：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Z_target = ( V_rail × 允许纹波百分比 ) / I_transient
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;  其中 &lt;strong&gt;I_transient&lt;/strong&gt; 是负载电流的&lt;strong&gt;最大阶跃量&lt;/strong&gt;（不是平均电流），&lt;strong&gt;V_rail&lt;/strong&gt; 是电源电压，允许纹波一般取 &lt;strong&gt;±5%&lt;/strong&gt; 或更严。设计目标就是：&lt;strong&gt;从 DC 到关注频率上限，整条 PDN 阻抗曲线都压在 Z_target 之下&lt;/strong&gt;（见参考资料 [11]，以及 ETH 高速信号与电源完整性课程讲义 [12]）。&lt;/p&gt;
+&lt;p&gt;  举个原文提到的量级：某 &lt;strong&gt;5 V&lt;/strong&gt; 电源轨若允许 &lt;strong&gt;5%&lt;/strong&gt; 纹波、瞬态电流 &lt;strong&gt;10 A&lt;/strong&gt;，则&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Z_target = (5 V × 0.05) / 10 A = 25 mΩ
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;  这时你真正要回答的问题是：&lt;strong&gt;“我的 PDN 在 1 MHz～100 MHz 之间，有没有任何一段超过 &lt;mark&gt;25 mΩ&lt;/mark&gt;？”&lt;/strong&gt;——而不是“我该用 10 uF、1 uF 还是 0.1 uF”。&lt;strong&gt;一旦问题被这样重述，“三个容值”的争论就自然失去了意义。&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&#34;八把原文结论落到-pcb-上的实践清单&#34;&gt;八、把原文结论落到 PCB 上的实践清单
+&lt;/h3&gt;&lt;p&gt;  以下 8 条是把原文观点&lt;strong&gt;工程化&lt;/strong&gt;后的操作建议（属于译者归纳，非原文原话）：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先算 Z_target，再看曲线&lt;/strong&gt;：没有目标阻抗，就没有“够不够”的判断标准。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;优先同封装、大容值&lt;/strong&gt;：在同一封装（如 0402/0603）内尽量选&lt;strong&gt;最大容值&lt;/strong&gt;，让 ESL 不随容值变差。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不要为了“高频”而故意用小容值&lt;/strong&gt;：在 MLCC 上，小容值只会&lt;strong&gt;抬高&lt;/strong&gt;低频阻抗，不会降低高频阻抗。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;要压反谐振峰，靠“多”或“受控 ESR”，不要靠“三个不同值”&lt;/strong&gt;：增加并联数量可以整体下移曲线；压峰尖则要靠阻尼。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安装电感比容值重要&lt;/strong&gt;：优先&lt;strong&gt;缩短焊盘到过孔的距离&lt;/strong&gt;、&lt;strong&gt;电源与地过孔成对紧邻&lt;/strong&gt;、必要时用&lt;strong&gt;过孔在焊盘上（via-in-pad）&lt;/strong&gt;。原文甚至建议 MLCC 应当是&lt;strong&gt;板上第二个摆放的元件&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;留意 DC 偏压降额&lt;/strong&gt;：小封装大容值件在真实偏压下可能只剩标称值的零头，分析时要用&lt;strong&gt;实际 C-V 曲线&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;区分“测进去”与“设计进去”&lt;/strong&gt;：没做分析就必须做&lt;strong&gt;板级＋片上&lt;/strong&gt;的完整噪声测试（原文图 9 就是范例：板级 75 mV，片上却高达 600 mV）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;对“沿用下来的规格书”保持怀疑&lt;/strong&gt;：看到“10 uF + 1 uF + 0.1 uF”时，先问一句——&lt;strong&gt;这个组合是哪一年、基于什么工艺定下来的？&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;九两点批判性补充原文结论的边界&#34;&gt;九、两点批判性补充：原文结论的边界
+&lt;/h3&gt;&lt;p&gt;  原文观点很有说服力，但如果&lt;strong&gt;不加限定地照搬&lt;/strong&gt;，也会踩坑。以下两点是译者认为需要补充的&lt;strong&gt;适用边界&lt;/strong&gt;：&lt;/p&gt;
+&lt;h4 id=&#34;1-mlcc-的-esl-与容值无关有前提&#34;&gt;1. “MLCC 的 ESL 与容值无关”有前提
+&lt;/h4&gt;&lt;p&gt;  这个结论成立的前提是：&lt;strong&gt;同一封装尺寸&lt;/strong&gt;。但现实中，当你需要 &lt;strong&gt;22 uF 或 47 uF&lt;/strong&gt; 这种大容值时，往往&lt;strong&gt;不得不&lt;/strong&gt;用到 &lt;strong&gt;0805、1206 甚至 1812&lt;/strong&gt; 等更大封装——与 0402 相比，这些封装的 &lt;strong&gt;ESL 通常更大&lt;/strong&gt;（前文提到的宽扁形 1210 属于例外），前面“容值与 ESL 解耦”的假设就&lt;strong&gt;打了折扣&lt;/strong&gt;。因此更准确的说法是：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;在“封装尺寸相同”的前提下，容值与 ESL 无关；一旦为了容值被迫加大封装，ESL 仍会变大。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;  这也是为什么高容值 MLCC 的选型常常要在 &lt;strong&gt;“容值够不够”&lt;/strong&gt; 与 &lt;strong&gt;“封装大不大”&lt;/strong&gt; 之间做权衡。&lt;/p&gt;
+&lt;h4 id=&#34;2-多用大容值也要提防偏压与压电&#34;&gt;2. “多用大容值”也要提防偏压与压电
+&lt;/h4&gt;&lt;p&gt;  原文建议“只放一颗时选最大容值”。但在&lt;strong&gt;小封装＋高偏压&lt;/strong&gt;的实际工况下，大容值件的&lt;strong&gt;有效容值&lt;/strong&gt;可能远低于标称；而在&lt;strong&gt;音频/精密模拟&lt;/strong&gt;场合，大容值 X7R 的&lt;strong&gt;压电噪声&lt;/strong&gt;也可能成为新问题。&lt;strong&gt;“大容值优先”是默认策略，而不是无条件策略。&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&#34;十参考资料与延伸阅读&#34;&gt;十、参考资料与延伸阅读
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;电子工程专辑（EET-China），《三个电容值的“神话”》，2020-03-09：&lt;a class=&#34;link&#34; href=&#34;https://www.eet-china.com/mp/a13090.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.eet-china.com/mp/a13090.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Eric Bogatin，“The Myth of Three Capacitor Values”，&lt;em&gt;Signal Integrity Journal&lt;/em&gt;，2020 年 1 月刊（封面文章）；作者专栏：&lt;a class=&#34;link&#34; href=&#34;https://www.signalintegrityjournal.com/authors/25-eric-bogatin/articles&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.signalintegrityjournal.com/authors/25-eric-bogatin/articles&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Analog Devices，应用笔记 &lt;strong&gt;EE-253&lt;/strong&gt;《Decoupling Capacitors》（含按 EIA 封装尺寸给出的 ESL 参考表）：&lt;a class=&#34;link&#34; href=&#34;https://www.analog.com/media/en/technical-documentation/application-notes/ee-253.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.analog.com/media/en/technical-documentation/application-notes/ee-253.pdf&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Texas Instruments，&lt;strong&gt;SSZT654&lt;/strong&gt;《Capacitor Selection》——陶瓷电容的 &lt;strong&gt;DC 偏压降额&lt;/strong&gt;说明：&lt;a class=&#34;link&#34; href=&#34;https://www.ti.com/lit/ta/sszt654/sszt654.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.ti.com/lit/ta/sszt654/sszt654.pdf&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Murata，《Mechanism of aging characteristics in capacitors》（Class II 陶瓷电容的&lt;strong&gt;容值老化&lt;/strong&gt;机理）：&lt;a class=&#34;link&#34; href=&#34;http://www.murata.com.sg/Portal/ASEANWeb.nsf/dx/faq05.pdf/$file/faq05.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;http://www.murata.com.sg/Portal/ASEANWeb.nsf/dx/faq05.pdf/$file/faq05.pdf&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;iConnect007，“The PDN Bandini Mountain and Other Things I Didn’t Know I Didn’t Know”（&lt;strong&gt;Bandini 山&lt;/strong&gt;的命名与含义）：&lt;a class=&#34;link&#34; href=&#34;https://iconnect007.com/article/96691&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://iconnect007.com/article/96691&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;IEEE，&lt;em&gt;IC Backside Tamper Detection Using Impedance Sensing&lt;/em&gt;——文中对 &lt;strong&gt;Bandini 频率范围（MHz 至 100 MHz）&lt;/strong&gt; 与片上电容/封装电感并联谐振的说明：&lt;a class=&#34;link&#34; href=&#34;https://ieeexplore.ieee.org/document/11009183&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://ieeexplore.ieee.org/document/11009183&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bert Simonovich&amp;rsquo;s Design Notes，“DesignCon: The Place to Go to Find Out What You Don’t Know You Don’t Know”（Bandini 肥料山来历的补充）：&lt;a class=&#34;link&#34; href=&#34;https://blog.lamsimenterprises.com/2016/03/14/designcon-the-place-to-go-to-find-out-what-you-dont-know-you-dont-know/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://blog.lamsimenterprises.com/2016/03/14/designcon-the-place-to-go-to-find-out-what-you-dont-know-you-dont-know/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;EEPW，《电源完整性设计》——引用 AVX 陶瓷电容&lt;strong&gt;按封装的 ESL/ESR 典型值&lt;/strong&gt;（0402 约 0.4 nH 等）：&lt;a class=&#34;link&#34; href=&#34;https://www.eepw.com.cn/article/177958_5.htm&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.eepw.com.cn/article/177958_5.htm&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Dataweek，“Kemet and Arrow Altech seminars tant-alise designers”——Class II 陶瓷电容的&lt;strong&gt;压电效应与啸叫&lt;/strong&gt;：&lt;a class=&#34;link&#34; href=&#34;https://www.dataweek.co.za/55257n&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.dataweek.co.za/55257n&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Texas Instruments，&lt;strong&gt;SPRAC76&lt;/strong&gt;《Power Delivery Network (PDN) Design》——&lt;strong&gt;目标阻抗法&lt;/strong&gt;（Z_target）的工程应用：&lt;a class=&#34;link&#34; href=&#34;https://www.ti.com/lit/an/sprac76g/sprac76g.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://www.ti.com/lit/an/sprac76g/sprac76g.pdf&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ETH Zürich，&lt;em&gt;High-Speed Signal Propagation&lt;/em&gt; 课程讲义（PDN 目标阻抗与纹波关系的推导）：&lt;a class=&#34;link&#34; href=&#34;http://people.ee.ethz.ch/~fcvijanovic/HSSP/Script/HSSP%20Skript%208.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;http://people.ee.ethz.ch/~fcvijanovic/HSSP/Script/HSSP%20Skript%208.pdf&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;再次声明&lt;/strong&gt;：本文（含译文与总结扩展部分）&lt;strong&gt;仅用于个人学习用途，无任何商业用途&lt;/strong&gt;。原文著作权归 &lt;strong&gt;Eric Bogatin&lt;/strong&gt; 与 &lt;em&gt;Signal Integrity Journal&lt;/em&gt; 所有；图片版权归原作者及原刊所有。若权利人认为不妥，请联系删除。&lt;/p&gt;
+&lt;/blockquote&gt;
+</description>
+        </item>
+        <item>
         <title>单片机_一键下载电路</title>
         <link>https://Carring06.github.io/p/automatic-bootloader-circuit/</link>
         <pubDate>Fri, 04 Dec 2026 11:35:29 +0800</pubDate>

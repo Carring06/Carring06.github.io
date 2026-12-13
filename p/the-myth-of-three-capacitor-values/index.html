@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="原文出处：本文英文原题为 《The Myth of Three Capacitor Values》，刊载于 Signal Integrity Journal（信号完整性杂志）2020 年 1 月刊，为该期封面文章，作者是著">
+<title>三个电容值的“神话”</title>
+
+<link rel='canonical' href='https://Carring06.github.io/p/the-myth-of-three-capacitor-values/'>
+
+<link rel="stylesheet" href="/scss/style.min.922202eb35862f3e303162be1bcbc0eea9db1bb2d77a0a85dbae28420757c6bb.css"><meta property='og:title' content="三个电容值的“神话”">
+<meta property='og:description' content="原文出处：本文英文原题为 《The Myth of Three Capacitor Values》，刊载于 Signal Integrity Journal（信号完整性杂志）2020 年 1 月刊，为该期封面文章，作者是著">
+<meta property='og:url' content='https://Carring06.github.io/p/the-myth-of-three-capacitor-values/'>
+<meta property='og:site_name' content='车度空间'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-13T14:45:13&#43;08:00'/><meta property='article:modified_time' content='2026-12-13T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="三个电容值的“神话”">
+<meta name="twitter:description" content="原文出处：本文英文原题为 《The Myth of Three Capacitor Values》，刊载于 Signal Integrity Journal（信号完整性杂志）2020 年 1 月刊，为该期封面文章，作者是著">
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+  
+
+<script defer src="https://busuanzi.9420.ltd/js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu984880136716233429.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">车度空间</a></h1>
+            <h2 class="site-description">切勿止步于此.
+</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://mail.qq.com'
+                        target="_blank"
+                        title="766286326@qq.com"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 9.748a14.716 14.716 0 0 0 11.995 -.052c.275 -9.236 -11.104 -11.256 -11.995 .052" />
+  <path d="M18 10c.984 2.762 1.949 4.765 2 7.153c.014 .688 -.664 1.346 -1.184 .303c-.346 -.696 -.952 -1.181 -1.816 -1.456" />
+  <path d="M17 16c.031 1.831 .147 3.102 -1 4" />
+  <path d="M8 20c-1.099 -.87 -.914 -2.24 -1 -4" />
+  <path d="M6 10c-.783 2.338 -1.742 4.12 -1.968 6.43c-.217 2.227 .716 1.644 1.16 .917c.296 -.487 .898 -.934 1.808 -1.347" />
+  <path d="M15.898 13l-.476 -2" />
+  <path d="M8 20l-1.5 1c-.5 .5 -.5 1 .5 1h10c1 0 1 -.5 .5 -1l-1.5 -1" />
+  <path d="M12.75 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M9.25 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg>
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1196638588?spm_id_from=333.788.0.0'
+                        target="_blank"
+                        title="Bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Carring06?tab=repositories'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E9%93%BE%E6%8E%A5/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://Carring06.github.io/en/" >English</option>
+                                
+                                    <option value="https://Carring06.github.io/" selected>简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#神话作为一种遗留代码">神话，作为一种“遗留代码”</a></li>
+    <li><a href="#唯一不变的就是变化">唯一不变的就是变化</a></li>
+    <li><a href="#技术世代对设计的影响">技术世代对设计的影响</a></li>
+    <li><a href="#行业专家引领方向">行业专家引领方向</a></li>
+    <li><a href="#高频电容的由来">“高频电容”的由来</a></li>
+    <li><a href="#mlcc-电容以及高频电容神话的破灭">MLCC 电容，以及“高频电容”神话的破灭</a></li>
+    <li><a href="#孰优孰劣">孰优孰劣？</a></li>
+    <li><a href="#测出来的质量test-in-quality">“测出来”的质量（Test-In Quality）</a></li>
+    <li><a href="#设计进去的质量正确的去耦电容策略">“设计进去”的质量：正确的去耦电容策略</a></li>
+    <li><a href="#总结">总结</a></li>
+    <li><a href="#知识总结与内容扩展">知识总结与内容扩展</a>
+      <ol>
+        <li><a href="#一一句话讲清全文">一、一句话讲清全文</a></li>
+        <li><a href="#二把-rlc-模型算到底一条-v-形曲线的三段">二、把 RLC 模型算到底：一条 V 形曲线的三段</a></li>
+        <li><a href="#三mlcc-为什么把这条链条打断了">三、MLCC 为什么把这条链条打断了</a>
+          <ol>
+            <li><a href="#1-esl-由封装安装决定而不是由容值决定">1. ESL 由“封装＋安装”决定，而不是由容值决定</a></li>
+            <li><a href="#2-用公式算一遍10-uf-和-01-uf-的高频阻抗真的相同">2. 用公式算一遍：10 uF 和 0.1 uF 的高频阻抗真的相同</a></li>
+          </ol>
+        </li>
+        <li><a href="#四并联之后会发生什么反谐振峰与并联不改变-q">四、并联之后会发生什么：反谐振峰与“并联不改变 Q”</a>
+          <ol>
+            <li><a href="#1-反谐振anti-resonance是怎么来的">1. 反谐振（anti-resonance）是怎么来的</a></li>
+            <li><a href="#2-用同一容值并联为什么没有中间峰">2. 用同一容值并联，为什么没有中间峰</a></li>
+          </ol>
+        </li>
+        <li><a href="#五被原文点名却没解释的bandini-山">五、被原文点名却没解释的“Bandini 山”</a></li>
+        <li><a href="#六原文没有展开但工程上必须知道的三件事">六、原文没有展开、但工程上必须知道的三件事</a>
+          <ol>
+            <li><a href="#1-dc-偏压降额标称-10-uf实际可能只剩-23-uf">1. DC 偏压降额：标称 10 uF，实际可能只剩 2～3 uF</a></li>
+            <li><a href="#2-温度老化与容差x7r-的-15-只是温度项">2. 温度、老化与容差：X7R 的 ±15% 只是“温度项”</a></li>
+            <li><a href="#3-压电效应与会唱歌的电容">3. 压电效应与“会唱歌的电容”</a></li>
+          </ol>
+        </li>
+        <li><a href="#七目标阻抗把要不要三个容值换成够不够低">七、目标阻抗：把“要不要三个容值”换成“够不够低”</a></li>
+        <li><a href="#八把原文结论落到-pcb-上的实践清单">八、把原文结论落到 PCB 上的实践清单</a></li>
+        <li><a href="#九两点批判性补充原文结论的边界">九、两点批判性补充：原文结论的边界</a>
+          <ol>
+            <li><a href="#1-mlcc-的-esl-与容值无关有前提">1. “MLCC 的 ESL 与容值无关”有前提</a></li>
+            <li><a href="#2-多用大容值也要提防偏压与压电">2. “多用大容值”也要提防偏压与压电</a></li>
+          </ol>
+        </li>
+        <li><a href="#十参考资料与延伸阅读">十、参考资料与延伸阅读</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/the-myth-of-three-capacitor-values/">三个电容值的“神话”</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    <footer class="article-time">
+        
+        <div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+            <time class="article-time--published">
+                    创作于 2026 - 12 - 13</time>
+        </div>
+        
+        
+        <div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+            <time class="article-time--modified">
+                最后更新于 2026-12-13
+            </time>
+        </div>
+        
+        <div>
+            <span class="article-time--words">📝 13258 字</span>
+        </div>
+        
+        <div>
+            <span>👁 <span id="busuanzi_page_pv"></span> 次</span>
+        </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>  <strong>原文出处</strong>：本文英文原题为 <strong>《The Myth of Three Capacitor Values》</strong>，刊载于 <strong>Signal Integrity Journal（信号完整性杂志）2020 年 1 月刊</strong>，为该期封面文章，作者是著名信号完整性专家 <strong>Eric Bogatin</strong>。中文转载页面见电子工程专辑（EET-China）：<a class="link" href="https://www.eet-china.com/mp/a13090.html"  target="_blank" rel="noopener"
+    >《三个电容值的“神话”》</a>（发布者：电子森林，2020-03-09）。本页为<strong>全文完整中文翻译</strong>。</p>
+<p>  <strong>使用声明</strong>：本文翻译<strong>仅用于个人学习用途，无任何商业用途</strong>。原文文字、插图、图表的著作权均归原作者 <strong>Eric Bogatin</strong> 及 <strong>Signal Integrity Journal</strong> 所有，本页仅作个人笔记留存，不作任何形式的商业传播。</p>
+<hr>
+<p>  如今许多设计都会在电源去耦时使用<strong>三个不同容值的电容</strong>；而当只需要用一颗电容时，也往往选 <strong>0.1 uF</strong> 这样的小容值。这些推荐做法都建立在<mark>五十年前的假设</mark>之上，而这些假设在今天早已不再成立。是时候重新审视这些<strong>过时的、遗留的设计准则</strong>了。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/cover-bogatin.jpeg"
+	width="650"
+	height="400"
+	srcset="/p/the-myth-of-three-capacitor-values/cover-bogatin_hu13044939443999940391.jpeg 480w, /p/the-myth-of-three-capacitor-values/cover-bogatin_hu14992908242907044706.jpeg 1024w"
+	loading="lazy"
+	
+		alt="题图：通孔电容与上方贴片 MLCC 的尺寸对照（图片来源：原文）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="162"
+		data-flex-basis="390px"
+	
+></p>
+<p><strong>题图　通孔电容（电解电容、瓷片电容）与上方对应的贴片 MLCC：同一容值下，封装形态决定了引线（互连）电感的大小（图片来源：原文）。</strong></p>
+<h2 id="神话作为一种遗留代码">神话，作为一种“遗留代码”
+</h2><p>  自电子工业诞生之日起，它就一直被<strong>更快、更小、更便宜、更及时（faster, smaller, cheaper, now）<strong>这四股力量拽向未来。正是这四股力量，持续推动着技术、材料、制造与设计领域不断发生</strong>革命性</strong>与<strong>渐进性</strong>的演进。</p>
+<p>  有时，我们在上一代技术中所采用的设计原则，到了下一代就变成了“<mark>遗留代码</mark>”（legacy code），不再适用。对某一种互连技术组合行之有效的方法，未必适用于另一种新的组合。于是，这条遗留的设计准则就变成了一个<strong>神话（myth）</strong>，理应被重新评估。</p>
+<h2 id="唯一不变的就是变化">唯一不变的就是变化
+</h2><p>  我们这个行业经历过一次次革命性的跨越：从<strong>电子管</strong>到<strong>晶体管</strong>，到<strong>集成电路</strong>，再到<strong>封装内系统（SiP）</strong>；我们也经历过从<strong>分立导线</strong>，到<strong>单层／双层印制电路板</strong>，到<strong>多层板</strong>，再到 <strong>HDI 技术</strong>的跨越；我们还见证了器件封装从早期的<strong>通孔器件</strong>（如简单的金属壳封装）到 <strong>DIP</strong>，到<strong>大尺寸针栅阵列（PGA）</strong>，再到带引线框架的<strong>表面贴装封装</strong>，到<strong>小型有机印制电路基板</strong>，到<strong>球栅阵列（BGA）</strong>，到<strong>芯片级封装（CSP）</strong>，直至**多芯片模块（MCM）**的演进。</p>
+<p>  <strong>图 1</strong> 给出了四个具有代表性的电路板与封装技术世代的“时间切片”。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig1-four-generations.jpeg"
+	width="814"
+	height="156"
+	srcset="/p/the-myth-of-three-capacitor-values/fig1-four-generations_hu3939787519097292367.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig1-four-generations_hu15077738064142841480.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 1　四个时代的时间切片"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="521"
+		data-flex-basis="1252px"
+	
+></p>
+<p><strong>图 1　四个时代的时间切片。从左至右依次为：电子管与分立导线、电子管与电路板、分立晶体管与电路板、以及表面贴装 BGA 封装配合多层电路板。</strong></p>
+<h2 id="技术世代对设计的影响">技术世代对设计的影响
+</h2><p>  信号与互连之间相互作用所遵循的<strong>基本原理并没有改变</strong>——它们依然建立在已经有 <strong>150 年历史</strong>的<strong>麦克斯韦方程组</strong>之上。真正发生演变的，是我们<strong>如何落实</strong>这些设计原理、并<strong>如何把它们转化</strong>为设计准则的方式，而这种演变是与每一代封装与互连技术同步发生的。</p>
+<p>  在使用分立导线的<strong>电子管时代早期</strong>，互连往往是“透明”的、可以忽略的。一旦互连开始变得重要，第一个出问题的通常是由于<strong>大回路电感</strong>引起的<strong>串扰</strong>。当时流行两条设计原则：<strong>“越短越好”</strong>，以及<strong>把电源线与地线捆在一起走</strong>。</p>
+<p>  当<strong>多层板</strong>问世之后，一部分“遗留代码”仍然被沿用：人们依旧把电源和地当作<strong>分立导线</strong>来布线，而不去使用<strong>地平面</strong>。这种“电源与地必须捆在一起”的遗留习惯，在早期的一些设计中<strong>阻碍了地平面的引入</strong>。</p>
+<p>  当<strong>时钟频率上升到 20 MHz 以上</strong>，<strong>传输线效应</strong>开始占据主导地位，<strong>受控阻抗、布线拓扑与端接策略</strong>成了互连设计的重要驱动力。而“越短越好”这条遗留代码，则使一些工程师<strong>不太愿意</strong>采用<strong>菊花链（daisy chain）布线拓扑</strong>——尽管这种拓扑可能带来更长的路径，却能换来更低的反射噪声。</p>
+<p>  当我们进入 <strong>1 Gbps</strong> 时代，<strong>损耗</strong>变得重要起来，我们开始选用常见的<strong>环氧-玻璃布</strong>之外的其他材料，以工程化地获得更低的损耗。在使用这些<strong>低损耗层压板</strong>时我们发现：当速率超过 <strong>5 Gbps</strong> 后，<strong>铜损</strong>比预期更高，而且<strong>铜箔越光滑越好</strong>。当速率超过 <strong>10 Gbps</strong>，我们又发现：这个沿用五十年的、用<strong>玻璃纤维增强</strong>方式制造电路板的老办法，会带来一个<strong>新问题</strong>——<strong>玻璃纤维编织歪斜（glass / fiber weave skew）</strong>。</p>
+<p>  <strong>新技术需要新规则。<strong>在多千兆互连的时代，那些关于</strong>高剥离强度、环氧玻璃电路板</strong>的老规则，未必还是最好的设计准则。</p>
+<h2 id="行业专家引领方向">行业专家引领方向
+</h2><p>  我们在电子产品中<strong>日常使用</strong>的设计准则，都是由<strong>行业领军企业</strong>发展出来的。这些公司拥有专职从事<strong>信号完整性、电源完整性、EMC、材料、制造、可靠性与系统集成</strong>的专家，他们总是在<strong>技术最前沿</strong>推出产品。这些专家会把基本原理应用到他们所引入的<strong>新材料、IC 工艺与互连技术</strong>上，据此建立新的设计准则。</p>
+<p>  但有时，在某一代技术中行之有效的做法，到了下一代就变成了<strong>神话</strong>。由于这些设计规则是由专家建立的，行业里的其他人往往<strong>不愿意舍弃</strong>旧的设计准则，而是继续把它们沿用到<strong>可能并不适用</strong>的新一代技术中。于是它们就变成了<strong>盘踞在我们工具箱里的神话</strong>。</p>
+<p>  如果上一次设计按照这些旧准则做成功了，人们往往会认为<strong>正是这些准则</strong>带来了成功——尽管事实可能恰恰相反，成功是<strong>无视</strong>这些准则的结果。有时遗留代码是中性的，有时它是有害的。即便它是中性的，只要它<strong>阻碍了更好准则的建立</strong>，它就变成了负面因素，变成了一个<strong>随时应被取代的神话</strong>。</p>
+<p>  像“每个电源引脚配三个不同容值的电容做去耦”这类会<strong>损害下一代设计性能</strong>的设计准则神话，永远都应该被重新评估。</p>
+<h2 id="高频电容的由来">“高频电容”的由来
+</h2><p>  当<strong>安装电感大于约 1 nH</strong> 时，一颗真实电容的理想等效电路可以用一个简单的<strong>串联 RLC 电路</strong>很好地描述。而当安装电感<strong>低于 1 nH</strong> 时，会出现新的效应，此时用<strong>传输线模型</strong>来描述真实电容才更准确。</p>
+<p>  这个简单的 RLC 模型适用于<strong>大多数世代的电容</strong>。<strong>图 2</strong> 给出了一颗真实的 <strong>SMT MLCC</strong> 电容的实测阻抗，以及理想 RLC 串联电路的仿真阻抗。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig2-measured-impedance.jpeg"
+	width="392"
+	height="524"
+	srcset="/p/the-myth-of-three-capacitor-values/fig2-measured-impedance_hu7851824902978223085.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig2-measured-impedance_hu13028119250562566378.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 2　真实 SMT 电容的实测阻抗（蓝色）与相位，以及简单 RLC 电路模型的仿真阻抗（红色）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="74"
+		data-flex-basis="179px"
+	
+></p>
+<p><strong>图 2　真实 SMT 电容的实测阻抗（蓝色）与相位，以及简单 RLC 电路模型的仿真阻抗（红色）。实测相位与仿真相位之间的差异，反映了真实电容中存在、而简单 RLC 模型未包含的 ESR 行为。</strong></p>
+<p>  这个串联 RLC 模型，是<strong>在电解电容、钽电容、陶瓷电容、MLCC 电容</strong>（无论通孔还是表面贴装）这一整个技术范围内<strong>普遍适用</strong>的最简模型。它只是一个<strong>一阶模型</strong>，许多真实电容用<strong>二阶模型</strong>可以匹配得好得多；但这个一阶模型已经足以让我们看清<strong>三个重要参数</strong>各自的作用。</p>
+<p>  <strong>理想电容 C</strong> 对应<strong>低频</strong>下的阻抗行为；<strong>电阻 R</strong> 通常被称为<strong>等效串联电阻（ESR）</strong>，它来自真实电容的<strong>引线、极板的金属化</strong>，以及（程度较小的）电容内部的其他损耗机制；<strong>电感 L</strong> 被称为<strong>等效串联电感（ESL）</strong>，它主要来自电容的<strong>内部结构</strong>，以及电路板上从电容连接到 IC 引脚的那段<strong>电源与地路径</strong>。</p>
+<p>  在<strong>通孔电容</strong>的年代——那已经是五十多年前的事了——常用的两类电容技术是<strong>电解电容</strong>和<strong>瓷片电容</strong>，<strong>图 3</strong> 给出了它们的实例。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc.jpeg"
+	width="477"
+	height="296"
+	srcset="/p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc_hu4072377933494534112.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig3-electrolytic-ceramic-disc_hu11621674036750605065.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 3　电解电容与瓷片电容的实例"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="161"
+		data-flex-basis="386px"
+	
+></p>
+<p><strong>图 3　电解电容与瓷片电容的实例。物理尺寸更小的电容，容值更小、ESL 更小、ESR 更大。</strong></p>
+<p>  无论是电解电容还是瓷片电容技术，<strong>能做到的容值</strong>与它的<strong>物理尺寸和引线长度</strong>之间都存在<strong>直接的绑定关系</strong>：容值越大，电容的物理尺寸就越大。</p>
+<p>  而由于 <strong>ESL 同样取决于电容的物理尺寸和引线长度</strong>，<strong>大容值电容的 ESL 也就更大</strong>。举例来说，一颗 <strong>47 uF</strong> 的电解电容，其 ESL 可能高达 <strong>30 nH</strong>；而一颗小小的 <strong>0.1 uF</strong> 瓷片电容，ESL 可能低至 <strong>7 nH</strong>。</p>
+<p>  连 <strong>ESR</strong> 也会随电容技术与尺寸而变化。电解电容的 ESR 大约在 <strong>0.1～5 Ω</strong> 量级；尺寸更小的电容通常 ESR 更大；瓷片电容的 ESR 则在 <strong>0.1～1 Ω</strong> 量级。</p>
+<p>  容值与 ESL 之间的这种绑定关系，会<strong>显著改变</strong>大容值电容与小容值电容的<strong>阻抗曲线</strong>。在<strong>低频</strong>下，真实电容的阻抗基本就是它的<strong>容抗</strong>；在<strong>高频</strong>下，真实电容的阻抗基本就是它的<strong>引线感抗</strong>。<strong>图 4</strong> 给出了三颗不同电容、三条不同阻抗曲线的例子，它们一阶模型的元件参数大致如图 4（a）所示：</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig4a-spice-values.jpeg"
+	width="496"
+	height="123"
+	srcset="/p/the-myth-of-three-capacitor-values/fig4a-spice-values_hu1103751572947994071.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig4a-spice-values_hu3171833352934535382.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 4（a）　三颗示例电容一阶 RLC 模型的元件参数取值"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="403"
+		data-flex-basis="967px"
+	
+></p>
+<p><strong>图 4（a）　三颗示例电容一阶 RLC 模型的元件参数取值：C = 10 uF / 1 uF / 0.1 uF，ESL = 30 nH / 15 nH / 7 nH，ESR = 1 Ω / 0.1 Ω / 0.1 Ω（图片来源：原文）。注意这里“容值越大、ESL 越大”的关系，正是通孔器件时代的特征。</strong></p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles.jpeg"
+	width="469"
+	height="324"
+	srcset="/p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles_hu1644441737660132742.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig4b-three-impedance-profiles_hu18115031370112835999.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 4　这三颗电容的仿真阻抗曲线"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="144"
+		data-flex-basis="347px"
+	
+></p>
+<p><strong>图 4　这三颗电容的仿真阻抗曲线。容值最小的那颗，在高频处提供了最低的阻抗。</strong></p>
+<p>  对于带引线的<strong>通孔电容</strong>来说，一般确实成立：<strong>容值越小、尺寸越小，就能以更低的回路电感安装</strong>。这意味着它们在<strong>更高频率</strong>上具有<strong>更低的阻抗</strong>。因此，当需要一颗在<strong>高频</strong>下阻抗很低的通孔电容时，就选<strong>小容值、小尺寸</strong>的那颗。</p>
+<p>  这正是小容值电容常被称为“<mark>高频电容</mark>”的原因：由于引线更短，只要以<strong>低回路电感</strong>的方式装到电路板上，它们就能在<strong>高频</strong>处提供<strong>最低的阻抗</strong>。</p>
+<p>  如果我们希望<strong>既</strong>在低频获得最低阻抗，<strong>又</strong>在高频获得最低阻抗，一种常见做法就是把<strong>两颗或三颗电容并联</strong>：<strong>大容值电容</strong>负责提供<strong>低频</strong>低阻抗，<strong>小容值电容</strong>凭借更低的 ESL 负责提供<strong>高频</strong>低阻抗。并联组合把两种配置的优点都利用了起来。</p>
+<h2 id="mlcc-电容以及高频电容神话的破灭">MLCC 电容，以及“高频电容”神话的破灭
+</h2><p>  当我们转向基于 <strong>MLCC 表面贴装技术</strong>的电容时，电容的特性与<strong>带引线电容</strong>就<strong>大不相同</strong>了。<strong>图 5</strong> 给出了 <strong>1206</strong> 封装 MLCC 的实例，它们的容值与对应瓷片电容的容值相同。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig5-mlcc-1206.jpeg"
+	width="275"
+	height="451"
+	srcset="/p/the-myth-of-three-capacitor-values/fig5-mlcc-1206_hu17483988488694716610.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig5-mlcc-1206_hu6003710371169138656.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 5　1206 封装的 MLCC 电容（上）与对应容值的瓷片电容（下）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="60"
+		data-flex-basis="146px"
+	
+></p>
+<p><strong>图 5　1206 封装的 MLCC 电容（上）与对应容值的瓷片电容（下）。</strong></p>
+<p>  通常，<strong>在完全相同的本体尺寸内</strong>，可以做出<strong>范围极宽</strong>的各种容值：在 <strong>0402</strong> 封装里做出 <strong>10 uF</strong>，和在 0402 里做出 <strong>0.01 uF</strong>，难度是一样的。这意味着：只要 MLCC 被<strong>最优地集成</strong>到电路板上，它的 <strong>ESL 就与自身容值无关</strong>。</p>
+<p>  事实上，采用<strong>低回路电感设计</strong>，即使在<strong>两层板</strong>上，MLCC 的 ESL 也能被做到<strong>小于 1 nH</strong>。<strong>图 6</strong> 是一颗 <strong>1 uF</strong> MLCC 在<strong>两层、63 mil 厚</strong>电路板上的实测阻抗曲线，其 ESL 为 <strong>0.620 nH</strong>。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured.jpeg"
+	width="469"
+	height="506"
+	srcset="/p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured_hu965804083610043330.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig6-1uf-esl-measured_hu12452621336485488909.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 6　一颗 1 uF MLCC 在 ESL 为 0.620 nH 的电路板上的实测阻抗曲线"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="92"
+		data-flex-basis="222px"
+	
+></p>
+<p><strong>图 6　一颗 1 uF MLCC 在 ESL 为 0.620 nH 的电路板上的实测阻抗曲线。这同时也说明了：当安装电感小于 1 nH 时，需要用到二阶模型。测量数据由 Picotest 提供。图中还对比了“仅 1 个地过孔（L ≈ 620 pH）”与“12 个地过孔（L ≈ 450 pH）”两种安装方式——同一颗电容，<mark>安装方式不同，高频阻抗就不同</mark>。</strong></p>
+<p>  一颗 <strong>10 uF</strong> 的 MLCC 和一颗 <strong>0.1 uF</strong> 的 MLCC，会具有<strong>完全相同的高频阻抗</strong>。<mark>小容值的那颗不再是“高频电容”了</mark>——事实上，<strong>10 uF 的 MLCC 同样也是“高频电容”</strong>。</p>
+<p>  如果设计中<strong>低 ESL 是有价值的</strong>，那就<strong>永远应该用 MLCC</strong>。哪怕是一颗 <strong>10 uF</strong> 的 MLCC，其 ESL 也可以<strong>不到</strong>“高频”瓷片电容 ESL 的 <strong>10%</strong>，阻抗同样如此。</p>
+<p>  在<strong>较老的产品</strong>中，当人们用<strong>通孔电容</strong>时，小容值确实意味着更低的 ESL、以及更高频率下更低的阻抗。当板上<strong>一个电源引脚只有一颗电容的位置</strong>、而该引脚的瞬态电流又很小时，就会指定用一颗<strong>低电感的“高频”电容</strong>，也就是一个<strong>小容值</strong>——典型值是 <strong>0.1 uF</strong>。</p>
+<p>  当<strong>一个引脚有三个电容的位置</strong>时，通常会指定<strong>三个不同容值</strong>的电容。这样相比只用一种容值，可以<strong>同时</strong>获得高频低阻抗和低频低阻抗。<strong>图 7</strong> 就是一张体现这些常见规格的典型原理图。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig7-typical-schematic.jpeg"
+	width="474"
+	height="346"
+	srcset="/p/the-myth-of-three-capacitor-values/fig7-typical-schematic_hu11328814771202251798.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig7-typical-schematic_hu9512968671319277595.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 7　一张典型电路示例：三个不同容值组成的去耦网络，以及一个小容值的单颗电容"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="136"
+		data-flex-basis="328px"
+	
+></p>
+<p><strong>图 7　一张典型电路示例：由三个不同容值组成的去耦网络，以及一颗小容值的单颗电容。</strong></p>
+<p>  然而，这张原理图示例<strong>并不是</strong>取自某个使用通孔元件、通孔电容的<strong>老设计</strong>，而是取自一块 <strong>120 MHz 的、处于技术前沿的 Cortex M4 微控制器板</strong>——它<strong>全部</strong>使用 <strong>MLCC</strong> 设计并装配。<strong>“高频电容”的神话</strong>就这样被带进了这份设计，正如它也被带进了许多其他设计一样：那些设计依然会指定用<strong>小容值电容作为唯一电容</strong>，并对<strong>大电流引脚使用三个不同容值</strong>。</p>
+<p>  <mark>“高频电容”的神话</mark>，以及“使用三个不同容值”的做法，就是一段至今仍残留在许多现代设计中的<strong>遗留代码</strong>。</p>
+<h2 id="孰优孰劣">孰优孰劣？
+</h2><p>  那么，究竟哪个更好：<strong>三个容值各差十倍</strong>的电容，还是<strong>三个容值完全相同</strong>的电容？</p>
+<p>  很遗憾，<strong>只有</strong>在拥有<strong>所有元件的精确模型</strong>的前提下做<strong>系统级分析</strong>，才有可能回答这个问题。</p>
+<p>  如果规格书里的建议是“使用三个不同容值的电容”，那么<strong>写这份规格书的工程师很可能根本没有做过任何分析</strong>，只是在套用一条<strong>基于“高频电容”神话、已沿用五十年</strong>的设计准则。这条建议背后的理由，随着 <strong>20 年前 MLCC 电容的问世</strong>就已经消失了。<strong>请对这样的 PDN 设计保持怀疑。</strong></p>
+<p>  在这种情况下，你用什么都<strong>可能无所谓</strong>。你的产品也许<strong>照样能工作</strong>——但很可能<strong>并不是因为这些电容值</strong>。</p>
+<p>  当<strong>三个不同容值、ESL 相同</strong>的电容并联时，在它们各自的自谐振频率之间，会产生<strong>两个并联谐振峰</strong>。峰值阻抗的大小与<strong>相邻电容的容值和电感</strong>、以及<strong>电容的 ESR</strong> 有关。</p>
+<p>  <strong>图 8</strong> 给出了三组、每组三颗电容的组合的仿真阻抗曲线。第一组是<strong>用通孔技术实现的 10 uF、1 uF、0.1 uF</strong> 推荐组合；第二组是<strong>用 MLCC 技术实现的同一组合</strong>；第三组是<strong>三颗完全相同的 10 uF MLCC</strong>。MLCC 的 ESL 取 <strong>1 nH</strong>。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig8-three-vs-identical.jpeg"
+	width="471"
+	height="309"
+	srcset="/p/the-myth-of-three-capacitor-values/fig8-three-vs-identical_hu1962555356853079727.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig8-three-vs-identical_hu10419312468216133892.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 8　三颗不同容值 MLCC 与三颗相同容值 MLCC 的仿真阻抗曲线对比"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="152"
+		data-flex-basis="365px"
+	
+></p>
+<p><strong>图 8　三颗不同容值 MLCC 与三颗相同容值 MLCC 的仿真阻抗曲线对比。</strong></p>
+<p>  三颗<strong>同为一个大容值</strong>的电容，可能在整个频段上提供<strong>比三颗不同容值更低的阻抗</strong>（而且在中间频段<strong>没有并联谐振峰</strong>），但这<strong>并不意味着</strong>它就是更稳健的方案。</p>
+<p>  上一个产品也许能正常工作，但你<strong>完全不知道</strong>这个设计到底有多稳健，也不知道那些<strong>无法追溯、无法复现的故障</strong>，是否恰恰是因为<strong>数据图样的某种特定组合</strong>遇上了<strong>并联谐振处那个略偏高的阻抗</strong>，从而产生了过大的开关噪声。</p>
+<p>  <strong>不要被误导</strong>，以为“三个不同容值”是稳健策略，或者“三个相同容值”就更稳健。<strong>没有系统级分析</strong>，这两种做法可能<strong>同样可接受、同样勉强、或者因同样的缺陷而失效</strong>。</p>
+<h2 id="测出来的质量test-in-quality">“测出来”的质量（Test-In Quality）
+</h2><p>  如果你不打算自己做系统级分析，那就<strong>准备一套彻底的测试方案</strong>，以便找出 PDN 中的薄弱环节，把质量**“测进去”（test-in the quality）**。</p>
+<p>  彻底测试方案的一部分，是<strong>在 PDN 上做面向测试的设计（DFT）</strong>。你越能用<strong>高带宽的检测线（sense line）<strong>刻画噪声——<strong>不仅</strong>在板级、<strong>还要到芯片焊盘（die pad）上</strong>——你就越能</strong>把一个去耦策略和另一个去耦策略</strong>放在一起比较。<strong>图 9</strong> 是在 I/O 翻转时，<strong>芯片内部电源轨</strong>与<strong>板级</strong>上测得的电压噪声示例：在 <strong>5 V</strong> 电源轨上，<strong>片上电压噪声峰峰值达 600 mV</strong>，而<strong>板级电压噪声峰峰值只有 75 mV</strong>。</p>
+<p><img src="/p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise.jpeg"
+	width="492"
+	height="251"
+	srcset="/p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise_hu2221721923151305139.jpeg 480w, /p/the-myth-of-three-capacitor-values/fig9-die-vs-board-noise_hu15327986062226105199.jpeg 1024w"
+	loading="lazy"
+	
+		alt="图 9　同一条电源轨上，通过检测线在芯片内部测得的电压噪声，与板级测得的电压噪声"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="196"
+		data-flex-basis="470px"
+	
+></p>
+<p><strong>图 9　同一条电源轨上，通过检测线在芯片内部测得的电压噪声，与板级测得的电压噪声。两者量程相同，均为 200 mV/div。</strong></p>
+<p>  无论是什么应用，<strong>更低的安装回路电感永远都是有价值的</strong>。这正是为什么 <strong>MLCC 去耦电容应该永远是板上第二个被摆放的元件</strong>——这样它们才能以<strong>实际可行的最低安装电感</strong>完成布线。</p>
+<p>  如果某个引脚上<strong>只指定一颗电容</strong>（这是许多小电流应用的常见做法），那么在<strong>可接受的额定电压</strong>下，<strong>永远选用实际可行范围内最小本体尺寸所能提供的最大容值</strong>。不过，在没有系统级分析的情况下，这依然<strong>不能保证</strong>产品稳健，<strong>一套彻底的测试方案是必不可少的</strong>。</p>
+<h2 id="设计进去的质量正确的去耦电容策略">“设计进去”的质量：正确的去耦电容策略
+</h2><p>  “使用三个不同容值的去耦电容”这一做法，建立在**“小容值电容就是高频电容”这个过时假设<strong>之上。在我们这个 <strong>MLCC 电容</strong>的时代，这个假设已不成立，那么</strong>更好的建议<strong>是什么？很遗憾，答案是：</strong>“要看具体情况。”（it depends）**</p>
+<p>  不过，仍有一些<strong>适用于大多数系统</strong>的通用设计准则。</p>
+<p>  <strong>任何 PDN 的目标</strong>，都是为需要供电的元件提供一个<strong>直流电压</strong>，并使其<strong>噪声水平在该应用可接受的范围内</strong>。用于去耦的 MLCC 电容，只是<strong>一个好的 PDN 策略的一部分</strong>。</p>
+<p>  PDN 设计的基本原则之一，是<strong>让从 IC 焊盘看进去的阻抗曲线保持平坦</strong>，并保持在一个<strong>可接受的低</strong>数值上。这意味着：通常要<strong>通过增加电容</strong>来<strong>压低并联谐振峰</strong>，<strong>降低回路电感</strong>，并<strong>通过使用不同容值的电容或采用受控 ESR</strong>（这会降低谐振峰的 Q 值）来**“雕琢”这条阻抗曲线**。</p>
+<p>  这有时会转化为<strong>足够的体电容（bulk capacitance）</strong>，使<strong>VRM 与体电容之间的谐振峰</strong>被压低。而在<strong>高频端</strong>，<strong>板级平坦的阻抗曲线</strong>有助于<strong>抑制</strong>由<strong>片上电容与封装引线电感并联谐振</strong>所形成的 <strong>Bandini 山（Bandini Mountain）</strong>。</p>
+<p>  选电容值，需要在<strong>一端是 VRM、另一端是耗电元件</strong>的范围内做<strong>系统级分析</strong>。在通过各项安装设计把电容的回路电感做到实际可行的最低的同时，<strong>始终</strong>值得用 <strong>3D 仿真器</strong>与<strong>基于测量的建模工具</strong>，为 PDN 各元件建立<strong>精确模型</strong>，从而对整个系统进行仿真。<strong>VRM 的精确模型、每条电源轨的片上电容、以及封装引线电感</strong>，都是为得到稳健设计而做的整体分析的一部分。</p>
+<p>  当<strong>封装上存在大量去耦</strong>时，<strong>体电容与 MLCC 的低频特性</strong>就更为重要；而当<strong>片上电容与封装引线电感占据主导</strong>、二者并联谐振形成一座巨大的 <strong>Bandini 山</strong>时，由<strong>板级 MLCC 所塑造的平坦阻抗曲线来提供阻尼</strong>就非常重要。</p>
+<p>  很遗憾，<strong>除了使用受控 ESR 电容之外，任何“只挑三个电容值”的组合，都无法在板级为 Bandini 山提供任何阻尼</strong>。</p>
+<p>  以上只是对<strong>真正支撑一个优化且高性价比去耦策略的那些设计驱动力</strong>的一瞥。<strong>第一步是识别问题，第二步是找出问题的根本原因，第三步是确定整体的 PDN 设计策略</strong>——使其提供可接受的噪声，而<strong>优化的去耦策略只是其中的一部分</strong>。</p>
+<p>  各系统的<strong>目标阻抗</strong>跨越了<strong>六个数量级以上</strong>：从许多 <strong>IoT 应用中高于 10 Ω</strong>，到<strong>大型网络处理器产品中小于 10 µΩ</strong>。因此<strong>并不存在唯一一种高性价比策略</strong>，而是<strong>有很多种</strong>。</p>
+<p>  不过，那就是另一章的故事了。</p>
+<h2 id="总结">总结
+</h2><p>  “使用三个不同容值电容”这一做法的<strong>起源</strong>，是基于<strong>通孔、带引线电容</strong>的使用。<strong>容值更小的电容，一般 ESL 更低、高频阻抗更低</strong>。在通孔电容时代，使用三个不同容值<strong>确实具有性能优势</strong>。</p>
+<p>  但对于已经使用了 <strong>20 多年</strong>的 <strong>MLCC 电容</strong>而言，这些<strong>老的、遗留的设计准则已不再适用</strong>。</p>
+<p>  当设计里<strong>只指定一颗、或指定三颗电容</strong>做去耦时，很可能是因为<strong>根本没有对这个设计做过任何分析</strong>；被沿用的只是“<strong>上一次设计什么能用，下一次设计就推荐什么</strong>”。这个设计<strong>确实能用</strong>——尽管用了三个不同容值；而且很可能，<strong>换成三个相同容值也一样能用</strong>。在这种情况下，你的设计的稳健性是**“测进去的（tested in）”<strong>，而不是</strong>“设计进去的（designed in）”**。</p>
+<p>  最好的做法，<strong>永远是自己做分析</strong>：把<strong>供电系统的其余部分</strong>一并纳入，并在条件允许时，为<strong>所有元件</strong>——按照它们<strong>实际安装进系统</strong>的状态——建立<strong>精确模型</strong>。</p>
+<p>  如果你的设计指定了三个不同容值的电容，那你可能正在遵循一条<strong>已经沿用了 20 多年</strong>的遗留设计准则。<strong>也许，是时候为你的下一个设计重新审视这条准则，并自己做一次分析了。</strong></p>
+<hr>
+<h2 id="知识总结与内容扩展">知识总结与内容扩展
+</h2><blockquote>
+<p>  <strong>说明</strong>：以下内容为译者（个人学习笔记）在原文基础上的<strong>总结、推导与扩展</strong>，<strong>不属于原文正文</strong>。凡涉及外部结论的地方均标注了参考出处；凡由公式<strong>自行计算</strong>得出的数值，均标明“按公式计算”。所有扩展内容均以公开的器件手册、应用笔记与教材级文献为依据，力求<strong>不臆造、不夸大</strong>。</p>
+</blockquote>
+<h3 id="一一句话讲清全文">一、一句话讲清全文
+</h3><p>  如果只允许用一句话概括 Eric Bogatin 这篇文章，那就是：</p>
+<blockquote>
+<p><strong>“小容值电容＝高频电容”这个等式，在通孔电容时代成立，在 MLCC 时代不再成立；三个不同容值的去耦组合，是前一个技术世代留下的“遗留代码”，而不是经过分析得出的结论。</strong></p>
+</blockquote>
+<p>  原文的论证链条其实非常清晰，可以画成下面这条线：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">通孔时代：容值 ↑ → 本体尺寸 ↑ → 引线长度 ↑ → ESL ↑      （C 与 ESL 强绑定）
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">        小容值电容天然 = 高频低阻抗电容（“高频电容”）
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">        大电容管低频 + 小电容管高频 → 三容值并联“看起来”最优
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">MLCC 时代：同一封装内可做 0.01 uF ~ 10 uF，ESL 只由封装与安装决定
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">        C 与 ESL 解耦 → 10 uF 与 0.1 uF 的高频阻抗完全相同
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">        前提消失 → “三容值”变成神话 → 而三容值并联反而引入两个反谐振峰
+</span></span><span class="line"><span class="cl">                    ↓
+</span></span><span class="line"><span class="cl">        结论：不要抄准则，要么做系统级分析（design-in），要么做完整测试（test-in）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="二把-rlc-模型算到底一条-v-形曲线的三段">二、把 RLC 模型算到底：一条 V 形曲线的三段
+</h3><p>  原文说“低频看容抗、高频看感抗”，这句话用公式写出来就是一颗真实电容的<strong>阻抗幅值</strong>：</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th style="text-align:left">频段</th>
+<th style="text-align:left">主导元件</th>
+<th style="text-align:left">阻抗表达式</th>
+<th style="text-align:left">阻抗随频率的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>低频区</strong>（f ≪ f_SRF）</td>
+<td style="text-align:left">电容 C</td>
+<td style="text-align:left">|Z| ≈ 1 / (2πfC)</td>
+<td style="text-align:left">频率升高，阻抗<strong>下降</strong>（−20 dB/dec）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自谐振点</strong>（f = f_SRF）</td>
+<td style="text-align:left">电阻 ESR</td>
+<td style="text-align:left">|Z| = ESR</td>
+<td style="text-align:left">阻抗达到<strong>最小值</strong>，呈纯阻性</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>高频区</strong>（f ≫ f_SRF）</td>
+<td style="text-align:left">电感 ESL</td>
+<td style="text-align:left">|Z| ≈ 2πfL</td>
+<td style="text-align:left">频率升高，阻抗<strong>上升</strong>（+20 dB/dec）</td>
+</tr>
+</tbody>
+</table></div>
+<p>  其中<strong>自谐振频率</strong>（Self-Resonant Frequency，SRF）由电容与 ESL 共同决定：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">f_SRF = 1 / ( 2π · √(L_ESL · C) )
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>  这条公式是理解全文的<strong>钥匙</strong>：它说明<strong>谐振点位置</strong>由 L 和 C 共同决定，而<strong>谐振点之后的阻抗</strong>只由 L 决定。也就是说——</p>
+<p><strong>决定“高频阻抗”的，从来不是 C，而是 <mark>ESL</mark>。</strong></p>
+<p>  原文图 4（a）中给出的那三颗通孔电容（10 uF、1 uF、0.1 uF），之所以阻抗曲线在低频端一条比一条高、在高频端一条比一条低，正是因为：<strong>容值小的那颗，ESL 也小</strong>——而这在通孔器件上是<strong>物理必然</strong>（引线短、本体小）。</p>
+<h3 id="三mlcc-为什么把这条链条打断了">三、MLCC 为什么把这条链条打断了
+</h3><h4 id="1-esl-由封装安装决定而不是由容值决定">1. ESL 由“封装＋安装”决定，而不是由容值决定
+</h4><p>  MLCC 采用<strong>多层叠印</strong>工艺，容值靠<strong>增加介质层数、减薄介质厚度</strong>来堆出来，而不是靠<strong>加大本体</strong>。因此在<strong>同一封装尺寸</strong>内，容值可以从 0.01 uF 一直做到 10 uF（甚至更高），而 ESL 几乎不变。</p>
+<p>  业内常被引用的 AVX 陶瓷电容典型数据大致是：<strong>0402 约 0.4 nH、0603 约 0.5 nH、0805 约 0.6 nH</strong>（见参考资料 [9]）。可以看到，<strong>ESL 随封装尺寸增大而增大，却与容值基本无关</strong>。</p>
+<p>  一个容易被忽略的细节是：<strong>ESL 并不总是“封装越大越高”</strong>。ADI 的应用笔记 EE-253 指出，<strong>1210 封装的 ESL 与 ESR 反而低于 1206、0805、1812</strong>，原因是它“又短又宽的方形”外形有利于降低回路电感（见参考资料 [3]）。所以选型时不能只盯尺寸代号，还要看<strong>长宽比与焊盘、过孔构成的实际回路</strong>。</p>
+<h4 id="2-用公式算一遍10-uf-和-01-uf-的高频阻抗真的相同">2. 用公式算一遍：10 uF 和 0.1 uF 的高频阻抗真的相同
+</h4><p>  下面这张表是按 <code>f_SRF = 1/(2π√(LC))</code> 与 <code>|Z| = 2πfL</code> <strong>手工计算</strong>的结果（取 ESL = 0.5 nH 的理想化条件）：</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th style="text-align:left">容值 C</th>
+<th style="text-align:left">自谐振频率 f_SRF</th>
+<th style="text-align:left">100 MHz 处的阻抗（≈ 2πfL）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">10 uF</td>
+<td style="text-align:left">≈ 2.25 MHz</td>
+<td style="text-align:left">≈ 0.31 Ω</td>
+</tr>
+<tr>
+<td style="text-align:left">1 uF</td>
+<td style="text-align:left">≈ 7.12 MHz</td>
+<td style="text-align:left">≈ 0.31 Ω</td>
+</tr>
+<tr>
+<td style="text-align:left">0.1 uF</td>
+<td style="text-align:left">≈ 22.5 MHz</td>
+<td style="text-align:left">≈ 0.31 Ω</td>
+</tr>
+<tr>
+<td style="text-align:left">0.01 uF</td>
+<td style="text-align:left">≈ 71.2 MHz</td>
+<td style="text-align:left">≈ 0.31 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<p>  结论一目了然：<strong>在远高于自谐振频率的频段上，四颗电容的阻抗完全相同</strong>，因为它们的高频阻抗<strong>只由那 0.5 nH 的 ESL 决定</strong>。所谓“0.1 uF 是高频电容、10 uF 不是”，在 MLCC 上<strong>只是一句没有物理依据的口号</strong>。</p>
+<p>  反过来，容值越大，<strong>自谐振频率越低、低频段阻抗越低</strong>。所以 <strong>MLCC 的正确用法是“尽量用大容值”</strong>——这正是原文“若一个引脚只放一颗电容，就选可行范围内最大容值”的依据。</p>
+<h3 id="四并联之后会发生什么反谐振峰与并联不改变-q">四、并联之后会发生什么：反谐振峰与“并联不改变 Q”
+</h3><p>  原文提到“三个不同容值并联会产生两个并联谐振峰”，但没有展开。这里补上它背后的机理。</p>
+<h4 id="1-反谐振anti-resonance是怎么来的">1. 反谐振（anti-resonance）是怎么来的
+</h4><p>  不同容值的电容，<strong>自谐振频率不同</strong>。在<strong>低频电容已经呈感性、高频电容仍呈容性</strong>的那个频段里，两条支路的电抗<strong>符号相反、相互抵消</strong>，并联后的总导纳出现<strong>极小值</strong>，于是阻抗出现<strong>尖峰</strong>——这就是<mark>反谐振峰（anti-resonance peak）</mark>。</p>
+<p>  直观地说：<strong>大电容在它自己谐振点以上“变成了电感”，与还在“当电容用”的小电容并联，就构成了一个 LC 并联谐振回路。</strong> 峰值的大小最终由<strong>ESR 提供的阻尼</strong>限制：<strong>ESR 越小，峰越高、越尖锐</strong>。</p>
+<p>  这也解释了一个反直觉的现象：<strong>低 ESR 并不总是好事</strong>。在需要<strong>阻尼</strong>的场合，适度偏大的 ESR（或专门的<strong>受控 ESR 电容</strong>）反而能把谐振峰压平——这正是原文反复强调 <strong>controlled ESR</strong> 的原因。</p>
+<h4 id="2-用同一容值并联为什么没有中间峰">2. 用同一容值并联，为什么没有中间峰
+</h4><p>  把 <strong>n 颗完全相同</strong>的电容并联，等效参数变为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">R_eq = R / n     L_eq = L / n     C_eq = n·C
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>  代入品质因数公式可得：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Q = (1/R_eq) · √(L_eq / C_eq) = (1/R) · √(L / C)   ← 与 n 无关
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>  也就是说：<strong>并联更多同容值电容，不会改变 Q 值，只会把整条阻抗曲线“等比例下移”</strong>（谐振点阻抗由 R 降为 R/n），而且<strong>不会在中间频段凭空造出新的谐振峰</strong>。这是原文“三颗相同的 10 uF 可能比三个不同容值更平”的数学依据。</p>
+<p>  <strong>但要提醒一点</strong>：曲线下移不等于“更稳健”。峰虽然被压低，<strong>Q 并没有变</strong>；如果系统里存在别的谐振源（例如封装电感与片上电容），它照样会被激发。这就是原文说“两者可能同样勉强”的原因。</p>
+<h3 id="五被原文点名却没解释的bandini-山">五、被原文点名却没解释的“Bandini 山”
+</h3><p>  原文两次提到 <strong>Bandini Mountain</strong>，但没有解释这个名字的来历。补充如下：</p>
+<ul>
+<li><strong>物理含义</strong>：从<strong>芯片内部（die）看进去</strong>，<strong>片上电容 C_die</strong> 与<strong>封装引线电感 L_pkg</strong> 会形成一个<strong>并联谐振</strong>，在 PDN 阻抗曲线上表现为一座<mark>高耸的尖峰</mark>。这个峰是<strong>所有 PDN 的固有特征</strong>，几乎无法彻底消除。</li>
+<li><strong>典型频率</strong>：常见落在 <strong>MHz 量级到 100 MHz 区间</strong>，具体取决于芯片与封装工艺（见参考资料 [7]）。</li>
+<li><strong>名字来历</strong>：这个词由已故的 <strong>Steve Weir</strong> 提出，借用的是加州 <strong>Bandini 化肥公司</strong>在 1984 年洛杉矶奥运会前堆起的一座约 100 英尺高的<strong>肥料山</strong>——公司破产后那座“臭山”留在原地，人人都希望它消失。PDN 工程师面对这个谐振峰时的心情，与之如出一辙（见参考资料 [6][8]）。</li>
+<li><strong>如何压制</strong>：靠<strong>板级平坦的低阻抗</strong>去<strong>阻尼</strong>它，而不是靠“多堆几个不同容值的电容”。原文的结论正是：<strong>除了受控 ESR 电容，任何“三个容值”的组合都无法在板级为它提供阻尼。</strong></li>
+</ul>
+<h3 id="六原文没有展开但工程上必须知道的三件事">六、原文没有展开、但工程上必须知道的三件事
+</h3><p>  原文讨论的是“<strong>该不该用三个容值</strong>”，属于方法论层面。真正落到板子上，还有三个会让“标称容值”大幅缩水（或产生副作用）的现实因素。原文没有涉猎，但会<strong>直接影响上面所有结论的适用性</strong>。</p>
+<h4 id="1-dc-偏压降额标称-10-uf实际可能只剩-23-uf">1. DC 偏压降额：标称 10 uF，实际可能只剩 2～3 uF
+</h4><p>  <strong>Class II 陶瓷介质（X5R、X7R、Y5V 等）是铁电材料</strong>，施加直流电压后，介质内的电畴被“锁定”在极化方向上，<strong>有效介电常数下降，容值随之下降</strong>。偏压越高、介质层越薄（即<strong>小封装大容值</strong>的型号），降额越严重（见参考资料 [4]）。</p>
+<p>  这意味着：<strong>写在原理图上的 10 uF，在 3.3 V 或 5 V 偏压下可能只有标称值的 20%～50%</strong>。而这恰恰会<strong>抬高</strong>低频段的阻抗、<strong>推高</strong>自谐振频率，让“大容值管低频”的效果打折。</p>
+<p>  <strong>工程对策</strong>：选型时到厂家官网（如 Murata SimSurfing、TDK SEAT 等）查<strong>实际偏压下的 C-V 曲线</strong>，而不是只看规格书的标称值；必要时<strong>降额使用</strong>（如用 10 V 耐压件跑 3.3 V），或改用<strong>更高耐压、更大封装</strong>的型号。</p>
+<h4 id="2-温度老化与容差x7r-的-15-只是温度项">2. 温度、老化与容差：X7R 的 ±15% 只是“温度项”
+</h4><p>  EIA 对 <strong>X7R</strong> 的定义是：<strong>−55 ℃～+125 ℃ 范围内，容值变化不超过 ±15%</strong>。但请注意，这<strong>只是温度一项</strong>，并不包含偏压、老化与容差。</p>
+<ul>
+<li><strong>老化</strong>：Class II 陶瓷的容值会<strong>随时间对数下降</strong>，业界常用的经验值是 <strong>每十倍时间约 2.5%</strong>（X7R/X5R 量级，Y5V 更差）。这个下降是<strong>可逆的</strong>——加热到居里点以上（如回流焊）会让“时钟重新开始”（见参考资料 [5]）。</li>
+<li><strong>容差</strong>：常见 <strong>K 档 = ±10%、M 档 = ±20%</strong>。</li>
+<li><strong>温度</strong>：X7R 为 ±15%，<strong>C0G/NP0 则为 ±30 ppm/℃</strong>，几乎不随温度变化。</li>
+</ul>
+<p>  <strong>一句话</strong>：X7R 的“10 uF”在真实工况下可能是 <strong>10 uF × 0.5（偏压）× 0.9（老化）× 0.9（容差）≈ 4 uF</strong>。做 PDN 分析时若直接拿标称值代入，结论会<strong>系统性偏乐观</strong>。</p>
+<h4 id="3-压电效应与会唱歌的电容">3. 压电效应与“会唱歌的电容”
+</h4><p>  Class II 陶瓷的钛酸钡（BaTiO₃）是<strong>铁电体</strong>，具有<strong>压电性</strong>：施加电场会产生<strong>机械形变</strong>，反之机械应力也会产生<strong>电压</strong>。</p>
+<ul>
+<li><strong>正向效应（电致伸缩 / 压电）</strong>：电源纹波会让电容本体<strong>周期性形变</strong>，在音频频段（几百 Hz～十几 kHz）表现为<strong>可听噪声</strong>，即所谓**“会唱歌的电容”（singing capacitors）**（见参考资料 [10]）。</li>
+<li><strong>反向效应（微音效应 / microphonics）</strong>：板子的机械振动会<strong>在电容两端感应出电压噪声</strong>，对<strong>高阻抗、小信号</strong>的模拟前端（如运放输入端、ADC 基准）影响尤其明显。</li>
+<li><strong>C0G/NP0 不是铁电体</strong>，因此<strong>没有明显的压电效应</strong>，这也是精密模拟电路偏爱 C0G 的原因之一。</li>
+</ul>
+<p>  <strong>工程对策</strong>：音频或高精度模拟区域尽量用 <strong>C0G</strong>；必须用 X7R 时，避免让电容<strong>贴装在板子边缘、螺丝孔附近或会受机械应力的位置</strong>，并注意<strong>降低其两端的纹波电压</strong>。</p>
+<h3 id="七目标阻抗把要不要三个容值换成够不够低">七、目标阻抗：把“要不要三个容值”换成“够不够低”
+</h3><p>  原文反复说“要做系统级分析”，但没给入门方法。工程上最常用、也最容易落地的判据，就是<mark>目标阻抗法（Target Impedance）</mark>：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Z_target = ( V_rail × 允许纹波百分比 ) / I_transient
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>  其中 <strong>I_transient</strong> 是负载电流的<strong>最大阶跃量</strong>（不是平均电流），<strong>V_rail</strong> 是电源电压，允许纹波一般取 <strong>±5%</strong> 或更严。设计目标就是：<strong>从 DC 到关注频率上限，整条 PDN 阻抗曲线都压在 Z_target 之下</strong>（见参考资料 [11]，以及 ETH 高速信号与电源完整性课程讲义 [12]）。</p>
+<p>  举个原文提到的量级：某 <strong>5 V</strong> 电源轨若允许 <strong>5%</strong> 纹波、瞬态电流 <strong>10 A</strong>，则</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Z_target = (5 V × 0.05) / 10 A = 25 mΩ
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>  这时你真正要回答的问题是：<strong>“我的 PDN 在 1 MHz～100 MHz 之间，有没有任何一段超过 <mark>25 mΩ</mark>？”</strong>——而不是“我该用 10 uF、1 uF 还是 0.1 uF”。<strong>一旦问题被这样重述，“三个容值”的争论就自然失去了意义。</strong></p>
+<h3 id="八把原文结论落到-pcb-上的实践清单">八、把原文结论落到 PCB 上的实践清单
+</h3><p>  以下 8 条是把原文观点<strong>工程化</strong>后的操作建议（属于译者归纳，非原文原话）：</p>
+<ol>
+<li><strong>先算 Z_target，再看曲线</strong>：没有目标阻抗，就没有“够不够”的判断标准。</li>
+<li><strong>优先同封装、大容值</strong>：在同一封装（如 0402/0603）内尽量选<strong>最大容值</strong>，让 ESL 不随容值变差。</li>
+<li><strong>不要为了“高频”而故意用小容值</strong>：在 MLCC 上，小容值只会<strong>抬高</strong>低频阻抗，不会降低高频阻抗。</li>
+<li><strong>要压反谐振峰，靠“多”或“受控 ESR”，不要靠“三个不同值”</strong>：增加并联数量可以整体下移曲线；压峰尖则要靠阻尼。</li>
+<li><strong>安装电感比容值重要</strong>：优先<strong>缩短焊盘到过孔的距离</strong>、<strong>电源与地过孔成对紧邻</strong>、必要时用<strong>过孔在焊盘上（via-in-pad）</strong>。原文甚至建议 MLCC 应当是<strong>板上第二个摆放的元件</strong>。</li>
+<li><strong>留意 DC 偏压降额</strong>：小封装大容值件在真实偏压下可能只剩标称值的零头，分析时要用<strong>实际 C-V 曲线</strong>。</li>
+<li><strong>区分“测进去”与“设计进去”</strong>：没做分析就必须做<strong>板级＋片上</strong>的完整噪声测试（原文图 9 就是范例：板级 75 mV，片上却高达 600 mV）。</li>
+<li><strong>对“沿用下来的规格书”保持怀疑</strong>：看到“10 uF + 1 uF + 0.1 uF”时，先问一句——<strong>这个组合是哪一年、基于什么工艺定下来的？</strong></li>
+</ol>
+<h3 id="九两点批判性补充原文结论的边界">九、两点批判性补充：原文结论的边界
+</h3><p>  原文观点很有说服力，但如果<strong>不加限定地照搬</strong>，也会踩坑。以下两点是译者认为需要补充的<strong>适用边界</strong>：</p>
+<h4 id="1-mlcc-的-esl-与容值无关有前提">1. “MLCC 的 ESL 与容值无关”有前提
+</h4><p>  这个结论成立的前提是：<strong>同一封装尺寸</strong>。但现实中，当你需要 <strong>22 uF 或 47 uF</strong> 这种大容值时，往往<strong>不得不</strong>用到 <strong>0805、1206 甚至 1812</strong> 等更大封装——与 0402 相比，这些封装的 <strong>ESL 通常更大</strong>（前文提到的宽扁形 1210 属于例外），前面“容值与 ESL 解耦”的假设就<strong>打了折扣</strong>。因此更准确的说法是：</p>
+<blockquote>
+<p><strong>在“封装尺寸相同”的前提下，容值与 ESL 无关；一旦为了容值被迫加大封装，ESL 仍会变大。</strong></p>
+</blockquote>
+<p>  这也是为什么高容值 MLCC 的选型常常要在 <strong>“容值够不够”</strong> 与 <strong>“封装大不大”</strong> 之间做权衡。</p>
+<h4 id="2-多用大容值也要提防偏压与压电">2. “多用大容值”也要提防偏压与压电
+</h4><p>  原文建议“只放一颗时选最大容值”。但在<strong>小封装＋高偏压</strong>的实际工况下，大容值件的<strong>有效容值</strong>可能远低于标称；而在<strong>音频/精密模拟</strong>场合，大容值 X7R 的<strong>压电噪声</strong>也可能成为新问题。<strong>“大容值优先”是默认策略，而不是无条件策略。</strong></p>
+<h3 id="十参考资料与延伸阅读">十、参考资料与延伸阅读
+</h3><ol>
+<li>电子工程专辑（EET-China），《三个电容值的“神话”》，2020-03-09：<a class="link" href="https://www.eet-china.com/mp/a13090.html"  target="_blank" rel="noopener"
+    >https://www.eet-china.com/mp/a13090.html</a></li>
+<li>Eric Bogatin，“The Myth of Three Capacitor Values”，<em>Signal Integrity Journal</em>，2020 年 1 月刊（封面文章）；作者专栏：<a class="link" href="https://www.signalintegrityjournal.com/authors/25-eric-bogatin/articles"  target="_blank" rel="noopener"
+    >https://www.signalintegrityjournal.com/authors/25-eric-bogatin/articles</a></li>
+<li>Analog Devices，应用笔记 <strong>EE-253</strong>《Decoupling Capacitors》（含按 EIA 封装尺寸给出的 ESL 参考表）：<a class="link" href="https://www.analog.com/media/en/technical-documentation/application-notes/ee-253.pdf"  target="_blank" rel="noopener"
+    >https://www.analog.com/media/en/technical-documentation/application-notes/ee-253.pdf</a></li>
+<li>Texas Instruments，<strong>SSZT654</strong>《Capacitor Selection》——陶瓷电容的 <strong>DC 偏压降额</strong>说明：<a class="link" href="https://www.ti.com/lit/ta/sszt654/sszt654.pdf"  target="_blank" rel="noopener"
+    >https://www.ti.com/lit/ta/sszt654/sszt654.pdf</a></li>
+<li>Murata，《Mechanism of aging characteristics in capacitors》（Class II 陶瓷电容的<strong>容值老化</strong>机理）：<a class="link" href="http://www.murata.com.sg/Portal/ASEANWeb.nsf/dx/faq05.pdf/$file/faq05.pdf"  target="_blank" rel="noopener"
+    >http://www.murata.com.sg/Portal/ASEANWeb.nsf/dx/faq05.pdf/$file/faq05.pdf</a></li>
+<li>iConnect007，“The PDN Bandini Mountain and Other Things I Didn’t Know I Didn’t Know”（<strong>Bandini 山</strong>的命名与含义）：<a class="link" href="https://iconnect007.com/article/96691"  target="_blank" rel="noopener"
+    >https://iconnect007.com/article/96691</a></li>
+<li>IEEE，<em>IC Backside Tamper Detection Using Impedance Sensing</em>——文中对 <strong>Bandini 频率范围（MHz 至 100 MHz）</strong> 与片上电容/封装电感并联谐振的说明：<a class="link" href="https://ieeexplore.ieee.org/document/11009183"  target="_blank" rel="noopener"
+    >https://ieeexplore.ieee.org/document/11009183</a></li>
+<li>Bert Simonovich&rsquo;s Design Notes，“DesignCon: The Place to Go to Find Out What You Don’t Know You Don’t Know”（Bandini 肥料山来历的补充）：<a class="link" href="https://blog.lamsimenterprises.com/2016/03/14/designcon-the-place-to-go-to-find-out-what-you-dont-know-you-dont-know/"  target="_blank" rel="noopener"
+    >https://blog.lamsimenterprises.com/2016/03/14/designcon-the-place-to-go-to-find-out-what-you-dont-know-you-dont-know/</a></li>
+<li>EEPW，《电源完整性设计》——引用 AVX 陶瓷电容<strong>按封装的 ESL/ESR 典型值</strong>（0402 约 0.4 nH 等）：<a class="link" href="https://www.eepw.com.cn/article/177958_5.htm"  target="_blank" rel="noopener"
+    >https://www.eepw.com.cn/article/177958_5.htm</a></li>
+<li>Dataweek，“Kemet and Arrow Altech seminars tant-alise designers”——Class II 陶瓷电容的<strong>压电效应与啸叫</strong>：<a class="link" href="https://www.dataweek.co.za/55257n"  target="_blank" rel="noopener"
+    >https://www.dataweek.co.za/55257n</a></li>
+<li>Texas Instruments，<strong>SPRAC76</strong>《Power Delivery Network (PDN) Design》——<strong>目标阻抗法</strong>（Z_target）的工程应用：<a class="link" href="https://www.ti.com/lit/an/sprac76g/sprac76g.pdf"  target="_blank" rel="noopener"
+    >https://www.ti.com/lit/an/sprac76g/sprac76g.pdf</a></li>
+<li>ETH Zürich，<em>High-Speed Signal Propagation</em> 课程讲义（PDN 目标阻抗与纹波关系的推导）：<a class="link" href="http://people.ee.ethz.ch/~fcvijanovic/HSSP/Script/HSSP%20Skript%208.pdf"  target="_blank" rel="noopener"
+    >http://people.ee.ethz.ch/~fcvijanovic/HSSP/Script/HSSP%20Skript%208.pdf</a></li>
+</ol>
+<hr>
+<blockquote>
+<p><strong>再次声明</strong>：本文（含译文与总结扩展部分）<strong>仅用于个人学习用途，无任何商业用途</strong>。原文著作权归 <strong>Eric Bogatin</strong> 与 <em>Signal Integrity Journal</em> 所有；图片版权归原作者及原刊所有。若权利人认为不妥，请联系删除。</p>
+</blockquote>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            最后更新于 2026-12-13
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script
+    src="https://giscus.app/client.js"
+    data-repo="Carring06/Carring06.github.io"
+    data-repo-id="R_kgDOTWvPbA"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOTWvPbM4DBPH5"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 车度空间Carring
+    </section>
+    
+    <section class="powerby">
+        
+            电子科技空间 <br/>
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>
