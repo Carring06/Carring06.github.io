@@ -18,6 +18,7 @@
 &lt;p&gt;  &lt;strong&gt;使用声明&lt;/strong&gt;：本文翻译&lt;strong&gt;仅用于个人学习用途，无任何商业用途&lt;/strong&gt;。原文文字、插图、图表的著作权均归原作者 &lt;strong&gt;Eric Bogatin&lt;/strong&gt; 及 &lt;strong&gt;Signal Integrity Journal&lt;/strong&gt; 所有，本页仅作个人笔记留存，不作任何形式的商业传播。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;  如今许多设计都会在电源去耦时使用&lt;strong&gt;三个不同容值的电容&lt;/strong&gt;；而当只需要用一颗电容时，也往往选 &lt;strong&gt;0.1 uF&lt;/strong&gt; 这样的小容值。这些推荐做法都建立在&lt;mark&gt;五十年前的假设&lt;/mark&gt;之上，而这些假设在今天早已不再成立。是时候重新审视这些&lt;strong&gt;过时的、遗留的设计准则&lt;/strong&gt;了。&lt;/p&gt;
+&lt;p&gt;PS：&lt;mark&gt;个人觉得，至少是用几个小容值小封装＋大容值大封装的电容进行并联，并且小电容靠近芯片管脚&lt;/mark&gt;！&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/the-myth-of-three-capacitor-values/cover-bogatin.jpeg&#34;
 	width=&#34;650&#34;
 	height=&#34;400&#34;
