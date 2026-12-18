@@ -7,13 +7,14 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>车度空间Carring</copyright>
-        <lastBuildDate>Thu, 17 Dec 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 18 Dec 2026 11:35:29 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>华芯微特开发板_反思</title>
         <link>https://Carring06.github.io/p/swm-reflection/</link>
-        <pubDate>Thu, 17 Dec 2026 11:35:29 +0800</pubDate>
+        <pubDate>Fri, 18 Dec 2026 11:35:29 +0800</pubDate>
         
         <guid>https://Carring06.github.io/p/swm-reflection/</guid>
-        <description>&lt;p&gt;  这篇文章，算作是&lt;strong&gt;无心而做&lt;/strong&gt;的，起因是我&lt;strong&gt;参加了&lt;/strong&gt;我们学校举办的&lt;strong&gt;嘉立创EDA设计大赛&lt;/strong&gt;。一开始报名这个比赛，只是想着说去&lt;strong&gt;试试水，看看自己的功底到底如何&lt;/strong&gt;，当然也是希望能拿到自己&lt;strong&gt;满意的名次&lt;/strong&gt;，但这期间&lt;strong&gt;发生了一些琐琐碎碎&lt;/strong&gt;的问题，也让我希望渐渐“&lt;strong&gt;浓缩&lt;/strong&gt;”，最后才发现“&lt;mark&gt;&lt;strong&gt;谋事在人，成事在天&lt;/strong&gt;&lt;/mark&gt;”。也就是，你的上心，你的努力，你所做的一切，都是发自自己内心去做的，这是&lt;strong&gt;身内之物&lt;/strong&gt;，是你&lt;strong&gt;自己可以决定的&lt;/strong&gt;；但最终能不能达到一个比较满意的结果，这一算是&lt;strong&gt;身外之物&lt;/strong&gt;了，他并不是一个准确的定数，所以“&lt;strong&gt;在天&lt;/strong&gt;”而不“&lt;strong&gt;在己&lt;/strong&gt;”。然后在这期间，自己的&lt;strong&gt;内心波动&lt;/strong&gt;，以及&lt;strong&gt;自己的所作所为导致的问题&lt;/strong&gt;等，在某个瞬间，让我觉得得去写一篇博客，值得去反思一下。        &lt;br&gt;
+        <description>&lt;h2 id=&#34;开篇语&#34;&gt;开篇语
+&lt;/h2&gt;&lt;p&gt;  这篇文章，算作是&lt;strong&gt;无心而做&lt;/strong&gt;的，起因是我&lt;strong&gt;参加了&lt;/strong&gt;我们学校举办的&lt;strong&gt;嘉立创EDA设计大赛&lt;/strong&gt;。一开始报名这个比赛，只是想着说去&lt;strong&gt;试试水，看看自己的功底到底如何&lt;/strong&gt;，当然也是希望能拿到自己&lt;strong&gt;满意的名次&lt;/strong&gt;，但这期间&lt;strong&gt;发生了一些琐琐碎碎&lt;/strong&gt;的问题，也让我希望渐渐“&lt;strong&gt;浓缩&lt;/strong&gt;”，最后才发现“&lt;mark&gt;&lt;strong&gt;谋事在人，成事在天&lt;/strong&gt;&lt;/mark&gt;”。也就是，你的上心，你的努力，你所做的一切，都是发自自己内心去做的，这是&lt;strong&gt;身内之物&lt;/strong&gt;，是你&lt;strong&gt;自己可以决定的&lt;/strong&gt;；但最终能不能达到一个比较满意的结果，这一算是&lt;strong&gt;身外之物&lt;/strong&gt;了，他并不是一个准确的定数，所以“&lt;strong&gt;在天&lt;/strong&gt;”而不“&lt;strong&gt;在己&lt;/strong&gt;”。然后在这期间，自己的&lt;strong&gt;内心波动&lt;/strong&gt;，以及&lt;strong&gt;自己的所作所为导致的问题&lt;/strong&gt;等，在某个瞬间，让我觉得得去写一篇博客，值得去反思一下。        &lt;br&gt;
   在正文开始前，我先说一句：&lt;mark&gt;&lt;strong&gt;谋事在人，成事在天；不问终点，全力以赴！&lt;/strong&gt;&lt;/mark&gt;。&lt;/p&gt;
 &lt;h2 id=&#34;极度追求完美主义&#34;&gt;极度追求“完美主义”？
 &lt;/h2&gt;&lt;p&gt;  这篇&lt;strong&gt;博客&lt;/strong&gt;，可能&lt;strong&gt;不会&lt;/strong&gt;出现什么“&lt;strong&gt;高端&lt;/strong&gt;”的&lt;strong&gt;知识点&lt;/strong&gt;，但记录的都是我&lt;strong&gt;本人应该去反省，去好好思考&lt;/strong&gt;一下的&lt;strong&gt;问题&lt;/strong&gt;。 &lt;br&gt;
@@ -98,7 +99,15 @@
 &lt;p&gt;  虽然，最后也查明了问题的原因，但是&lt;strong&gt;期间所消耗的时间精力以及器件，都是不可逆&lt;/strong&gt;的，这也反映了&lt;strong&gt;一个问题&lt;/strong&gt;：&lt;mark&gt;就是我还是太冲动了&lt;/mark&gt;！这一点也值得去反思，你想一下，如果我在拆板子之前，就尝试去看一下会不会是其他地方的原因导致的问题，那么这期间所消耗的所用，不就可以降到很低吗？&lt;br&gt;
   &lt;mark&gt;好好反省吧&lt;/mark&gt;！&lt;/p&gt;
 &lt;h2 id=&#34;供电却不考虑共地&#34;&gt;供电却不考虑共地？
-&lt;/h2&gt;</description>
+&lt;/h2&gt;&lt;p&gt;  关于这一点，&lt;strong&gt;起因&lt;/strong&gt;是我在这个开发板中，有引出一个&lt;strong&gt;LED控制引脚&lt;/strong&gt;，所以我想试试给这个LED**+3.3V&lt;strong&gt;时，他能有&lt;/strong&gt;多亮**，所以直接引出来&lt;strong&gt;一根杜邦线&lt;/strong&gt;给这个&lt;strong&gt;LED供电&lt;/strong&gt;，结果&lt;strong&gt;LED很暗&lt;/strong&gt;，于是我将LED的&lt;strong&gt;限流电阻&lt;/strong&gt;换成&lt;strong&gt;阻值小&lt;/strong&gt;一些的，但还是&lt;strong&gt;很暗&lt;/strong&gt;，后面突然想起自己没有&lt;strong&gt;共地&lt;/strong&gt;，于是敲了一下自己的榆木脑袋，把&lt;strong&gt;两个板子的地&lt;/strong&gt;接在一起，LED就正常亮度了。&lt;br&gt;
+  所以我们要记得共地！！！这个问题大多数人确实会避免，但是有时候脑子一热啥都忘了，也是可能的。&amp;gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;如果电源与主控板没有共地，板子的地属于悬浮电位，没有统一的 0V 参考基准。电源 3.3 V 与 IO 引脚之间的电势差不再稳定，仅依靠寄生电容、漏电流形成微弱通路，电流很小，LED 亮度微弱；共地之后建立稳定回流路径，压差稳定，LED 正常点亮。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;结束语&#34;&gt;结束语
+&lt;/h2&gt;&lt;p&gt;  这块板子，明晚就要交上去测试了，我今天把所需要线上提交的文件整理好，然后就发给主办方人员，然后再看一下板子有没有哪个地方疏漏了，检查完明天就准备将实物拿过去交了。这期间自己该做的都做了，不该我做的我也做了，但最终如何，我也不清楚，但我也挺期待，目前就仅希望板子的功能测试能顺利通过吧！要是连功能都实现不了，那也就&amp;hellip;&amp;hellip; &lt;br&gt;
+  那就首尾呼应，做个结束语：&lt;strong&gt;&lt;mark&gt;谋事在人，成事在天；不问终点，全力以赴！&lt;/mark&gt;&lt;/strong&gt;&lt;/p&gt;
+</description>
         </item>
         <item>
         <title>三个电容值的“神话”</title>
