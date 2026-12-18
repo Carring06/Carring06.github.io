@@ -418,7 +418,7 @@
         </div>
         
         <div>
-            <span class="article-time--words">📝 3485 字</span>
+            <span class="article-time--words">📝 3755 字</span>
         </div>
         
         <div>
@@ -510,7 +510,7 @@
 <h2 id="阻抗与传输线">阻抗与传输线
 </h2><p>  介绍完层压结构，现在再来介绍一下<strong>阻抗与传输线</strong>。因为<strong>阻抗</strong>涉及到的内容比较多，所以，我先介绍一下<strong>传输线</strong>。</p>
 <h3 id="传输线">传输线
-</h3><p>  <strong>传输线</strong>是由<strong>两条有一定长度的导线</strong>组成，一条是<strong>信号传播路径</strong>，另一条是<strong>信号返回路径</strong>。简单来说，<strong>传输线</strong>就是能够传输<strong>信号的连接线</strong>。比如<strong>电源线、视频线、USB连接线、PCB板上的走线等</strong>等，都可以称之为传输线。PCB 里两种最主流的<strong>平面传输线</strong>分别为，<strong>微带线</strong>和<strong>带状线</strong>。详细解释如下图。 <br>
+</h3><p>  从<strong>物理结构</strong>上来说，<strong>传输线</strong>是由<strong>两条有一定长度的导线</strong>组成，一条是<strong>信号传播路径</strong>，另一条是<strong>信号返回路径</strong>。简单来说，<strong>传输线</strong>就是能够传输<strong>信号的连接线</strong>。比如<strong>电源线、视频线、USB连接线、PCB板上的走线等</strong>等，都可以称之为传输线。PCB 里两种最主流的<strong>平面传输线</strong>分别为，<strong>微带线</strong>和<strong>带状线</strong>。详细解释如下图。 <br>
 <img src="/p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF.png"
 	width="1431"
 	height="1109"
@@ -524,7 +524,8 @@
 		data-flex-grow="129"
 		data-flex-basis="309px"
 	
-><br>
+>    <br>
+  从<mark>物理结构</mark>上看，一条具备<strong>信号路径</strong>与对应的<strong>回流参考路径</strong>的<strong>走线</strong>，本身就属于<strong>传输线</strong>。这个定义描述的是它固有的<strong>结构属性</strong>，不随信号频率、走线长短发生改变。从<mark>工程建模</mark>的角度来看，我们可以灵活选择分析模型。即使走线在结构上是传输线，如果走线长度远小于信号的有效波长（一般以<strong>有效波长的1/6</strong>作为参考门槛），就将该信号线视为<strong>非传输线</strong>，信号的传播延迟、反射效应微弱到可以忽略不计，这时就可以简化为集总参数电路来分析；当走线长度超过这个参考阈值之后，就将该信号线视为<strong>传输线</strong>，分布效应、信号反射不可忽视，就必须采用分布式传输线模型进行分析与设计。<br>
   传输线上传输的信号是<strong>低频信号</strong>，假设是 <strong>1KHz</strong>，信号的<strong>波长</strong>就是 <strong>300 公里</strong> (假设信号速度为光速)，即使传输线长度有 <strong>1 米</strong>，相对于信号<strong>波长仍然很短</strong>，可以当作<strong>普通导线</strong>，<strong>传输线效应</strong>可以<strong>忽略</strong>。
 但是对于<strong>高速信号</strong>，假设频率 <strong>300MHz</strong>，波长缩短到 <strong>1 米</strong>；当<strong>走线长度</strong>和<strong>波长</strong>可比（走线长度通常超过 λ/20），线上<strong>不同位置电压电流</strong>不再相同，出现<strong>波动、反射</strong>，这时<strong>不能</strong>忽略传输线效应，属于长线，需要<strong>阻抗匹配</strong>。 <br>
 <img src="/p/stackup-design/image-2.png"

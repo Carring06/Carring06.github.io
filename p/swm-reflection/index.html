@@ -385,7 +385,7 @@
         </div>
         
         <div>
-            <span class="article-time--words">📝 885 字</span>
+            <span class="article-time--words">📝 1555 字</span>
         </div>
         
         <div>
@@ -467,7 +467,26 @@
 	
 ></p>
 <h2 id="小电阻引起的短路">小电阻引起的“短路”？
-</h2><p>  焊接完，拿起万用表，打到蜂鸣档，进行短路与虚焊检查，突然发现，FPC插座的背光 LED 阴极节点的四路引脚，用蜂鸣档测量的时候，蜂鸣档鸣叫，他们“短路”了！？</p>
+</h2><p>  <strong>焊接完</strong>，拿起<strong>万用表</strong>，打到<strong>蜂鸣档</strong>，进行<strong>短路与虚焊</strong>检查，突然发现，FPC插座的背光 LED 阴极节点的<strong>四路引脚</strong>，用蜂鸣档测量的时候，蜂鸣档鸣叫，他们“<strong>短路</strong>”了！？  <br>
+  可是我对着那几个引脚进行<strong>反复检查</strong>，但还是<strong>查不出</strong>到底是哪里出<strong>问题</strong>了，而后我把那个<strong>FPC插座</strong>拆出来，再用万用表进行检查，结果还是短路，于是我<strong>直接怀疑</strong>是板子内部走线因为一些外界原因而短路了，然后<strong>脑子一热</strong>，就<strong>直接</strong>把板子<strong>全拆了</strong>，然后<strong>进度又归于零</strong>，又得<strong>全部重新焊接</strong>了。后面才发现，其实是我自己的<strong>脑子短路</strong>了&hellip;&hellip; <br>
+  当我重新焊接一块新板的时候，<strong>那几个引脚还是短</strong>路，然后我<strong>道心</strong>彻底<strong>奔溃</strong>了，因为在重新焊接这个过程中，我还把一些塑料件吹坏了，明明这么努力，结果还是短路，这也导致我心态瞬间跌落到谷底。     <br>
+  后面我用万用表去<strong>测量</strong>背光电路所<strong>串联的电阻</strong>，发现也是有<strong>蜂鸣声</strong>，但我检查后，发现<strong>电阻</strong>肯定<strong>不会</strong>被我<strong>焊接短路</strong>的。然后我打开<strong>设计原理图</strong>，看到背光电路所串联的电阻阻值才<strong>5.1Ω</strong>，我就懂了。因为万用表蜂鸣档并<strong>不是</strong>只有在<strong>完全没有阻值</strong>或者<strong>说阻值近似为0</strong>的时候才会叫，当检测电路的<strong>阻抗、阻值</strong>低于万用表自身的<strong>阈值范围</strong>时，他就会响。然后我将背光电路的电阻全拆了，然后就不会鸣叫了。然后我再用万用表去测<strong>33Ω电阻</strong>，发现也还是<strong>会叫</strong>，那我就更加肯定我的想法是<strong>对</strong>的了，鸣叫是因为<strong>串联的阻值小</strong>，而<strong>并非</strong>是哪个小地方<strong>短路</strong>了。但<mark>明明阻值那么小近似短路，为什么还是要在信号线上串联这些小电阻呢</mark>？大家请看下图！</p>
+<p><img src="/p/swm-reflection/image-4.png"
+	width="1448"
+	height="588"
+	srcset="/p/swm-reflection/image-4_hu10354776756377835177.png 480w, /p/swm-reflection/image-4_hu2470598197036125151.png 1024w"
+	loading="lazy"
+	
+		alt="小电阻大作用"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="246"
+		data-flex-basis="591px"
+	
+></p>
+<p>  虽然，最后也查明了问题的原因，但是<strong>期间所消耗的时间精力以及器件，都是不可逆</strong>的，这也反映了<strong>一个问题</strong>：<mark>就是我还是太冲动了</mark>！这一点也值得去反思，你想一下，如果我在拆板子之前，就尝试去看一下会不会是其他地方的原因导致的问题，那么这期间所消耗的所用，不就可以降到很低吗？<br>
+  <mark>好好反省吧</mark>！</p>
 <h2 id="供电却不考虑共地">供电却不考虑共地？
 </h2>
 </section>

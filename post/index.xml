@@ -77,7 +77,26 @@
 	
 &gt;&lt;/p&gt;
 &lt;h2 id=&#34;小电阻引起的短路&#34;&gt;小电阻引起的“短路”？
-&lt;/h2&gt;&lt;p&gt;  焊接完，拿起万用表，打到蜂鸣档，进行短路与虚焊检查，突然发现，FPC插座的背光 LED 阴极节点的四路引脚，用蜂鸣档测量的时候，蜂鸣档鸣叫，他们“短路”了！？&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;  &lt;strong&gt;焊接完&lt;/strong&gt;，拿起&lt;strong&gt;万用表&lt;/strong&gt;，打到&lt;strong&gt;蜂鸣档&lt;/strong&gt;，进行&lt;strong&gt;短路与虚焊&lt;/strong&gt;检查，突然发现，FPC插座的背光 LED 阴极节点的&lt;strong&gt;四路引脚&lt;/strong&gt;，用蜂鸣档测量的时候，蜂鸣档鸣叫，他们“&lt;strong&gt;短路&lt;/strong&gt;”了！？  &lt;br&gt;
+  可是我对着那几个引脚进行&lt;strong&gt;反复检查&lt;/strong&gt;，但还是&lt;strong&gt;查不出&lt;/strong&gt;到底是哪里出&lt;strong&gt;问题&lt;/strong&gt;了，而后我把那个&lt;strong&gt;FPC插座&lt;/strong&gt;拆出来，再用万用表进行检查，结果还是短路，于是我&lt;strong&gt;直接怀疑&lt;/strong&gt;是板子内部走线因为一些外界原因而短路了，然后&lt;strong&gt;脑子一热&lt;/strong&gt;，就&lt;strong&gt;直接&lt;/strong&gt;把板子&lt;strong&gt;全拆了&lt;/strong&gt;，然后&lt;strong&gt;进度又归于零&lt;/strong&gt;，又得&lt;strong&gt;全部重新焊接&lt;/strong&gt;了。后面才发现，其实是我自己的&lt;strong&gt;脑子短路&lt;/strong&gt;了&amp;hellip;&amp;hellip; &lt;br&gt;
+  当我重新焊接一块新板的时候，&lt;strong&gt;那几个引脚还是短&lt;/strong&gt;路，然后我&lt;strong&gt;道心&lt;/strong&gt;彻底&lt;strong&gt;奔溃&lt;/strong&gt;了，因为在重新焊接这个过程中，我还把一些塑料件吹坏了，明明这么努力，结果还是短路，这也导致我心态瞬间跌落到谷底。     &lt;br&gt;
+  后面我用万用表去&lt;strong&gt;测量&lt;/strong&gt;背光电路所&lt;strong&gt;串联的电阻&lt;/strong&gt;，发现也是有&lt;strong&gt;蜂鸣声&lt;/strong&gt;，但我检查后，发现&lt;strong&gt;电阻&lt;/strong&gt;肯定&lt;strong&gt;不会&lt;/strong&gt;被我&lt;strong&gt;焊接短路&lt;/strong&gt;的。然后我打开&lt;strong&gt;设计原理图&lt;/strong&gt;，看到背光电路所串联的电阻阻值才&lt;strong&gt;5.1Ω&lt;/strong&gt;，我就懂了。因为万用表蜂鸣档并&lt;strong&gt;不是&lt;/strong&gt;只有在&lt;strong&gt;完全没有阻值&lt;/strong&gt;或者&lt;strong&gt;说阻值近似为0&lt;/strong&gt;的时候才会叫，当检测电路的&lt;strong&gt;阻抗、阻值&lt;/strong&gt;低于万用表自身的&lt;strong&gt;阈值范围&lt;/strong&gt;时，他就会响。然后我将背光电路的电阻全拆了，然后就不会鸣叫了。然后我再用万用表去测&lt;strong&gt;33Ω电阻&lt;/strong&gt;，发现也还是&lt;strong&gt;会叫&lt;/strong&gt;，那我就更加肯定我的想法是&lt;strong&gt;对&lt;/strong&gt;的了，鸣叫是因为&lt;strong&gt;串联的阻值小&lt;/strong&gt;，而&lt;strong&gt;并非&lt;/strong&gt;是哪个小地方&lt;strong&gt;短路&lt;/strong&gt;了。但&lt;mark&gt;明明阻值那么小近似短路，为什么还是要在信号线上串联这些小电阻呢&lt;/mark&gt;？大家请看下图！&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/swm-reflection/image-4.png&#34;
+	width=&#34;1448&#34;
+	height=&#34;588&#34;
+	srcset=&#34;https://Carring06.github.io/p/swm-reflection/image-4_hu10354776756377835177.png 480w, https://Carring06.github.io/p/swm-reflection/image-4_hu2470598197036125151.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;小电阻大作用&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;246&#34;
+		data-flex-basis=&#34;591px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;  虽然，最后也查明了问题的原因，但是&lt;strong&gt;期间所消耗的时间精力以及器件，都是不可逆&lt;/strong&gt;的，这也反映了&lt;strong&gt;一个问题&lt;/strong&gt;：&lt;mark&gt;就是我还是太冲动了&lt;/mark&gt;！这一点也值得去反思，你想一下，如果我在拆板子之前，就尝试去看一下会不会是其他地方的原因导致的问题，那么这期间所消耗的所用，不就可以降到很低吗？&lt;br&gt;
+  &lt;mark&gt;好好反省吧&lt;/mark&gt;！&lt;/p&gt;
 &lt;h2 id=&#34;供电却不考虑共地&#34;&gt;供电却不考虑共地？
 &lt;/h2&gt;</description>
         </item>
@@ -3867,7 +3886,7 @@ EMC 设计里，真正重要的是：&lt;/p&gt;
 &lt;h2 id=&#34;阻抗与传输线&#34;&gt;阻抗与传输线
 &lt;/h2&gt;&lt;p&gt;  介绍完层压结构，现在再来介绍一下&lt;strong&gt;阻抗与传输线&lt;/strong&gt;。因为&lt;strong&gt;阻抗&lt;/strong&gt;涉及到的内容比较多，所以，我先介绍一下&lt;strong&gt;传输线&lt;/strong&gt;。&lt;/p&gt;
 &lt;h3 id=&#34;传输线&#34;&gt;传输线
-&lt;/h3&gt;&lt;p&gt;  &lt;strong&gt;传输线&lt;/strong&gt;是由&lt;strong&gt;两条有一定长度的导线&lt;/strong&gt;组成，一条是&lt;strong&gt;信号传播路径&lt;/strong&gt;，另一条是&lt;strong&gt;信号返回路径&lt;/strong&gt;。简单来说，&lt;strong&gt;传输线&lt;/strong&gt;就是能够传输&lt;strong&gt;信号的连接线&lt;/strong&gt;。比如&lt;strong&gt;电源线、视频线、USB连接线、PCB板上的走线等&lt;/strong&gt;等，都可以称之为传输线。PCB 里两种最主流的&lt;strong&gt;平面传输线&lt;/strong&gt;分别为，&lt;strong&gt;微带线&lt;/strong&gt;和&lt;strong&gt;带状线&lt;/strong&gt;。详细解释如下图。 &lt;br&gt;
+&lt;/h3&gt;&lt;p&gt;  从&lt;strong&gt;物理结构&lt;/strong&gt;上来说，&lt;strong&gt;传输线&lt;/strong&gt;是由&lt;strong&gt;两条有一定长度的导线&lt;/strong&gt;组成，一条是&lt;strong&gt;信号传播路径&lt;/strong&gt;，另一条是&lt;strong&gt;信号返回路径&lt;/strong&gt;。简单来说，&lt;strong&gt;传输线&lt;/strong&gt;就是能够传输&lt;strong&gt;信号的连接线&lt;/strong&gt;。比如&lt;strong&gt;电源线、视频线、USB连接线、PCB板上的走线等&lt;/strong&gt;等，都可以称之为传输线。PCB 里两种最主流的&lt;strong&gt;平面传输线&lt;/strong&gt;分别为，&lt;strong&gt;微带线&lt;/strong&gt;和&lt;strong&gt;带状线&lt;/strong&gt;。详细解释如下图。 &lt;br&gt;
 &lt;img src=&#34;https://Carring06.github.io/p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF.png&#34;
 	width=&#34;1431&#34;
 	height=&#34;1109&#34;
@@ -3881,7 +3900,8 @@ EMC 设计里，真正重要的是：&lt;/p&gt;
 		data-flex-grow=&#34;129&#34;
 		data-flex-basis=&#34;309px&#34;
 	
-&gt;&lt;br&gt;
+&gt;    &lt;br&gt;
+  从&lt;mark&gt;物理结构&lt;/mark&gt;上看，一条具备&lt;strong&gt;信号路径&lt;/strong&gt;与对应的&lt;strong&gt;回流参考路径&lt;/strong&gt;的&lt;strong&gt;走线&lt;/strong&gt;，本身就属于&lt;strong&gt;传输线&lt;/strong&gt;。这个定义描述的是它固有的&lt;strong&gt;结构属性&lt;/strong&gt;，不随信号频率、走线长短发生改变。从&lt;mark&gt;工程建模&lt;/mark&gt;的角度来看，我们可以灵活选择分析模型。即使走线在结构上是传输线，如果走线长度远小于信号的有效波长（一般以&lt;strong&gt;有效波长的1/6&lt;/strong&gt;作为参考门槛），就将该信号线视为&lt;strong&gt;非传输线&lt;/strong&gt;，信号的传播延迟、反射效应微弱到可以忽略不计，这时就可以简化为集总参数电路来分析；当走线长度超过这个参考阈值之后，就将该信号线视为&lt;strong&gt;传输线&lt;/strong&gt;，分布效应、信号反射不可忽视，就必须采用分布式传输线模型进行分析与设计。&lt;br&gt;
   传输线上传输的信号是&lt;strong&gt;低频信号&lt;/strong&gt;，假设是 &lt;strong&gt;1KHz&lt;/strong&gt;，信号的&lt;strong&gt;波长&lt;/strong&gt;就是 &lt;strong&gt;300 公里&lt;/strong&gt; (假设信号速度为光速)，即使传输线长度有 &lt;strong&gt;1 米&lt;/strong&gt;，相对于信号&lt;strong&gt;波长仍然很短&lt;/strong&gt;，可以当作&lt;strong&gt;普通导线&lt;/strong&gt;，&lt;strong&gt;传输线效应&lt;/strong&gt;可以&lt;strong&gt;忽略&lt;/strong&gt;。
 但是对于&lt;strong&gt;高速信号&lt;/strong&gt;，假设频率 &lt;strong&gt;300MHz&lt;/strong&gt;，波长缩短到 &lt;strong&gt;1 米&lt;/strong&gt;；当&lt;strong&gt;走线长度&lt;/strong&gt;和&lt;strong&gt;波长&lt;/strong&gt;可比（走线长度通常超过 λ/20），线上&lt;strong&gt;不同位置电压电流&lt;/strong&gt;不再相同，出现&lt;strong&gt;波动、反射&lt;/strong&gt;，这时&lt;strong&gt;不能&lt;/strong&gt;忽略传输线效应，属于长线，需要&lt;strong&gt;阻抗匹配&lt;/strong&gt;。 &lt;br&gt;
 &lt;img src=&#34;https://Carring06.github.io/p/stackup-design/image-2.png&#34;
