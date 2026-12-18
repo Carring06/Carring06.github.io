@@ -474,6 +474,20 @@
   可是我对着那几个引脚进行<strong>反复检查</strong>，但还是<strong>查不出</strong>到底是哪里出<strong>问题</strong>了，而后我把那个<strong>FPC插座</strong>拆出来，再用万用表进行检查，结果还是短路，于是我<strong>直接怀疑</strong>是板子内部走线因为一些外界原因而短路了，然后<strong>脑子一热</strong>，就<strong>直接</strong>把板子<strong>全拆了</strong>，然后<strong>进度又归于零</strong>，又得<strong>全部重新焊接</strong>了。后面才发现，其实是我自己的<strong>脑子短路</strong>了&hellip;&hellip; <br>
   当我重新焊接一块新板的时候，<strong>那几个引脚还是短</strong>路，然后我<strong>道心</strong>彻底<strong>奔溃</strong>了，因为在重新焊接这个过程中，我还把一些塑料件吹坏了，明明这么努力，结果还是短路，这也导致我心态瞬间跌落到谷底。     <br>
   后面我用万用表去<strong>测量</strong>背光电路所<strong>串联的电阻</strong>，发现也是有<strong>蜂鸣声</strong>，但我检查后，发现<strong>电阻</strong>肯定<strong>不会</strong>被我<strong>焊接短路</strong>的。然后我打开<strong>设计原理图</strong>，看到背光电路所串联的电阻阻值才<strong>5.1Ω</strong>，我就懂了。因为万用表蜂鸣档并<strong>不是</strong>只有在<strong>完全没有阻值</strong>或者<strong>说阻值近似为0</strong>的时候才会叫，当检测电路的<strong>阻抗、阻值</strong>低于万用表自身的<strong>阈值范围</strong>时，他就会响。然后我将背光电路的电阻全拆了，然后就不会鸣叫了。然后我再用万用表去测<strong>33Ω电阻</strong>，发现也还是<strong>会叫</strong>，那我就更加肯定我的想法是<strong>对</strong>的了，鸣叫是因为<strong>串联的阻值小</strong>，而<strong>并非</strong>是哪个小地方<strong>短路</strong>了。但<mark>明明阻值那么小近似短路，为什么还是要在信号线上串联这些小电阻呢</mark>？大家请看下图！</p>
+<p><img src="/p/swm-reflection/image-5.png"
+	width="1533"
+	height="348"
+	srcset="/p/swm-reflection/image-5_hu13557581916060888464.png 480w, /p/swm-reflection/image-5_hu10230223194037527256.png 1024w"
+	loading="lazy"
+	
+		alt="5.1欧姆作用"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="440"
+		data-flex-basis="1057px"
+	
+></p>
 <p><img src="/p/swm-reflection/image-4.png"
 	width="1448"
 	height="588"

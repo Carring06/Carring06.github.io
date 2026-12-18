@@ -82,6 +82,20 @@
   可是我对着那几个引脚进行&lt;strong&gt;反复检查&lt;/strong&gt;，但还是&lt;strong&gt;查不出&lt;/strong&gt;到底是哪里出&lt;strong&gt;问题&lt;/strong&gt;了，而后我把那个&lt;strong&gt;FPC插座&lt;/strong&gt;拆出来，再用万用表进行检查，结果还是短路，于是我&lt;strong&gt;直接怀疑&lt;/strong&gt;是板子内部走线因为一些外界原因而短路了，然后&lt;strong&gt;脑子一热&lt;/strong&gt;，就&lt;strong&gt;直接&lt;/strong&gt;把板子&lt;strong&gt;全拆了&lt;/strong&gt;，然后&lt;strong&gt;进度又归于零&lt;/strong&gt;，又得&lt;strong&gt;全部重新焊接&lt;/strong&gt;了。后面才发现，其实是我自己的&lt;strong&gt;脑子短路&lt;/strong&gt;了&amp;hellip;&amp;hellip; &lt;br&gt;
   当我重新焊接一块新板的时候，&lt;strong&gt;那几个引脚还是短&lt;/strong&gt;路，然后我&lt;strong&gt;道心&lt;/strong&gt;彻底&lt;strong&gt;奔溃&lt;/strong&gt;了，因为在重新焊接这个过程中，我还把一些塑料件吹坏了，明明这么努力，结果还是短路，这也导致我心态瞬间跌落到谷底。     &lt;br&gt;
   后面我用万用表去&lt;strong&gt;测量&lt;/strong&gt;背光电路所&lt;strong&gt;串联的电阻&lt;/strong&gt;，发现也是有&lt;strong&gt;蜂鸣声&lt;/strong&gt;，但我检查后，发现&lt;strong&gt;电阻&lt;/strong&gt;肯定&lt;strong&gt;不会&lt;/strong&gt;被我&lt;strong&gt;焊接短路&lt;/strong&gt;的。然后我打开&lt;strong&gt;设计原理图&lt;/strong&gt;，看到背光电路所串联的电阻阻值才&lt;strong&gt;5.1Ω&lt;/strong&gt;，我就懂了。因为万用表蜂鸣档并&lt;strong&gt;不是&lt;/strong&gt;只有在&lt;strong&gt;完全没有阻值&lt;/strong&gt;或者&lt;strong&gt;说阻值近似为0&lt;/strong&gt;的时候才会叫，当检测电路的&lt;strong&gt;阻抗、阻值&lt;/strong&gt;低于万用表自身的&lt;strong&gt;阈值范围&lt;/strong&gt;时，他就会响。然后我将背光电路的电阻全拆了，然后就不会鸣叫了。然后我再用万用表去测&lt;strong&gt;33Ω电阻&lt;/strong&gt;，发现也还是&lt;strong&gt;会叫&lt;/strong&gt;，那我就更加肯定我的想法是&lt;strong&gt;对&lt;/strong&gt;的了，鸣叫是因为&lt;strong&gt;串联的阻值小&lt;/strong&gt;，而&lt;strong&gt;并非&lt;/strong&gt;是哪个小地方&lt;strong&gt;短路&lt;/strong&gt;了。但&lt;mark&gt;明明阻值那么小近似短路，为什么还是要在信号线上串联这些小电阻呢&lt;/mark&gt;？大家请看下图！&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/swm-reflection/image-5.png&#34;
+	width=&#34;1533&#34;
+	height=&#34;348&#34;
+	srcset=&#34;https://Carring06.github.io/p/swm-reflection/image-5_hu13557581916060888464.png 480w, https://Carring06.github.io/p/swm-reflection/image-5_hu10230223194037527256.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;5.1欧姆作用&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;440&#34;
+		data-flex-basis=&#34;1057px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/swm-reflection/image-4.png&#34;
 	width=&#34;1448&#34;
 	height=&#34;588&#34;
