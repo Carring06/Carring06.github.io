@@ -744,19 +744,22 @@
 &lt;li&gt;恰好相等 → &lt;strong&gt;BCM&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;（以上为理想 Buck 在 CCM 下的标准结论，出自《Fundamentals of Power Electronics》第 5 章及各厂商应用笔记。）&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-modes-compare.png&#34;
-	
-	
-	
+&lt;h2 id=&#34;ccmcontinuous-conduction-mode连续导通模式&#34;&gt;CCM（Continuous Conduction Mode，连续导通模式）
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image.png&#34;
+	width=&#34;1910&#34;
+	height=&#34;794&#34;
+	srcset=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image_hu6843261342744753506.png 480w, https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image_hu580471014607147704.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
-		alt=&#34;图1 CCM、BCM、DCM 电感电流波形对比（示意图，图片来源待补充）&#34;
+		alt=&#34;连续导通模式&#34;
 	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;240&#34;
+		data-flex-basis=&#34;577px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;!-- 图片占位：请将示意图命名为 wave-modes-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
-&lt;h2 id=&#34;ccmcontinuous-conduction-mode连续导通模式&#34;&gt;CCM（Continuous Conduction Mode，连续导通模式）
-&lt;/h2&gt;&lt;h3 id=&#34;定义&#34;&gt;定义
+&lt;h3 id=&#34;定义&#34;&gt;定义
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流在整个开关周期内始终大于零&lt;/strong&gt;，从不归零，电流波形连续，故名&amp;quot;连续&amp;quot;。&lt;/p&gt;
 &lt;h3 id=&#34;波形特点&#34;&gt;波形特点
 &lt;/h3&gt;&lt;ul&gt;
@@ -778,7 +781,21 @@
 &lt;li&gt;❌ 轻载时开关损耗占比上升，&lt;mark&gt;轻载效率明显下降&lt;/mark&gt;。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;dcmdiscontinuous-conduction-mode断续导通模式&#34;&gt;DCM（Discontinuous Conduction Mode，断续导通模式）
-&lt;/h2&gt;&lt;h3 id=&#34;定义-1&#34;&gt;定义
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-1.png&#34;
+	width=&#34;1928&#34;
+	height=&#34;821&#34;
+	srcset=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-1_hu8318121207181513487.png 480w, https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-1_hu11577470678377536004.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;断续导通模式&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;234&#34;
+		data-flex-basis=&#34;563px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h3 id=&#34;定义-1&#34;&gt;定义
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流在每个开关周期内都会降到零&lt;/strong&gt;，并保持一段时间，电流波形断续，故名&amp;quot;断续&amp;quot;。&lt;/p&gt;
 &lt;h3 id=&#34;波形特点-1&#34;&gt;波形特点
 &lt;/h3&gt;&lt;p&gt;一个开关周期分三段（TI 应用笔记 SLVAF38）：&lt;/p&gt;
@@ -804,19 +821,22 @@
 &lt;li&gt;❌ 同等输出功率下&lt;strong&gt;峰值电流与 RMS 电流最高&lt;/strong&gt;（Infineon 指出 DCM 峰值电流高于 CCM 与 CrCM），应力与导通损耗大；&lt;/li&gt;
 &lt;li&gt;❌ 输出纹波大，电流频谱分散。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-dcm-deadtime.png&#34;
-	
-	
-	
+&lt;h2 id=&#34;bcmboundary-conduction-mode边界导通模式&#34;&gt;BCM（Boundary Conduction Mode，边界导通模式）
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-2.png&#34;
+	width=&#34;1848&#34;
+	height=&#34;635&#34;
+	srcset=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-2_hu3438733733761960854.png 480w, https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-2_hu10059782972195763490.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
-		alt=&#34;图2 DCM 的三段式波形与死区时间（示意图，图片来源待补充）&#34;
+		alt=&#34;边界导通模式&#34;
 	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;291&#34;
+		data-flex-basis=&#34;698px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;!-- 图片占位：请将示意图命名为 wave-dcm-deadtime.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
-&lt;h2 id=&#34;bcmboundary-conduction-mode边界导通模式&#34;&gt;BCM（Boundary Conduction Mode，边界导通模式）
-&lt;/h2&gt;&lt;h3 id=&#34;定义-2&#34;&gt;定义
+&lt;h3 id=&#34;定义-2&#34;&gt;定义
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流恰好降到零的瞬间，立即开通下一个周期&lt;/strong&gt;，始终运行在 CCM 与 DCM 的分界线上，故名&amp;quot;边界&amp;quot;。&lt;/p&gt;
 &lt;p&gt;这个概念别名很多，容易查混：&lt;mark&gt;BCM = CrCM（Critical Conduction Mode，临界导通模式）= TM（Transition Mode，过渡模式）&lt;/mark&gt;，TI 应用笔记 SLUA896 明确三者等价。&lt;/p&gt;
 &lt;h3 id=&#34;波形特点-2&#34;&gt;波形特点
@@ -844,17 +864,20 @@
 &lt;/h1&gt;&lt;p&gt;这一类概念回答的是另一个问题：&lt;mark&gt;控制器靠什么手段控制能量&lt;/mark&gt;。它们是控制器的设计选择，可以在同一颗芯片里并存、按负载自动切换。&lt;/p&gt;
 &lt;p&gt;三个词的差别一句话概括：&lt;/p&gt;
 &lt;p&gt;&lt;mark&gt;PWM 改&amp;quot;脉宽&amp;quot;（频率固定），PFM 改&amp;quot;频率&amp;quot;（脉宽固定），PSM 改&amp;quot;个数&amp;quot;（整包丢脉冲）&lt;/mark&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-modulation-compare.png&#34;
-	
-	
-	
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-3.png&#34;
+	width=&#34;930&#34;
+	height=&#34;354&#34;
+	srcset=&#34;https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-3_hu3683010207572321992.png 480w, https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/image-3_hu14816788680377513509.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
-		alt=&#34;图3 PWM、PFM、PSM 开关驱动波形对比（示意图，图片来源待补充）&#34;
+		alt=&#34;PWM  PFM  PSM&#34;
 	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;262&#34;
+		data-flex-basis=&#34;630px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;!-- 图片占位：请将示意图命名为 wave-modulation-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
 &lt;h2 id=&#34;pwmpulse-width-modulation脉宽调制&#34;&gt;PWM（Pulse Width Modulation，脉宽调制）
 &lt;/h2&gt;&lt;h3 id=&#34;定义-3&#34;&gt;定义
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;开关频率固定，通过调节占空比 D 来调节每个周期送出的能量&lt;/strong&gt;。&lt;/p&gt;
@@ -917,17 +940,6 @@
 &lt;/li&gt;
 &lt;li&gt;跳脉冲期间 SW 节点呈现 &lt;strong&gt;DCM 特征&lt;/strong&gt;，表观频率随负载变轻进一步下降（TPS54302 datasheet）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-psm-skip.png&#34;
-	
-	
-	
-	loading=&#34;lazy&#34;
-	
-		alt=&#34;图4 PSM 跳脉冲前后波形对比（示意图，图片来源待补充）&#34;
-	
-	
-&gt;&lt;/p&gt;
-&lt;!-- 图片占位：请将示意图命名为 wave-psm-skip.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
 &lt;h3 id=&#34;适用场景-5&#34;&gt;适用场景
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;轻载、待机、深度休眠场景；&lt;/li&gt;
@@ -1010,15 +1022,6 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;快速区分：&lt;mark&gt;判断电流模式看电感电流波形（有没有归零），判断调制方式看开关信号（脉宽变、频率变、还是丢脉冲）&lt;/mark&gt;。两组概念可以自由组合，典型链路为：&lt;strong&gt;重载 CCM + PWM → 轻载 DCM + PFM / PSM&lt;/strong&gt;。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;待补充图片清单&lt;/strong&gt;（请放入本目录 &lt;code&gt;content/post/CCM-DCM-BCM-PWM-PSM-PFM/&lt;/code&gt;，图片说明均已标注&amp;quot;示意图&amp;quot;）：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;code&gt;wave-modes-compare.png&lt;/code&gt; — CCM / BCM / DCM 电感电流波形对比&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;wave-dcm-deadtime.png&lt;/code&gt; — DCM 三段式波形与死区时间&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;wave-modulation-compare.png&lt;/code&gt; — PWM / PFM / PSM 开关驱动波形对比&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;wave-psm-skip.png&lt;/code&gt; — 跳脉冲前后波形对比&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/blockquote&gt;
 </description>
         </item>
         <item>
