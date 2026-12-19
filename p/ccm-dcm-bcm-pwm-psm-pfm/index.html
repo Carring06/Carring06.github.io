@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="开关电源的 datasheet 和应用笔记里，这六个缩写经常一起出现，很容易混为一谈。其实它们属于两个完全不同的维度： CCM / DCM / BCM 描述的是电感电流导通模式——一个">
+<title>CCM、DCM、BCM、PWM、PSM、PFM 六个概念逐一介绍</title>
+
+<link rel='canonical' href='https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/'>
+
+<link rel="stylesheet" href="/scss/style.min.922202eb35862f3e303162be1bcbc0eea9db1bb2d77a0a85dbae28420757c6bb.css"><meta property='og:title' content="CCM、DCM、BCM、PWM、PSM、PFM 六个概念逐一介绍">
+<meta property='og:description' content="开关电源的 datasheet 和应用笔记里，这六个缩写经常一起出现，很容易混为一谈。其实它们属于两个完全不同的维度： CCM / DCM / BCM 描述的是电感电流导通模式——一个">
+<meta property='og:url' content='https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/'>
+<meta property='og:site_name' content='车度空间'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-19T08:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-19T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="CCM、DCM、BCM、PWM、PSM、PFM 六个概念逐一介绍">
+<meta name="twitter:description" content="开关电源的 datasheet 和应用笔记里，这六个缩写经常一起出现，很容易混为一谈。其实它们属于两个完全不同的维度： CCM / DCM / BCM 描述的是电感电流导通模式——一个">
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+  
+
+<script defer src="https://busuanzi.9420.ltd/js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu984880136716233429.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">车度空间</a></h1>
+            <h2 class="site-description">切勿止步于此.
+</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://mail.qq.com'
+                        target="_blank"
+                        title="766286326@qq.com"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 9.748a14.716 14.716 0 0 0 11.995 -.052c.275 -9.236 -11.104 -11.256 -11.995 .052" />
+  <path d="M18 10c.984 2.762 1.949 4.765 2 7.153c.014 .688 -.664 1.346 -1.184 .303c-.346 -.696 -.952 -1.181 -1.816 -1.456" />
+  <path d="M17 16c.031 1.831 .147 3.102 -1 4" />
+  <path d="M8 20c-1.099 -.87 -.914 -2.24 -1 -4" />
+  <path d="M6 10c-.783 2.338 -1.742 4.12 -1.968 6.43c-.217 2.227 .716 1.644 1.16 .917c.296 -.487 .898 -.934 1.808 -1.347" />
+  <path d="M15.898 13l-.476 -2" />
+  <path d="M8 20l-1.5 1c-.5 .5 -.5 1 .5 1h10c1 0 1 -.5 .5 -1l-1.5 -1" />
+  <path d="M12.75 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M9.25 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg>
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1196638588?spm_id_from=333.788.0.0'
+                        target="_blank"
+                        title="Bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Carring06?tab=repositories'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E9%93%BE%E6%8E%A5/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://Carring06.github.io/en/" >English</option>
+                                
+                                    <option value="https://Carring06.github.io/" selected>简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#ccmcontinuous-conduction-mode连续导通模式">CCM（Continuous Conduction Mode，连续导通模式）</a>
+      <ol>
+        <li><a href="#定义">定义</a></li>
+        <li><a href="#波形特点">波形特点</a></li>
+        <li><a href="#适用场景">适用场景</a></li>
+        <li><a href="#优缺点">优缺点</a></li>
+      </ol>
+    </li>
+    <li><a href="#dcmdiscontinuous-conduction-mode断续导通模式">DCM（Discontinuous Conduction Mode，断续导通模式）</a>
+      <ol>
+        <li><a href="#定义-1">定义</a></li>
+        <li><a href="#波形特点-1">波形特点</a></li>
+        <li><a href="#适用场景-1">适用场景</a></li>
+        <li><a href="#优缺点-1">优缺点</a></li>
+      </ol>
+    </li>
+    <li><a href="#bcmboundary-conduction-mode边界导通模式">BCM（Boundary Conduction Mode，边界导通模式）</a>
+      <ol>
+        <li><a href="#定义-2">定义</a></li>
+        <li><a href="#波形特点-2">波形特点</a></li>
+        <li><a href="#适用场景-2">适用场景</a></li>
+        <li><a href="#优缺点-2">优缺点</a></li>
+      </ol>
+    </li>
+  </ol>
+
+  <ol>
+    <li><a href="#pwmpulse-width-modulation脉宽调制">PWM（Pulse Width Modulation，脉宽调制）</a>
+      <ol>
+        <li><a href="#定义-3">定义</a></li>
+        <li><a href="#波形特点-3">波形特点</a></li>
+        <li><a href="#适用场景-3">适用场景</a></li>
+        <li><a href="#优缺点-3">优缺点</a></li>
+      </ol>
+    </li>
+    <li><a href="#pfmpulse-frequency-modulation脉频调制">PFM（Pulse Frequency Modulation，脉频调制）</a>
+      <ol>
+        <li><a href="#定义-4">定义</a></li>
+        <li><a href="#波形特点-4">波形特点</a></li>
+        <li><a href="#适用场景-4">适用场景</a></li>
+        <li><a href="#优缺点-4">优缺点</a></li>
+      </ol>
+    </li>
+    <li><a href="#psmpulse-skipping-modulation跳脉冲调制">PSM（Pulse Skipping Modulation，跳脉冲调制）</a>
+      <ol>
+        <li><a href="#定义-5">定义</a></li>
+        <li><a href="#波形特点-5">波形特点</a></li>
+        <li><a href="#适用场景-5">适用场景</a></li>
+        <li><a href="#优缺点-5">优缺点</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/ccm-dcm-bcm-pwm-psm-pfm/">CCM、DCM、BCM、PWM、PSM、PFM 六个概念逐一介绍</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    <footer class="article-time">
+        
+        <div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+            <time class="article-time--published">
+                    创作于 2026 - 12 - 19</time>
+        </div>
+        
+        
+        <div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+            <time class="article-time--modified">
+                最后更新于 2026-12-19
+            </time>
+        </div>
+        
+        <div>
+            <span class="article-time--words">📝 4119 字</span>
+        </div>
+        
+        <div>
+            <span>👁 <span id="busuanzi_page_pv"></span> 次</span>
+        </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>开关电源的 datasheet 和应用笔记里，这六个缩写经常一起出现，很容易混为一谈。其实它们属于<strong>两个完全不同的维度</strong>：</p>
+<blockquote>
+<p><strong>CCM / DCM / BCM</strong> 描述的是<mark>电感电流导通模式</mark>——一个开关周期结束时，电感电流有没有降到零，是功率级&quot;跑出来&quot;的<strong>状态</strong>；
+<strong>PWM / PFM / PSM</strong> 描述的是<mark>调制控制方式</mark>——控制器靠什么手段把能量送到输出端，是控制器主动选择的<strong>手段</strong>。</p>
+</blockquote>
+<p>两者是<strong>正交</strong>的：CCM 状态下既可以用 PWM 控，也可以用 PFM 控；反过来，控制器选的调制方式也会影响电感电流进入哪种模式。实际芯片里最常见的组合是：<mark>重载跑 CCM + PWM，负载减轻自动进入 DCM，控制器同步切到 PFM / PSM 降频省电</mark>。</p>
+<p>先记住一句话判据：</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>想判断</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CCM / DCM / BCM</td>
+<td><strong>电感电流波形</strong>：周期结束时电流归零了没有</td>
+</tr>
+<tr>
+<td>PWM / PFM / PSM</td>
+<td><strong>开关驱动信号</strong>：是脉宽变、频率变、还是丢脉冲</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="一电感电流导通模式ccm--dcm--bcm">一、电感电流导通模式：CCM / DCM / BCM
+</h1><p>这一类概念只回答一个问题：<mark>开关周期结束时，电感电流归零了没有</mark>。它由负载电流和电流纹波共同决定，是电路的<strong>工作状态</strong>，不是控制器随便&quot;选&quot;出来的。</p>
+<p>以 Buck 为例，电感电流纹波为：</p>
+<p><mark>ΔI_L = (V_in − V_out) × D / (L × f_s)</mark></p>
+<p>而 CCM 与 DCM 的分界（临界负载电流）为：</p>
+<p><mark>I_o,crit = ΔI_L / 2</mark></p>
+<ul>
+<li>负载电流 <strong>I_o &gt; ΔI_L / 2</strong> → 电流谷值仍大于零 → <strong>CCM</strong></li>
+<li>负载电流 <strong>I_o &lt; ΔI_L / 2</strong> → 电流会触底归零 → <strong>DCM</strong></li>
+<li>恰好相等 → <strong>BCM</strong></li>
+</ul>
+<p>（以上为理想 Buck 在 CCM 下的标准结论，出自《Fundamentals of Power Electronics》第 5 章及各厂商应用笔记。）</p>
+<p><img src="/wave-modes-compare.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="图1 CCM、BCM、DCM 电感电流波形对比（示意图，图片来源待补充）"
+	
+	
+></p>
+<!-- 图片占位：请将示意图命名为 wave-modes-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ -->
+<h2 id="ccmcontinuous-conduction-mode连续导通模式">CCM（Continuous Conduction Mode，连续导通模式）
+</h2><h3 id="定义">定义
+</h3><p><strong>电感电流在整个开关周期内始终大于零</strong>，从不归零，电流波形连续，故名&quot;连续&quot;。</p>
+<h3 id="波形特点">波形特点
+</h3><ul>
+<li>电感电流是<strong>叠加在直流分量上的三角波</strong>，谷值 &gt; 0；</li>
+<li>Buck 在 CCM 下 <mark>D = V_out / V_in，占空比只由输入输出电压决定，与负载无关</mark>；</li>
+<li>纹波 ΔI_L 只与 V_in、V_out、L、f_s 有关，<mark>负载变化时纹波大小不变，变的只是电流的直流工作点</mark>。</li>
+</ul>
+<h3 id="适用场景">适用场景
+</h3><ul>
+<li>中大功率、大电流输出：服务器电源、电机驱动、车载 OBC 等；</li>
+<li>对输出纹波和 EMI 要求严格的场合；</li>
+<li>PFC 前级：TI 建议 <mark>单相 PFC 超过 300 W 应采用 CCM</mark>（TM/BCM 方案在大功率下电流应力过大）。</li>
+</ul>
+<h3 id="优缺点">优缺点
+</h3><ul>
+<li>✅ 同等输出功率下<strong>峰值电流与 RMS 电流最小</strong>，器件应力低、导通损耗小；</li>
+<li>✅ 输出纹波小，<strong>开关频率固定</strong>，EMI 频谱干净、好滤波；</li>
+<li>❌ 续流二极管在电流未过零时被硬关断，存在<strong>反向恢复损耗</strong>，需快恢复二极管、肖特基或 GaN；</li>
+<li>❌ 轻载时开关损耗占比上升，<mark>轻载效率明显下降</mark>。</li>
+</ul>
+<h2 id="dcmdiscontinuous-conduction-mode断续导通模式">DCM（Discontinuous Conduction Mode，断续导通模式）
+</h2><h3 id="定义-1">定义
+</h3><p><strong>电感电流在每个开关周期内都会降到零</strong>，并保持一段时间，电流波形断续，故名&quot;断续&quot;。</p>
+<h3 id="波形特点-1">波形特点
+</h3><p>一个开关周期分三段（TI 应用笔记 SLVAF38）：</p>
+<ol>
+<li>开关管导通 D1·Ts：电流从 0 线性上升到峰值；</li>
+<li>开关管关断 D2·Ts：电流线性下降到 0；</li>
+<li>剩余时间：<strong>开关管与续流管同时关断</strong>，电感电流保持为 0，SW 节点理想情况下等于 V_in，实际会振荡——这段就是常说的<strong>死区时间</strong>。</li>
+</ol>
+<ul>
+<li>负载一变轻，纹波相对负载变大，<mark>负载电流小于 ΔI_L / 2 时自动进入 DCM</mark>；</li>
+<li><mark>DCM 下占空比与负载有关</mark>，开环时负载调整率差，必须靠闭环重新调整 D。</li>
+</ul>
+<h3 id="适用场景-1">适用场景
+</h3><ul>
+<li>轻载、待机、小功率场合；</li>
+<li>电池供电的便携设备，利用其轻载高效特性。</li>
+</ul>
+<h3 id="优缺点-1">优缺点
+</h3><ul>
+<li>✅ 续流管在电流为零时关断，<strong>无反向恢复损耗</strong>，可用普通二极管；</li>
+<li>✅ 便于实现<strong>谷底开关（Valley Switching）</strong>，降低开关管开通损耗；</li>
+<li>✅ 轻载效率高；</li>
+<li>❌ 同等输出功率下<strong>峰值电流与 RMS 电流最高</strong>（Infineon 指出 DCM 峰值电流高于 CCM 与 CrCM），应力与导通损耗大；</li>
+<li>❌ 输出纹波大，电流频谱分散。</li>
+</ul>
+<p><img src="/wave-dcm-deadtime.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="图2 DCM 的三段式波形与死区时间（示意图，图片来源待补充）"
+	
+	
+></p>
+<!-- 图片占位：请将示意图命名为 wave-dcm-deadtime.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ -->
+<h2 id="bcmboundary-conduction-mode边界导通模式">BCM（Boundary Conduction Mode，边界导通模式）
+</h2><h3 id="定义-2">定义
+</h3><p><strong>电感电流恰好降到零的瞬间，立即开通下一个周期</strong>，始终运行在 CCM 与 DCM 的分界线上，故名&quot;边界&quot;。</p>
+<p>这个概念别名很多，容易查混：<mark>BCM = CrCM（Critical Conduction Mode，临界导通模式）= TM（Transition Mode，过渡模式）</mark>，TI 应用笔记 SLUA896 明确三者等价。</p>
+<h3 id="波形特点-2">波形特点
+</h3><ul>
+<li>电流每周期从 0 起步、回到 0 立即重复，<strong>没有死区时间</strong>（ADI AN-2583：BCM 与 DCM 的区别就在于此）；</li>
+<li><mark>BCM 是变频的</mark>：负载变化时导通时间（通常恒定）不变、关断时间改变，开关频率随之变化；</li>
+<li>电流降到零时开通，配合<strong>谷底开关</strong>可实现软开关（TI：BCM 正是实现 valley switching 的基础）。</li>
+</ul>
+<h3 id="适用场景-2">适用场景
+</h3><ul>
+<li><strong>PFC</strong>：中低功率，单相一般不超过 300 W，交错并联可扩展到 kW 级；</li>
+<li>反激电源的<strong>准谐振（QR）模式</strong>；</li>
+<li>LED 驱动、小功率 DC-DC。</li>
+</ul>
+<h3 id="优缺点-2">优缺点
+</h3><ul>
+<li>✅ 续流管<strong>零电流关断</strong>，无反向恢复损耗，可选更便宜的二极管（ON Semi AN-8035）；</li>
+<li>✅ 开关管<strong>零电流 / 谷底开通</strong>，开关损耗低，适合高频化；</li>
+<li>✅ PFC 中输入电流自然跟随输入电压，功率因数好；</li>
+<li>❌ <strong>变频</strong>导致 EMI 滤波器难设计，频率落到 20 kHz 以下可能产生可闻啸叫；</li>
+<li>❌ 峰值电流仍高于 CCM，大功率下 RMS 应力大；</li>
+<li>❌ 需要额外的**零电流检测（ZCD）**电路或引脚。</li>
+</ul>
+<h1 id="二调制控制方式pwm--pfm--psm">二、调制控制方式：PWM / PFM / PSM
+</h1><p>这一类概念回答的是另一个问题：<mark>控制器靠什么手段控制能量</mark>。它们是控制器的设计选择，可以在同一颗芯片里并存、按负载自动切换。</p>
+<p>三个词的差别一句话概括：</p>
+<p><mark>PWM 改&quot;脉宽&quot;（频率固定），PFM 改&quot;频率&quot;（脉宽固定），PSM 改&quot;个数&quot;（整包丢脉冲）</mark></p>
+<p><img src="/wave-modulation-compare.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="图3 PWM、PFM、PSM 开关驱动波形对比（示意图，图片来源待补充）"
+	
+	
+></p>
+<!-- 图片占位：请将示意图命名为 wave-modulation-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ -->
+<h2 id="pwmpulse-width-modulation脉宽调制">PWM（Pulse Width Modulation，脉宽调制）
+</h2><h3 id="定义-3">定义
+</h3><p><strong>开关频率固定，通过调节占空比 D 来调节每个周期送出的能量</strong>。</p>
+<h3 id="波形特点-3">波形特点
+</h3><ul>
+<li>时序上是<strong>等间隔脉冲，脉宽可变</strong>；</li>
+<li>轻载时若强制连续（Force PWM / FCM），电感电流保持 CCM，同步整流下甚至允许电流反向；</li>
+<li>负载变化时只调整 D，<mark>开关频率始终不变</mark>。</li>
+</ul>
+<h3 id="适用场景-3">适用场景
+</h3><ul>
+<li>中大负载、持续供电的主电源；</li>
+<li><strong>对噪声敏感的系统</strong>：音频、RF、精密模拟采样（ADI：PWM 是噪声性能最稳定、最可预测的架构，还可与外部时钟同步）；</li>
+<li>需要通过 EMI 认证、希望谐波分布可预测的场合。</li>
+</ul>
+<h3 id="优缺点-3">优缺点
+</h3><ul>
+<li>✅ 频率固定 → <strong>滤波器好设计、EMI 频谱可预测</strong>，可外部时钟同步；</li>
+<li>✅ 输出纹波小，瞬态响应可控；</li>
+<li>✅ 电感电流可保持 CCM，电流应力小；</li>
+<li>❌ <strong>轻载效率低</strong>：开关损耗与驱动损耗和负载无关，轻载时占比突出，待机功耗高。</li>
+</ul>
+<h2 id="pfmpulse-frequency-modulation脉频调制">PFM（Pulse Frequency Modulation，脉频调制）
+</h2><h3 id="定义-4">定义
+</h3><p><strong>固定导通时间（或关断时间），通过改变另一个时间来改变开关频率</strong>，从而调节单位时间内送出的能量。负载越轻，频率越低。</p>
+<h3 id="波形特点-4">波形特点
+</h3><ul>
+<li>每个脉冲的<strong>宽度基本固定</strong>，脉冲<strong>间隔随负载拉长</strong>；</li>
+<li><mark>频率随负载连续变化</mark>：重载频率升高，轻载频率降低；</li>
+<li>轻载时脉冲发得越来越稀，等效频率不断下降。</li>
+</ul>
+<h3 id="适用场景-4">适用场景
+</h3><ul>
+<li>电池供电、便携设备的<strong>轻载 / 待机段</strong>（ADI：PFM 轻载效率远高于 PWM，是延长续航的常用手段）；</li>
+<li>负载范围宽、需要全负载范围高效率的场景。</li>
+</ul>
+<h3 id="优缺点-4">优缺点
+</h3><ul>
+<li>✅ 轻载时频率下降，<strong>开关损耗与驱动损耗同步下降</strong>，轻载效率高；</li>
+<li>✅ 静态电流小；</li>
+<li>❌ <strong>变频噪声难滤</strong>，频谱连续；频率落入 20 kHz 以下可闻频段会<strong>啸叫</strong>（ROHM）；</li>
+<li>❌ 输出纹波比 PWM 大（ADI 实测可高 25% ~ 100%）；</li>
+<li>❌ 瞬态响应相对较慢，EMI 认证更麻烦。</li>
+</ul>
+<blockquote>
+<p>注：ADI 应用笔记中提到，skip（跳脉冲）模式&quot;有时被视为 PFM 的一种形式&quot;，因此 PFM 与 PSM 的边界在各厂商文档中并不严格——读 datasheet 时要结合波形理解，不要只抠缩写。</p>
+</blockquote>
+<h2 id="psmpulse-skipping-modulation跳脉冲调制">PSM（Pulse Skipping Modulation，跳脉冲调制）
+</h2><h3 id="定义-5">定义
+</h3><p><strong>脉冲本身的参数不变（恒频或恒定导通时间），当输出电压足够高时，直接跳过一个或多个脉冲</strong>，靠减少单位时间内的开关次数来减少能量输入。</p>
+<h3 id="波形特点-5">波形特点
+</h3><ul>
+<li>正常脉冲之间<strong>整段静默</strong>，脉冲成组（burst）出现，<mark>表观开关频率下降</mark>；</li>
+<li>触发条件因芯片而异，常见的有三种：
+<ul>
+<li><strong>最小导通时间限制</strong>：负载轻到需要的导通时间小于芯片最小导通时间（如 TI TPS61175 的 60 ns），只能跳脉冲；</li>
+<li><strong>峰值电流阈值</strong>：电感峰值电流低于阈值（如 TI TPS54302 的 500 mA）即进入跳脉冲；</li>
+<li><strong>反馈端过压比较器</strong>：输出偏高就丢掉下一个脉冲（ADI 描述的典型实现）；</li>
+</ul>
+</li>
+<li>跳脉冲期间 SW 节点呈现 <strong>DCM 特征</strong>，表观频率随负载变轻进一步下降（TPS54302 datasheet）。</li>
+</ul>
+<p><img src="/wave-psm-skip.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="图4 PSM 跳脉冲前后波形对比（示意图，图片来源待补充）"
+	
+	
+></p>
+<!-- 图片占位：请将示意图命名为 wave-psm-skip.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ -->
+<h3 id="适用场景-5">适用场景
+</h3><ul>
+<li>轻载、待机、深度休眠场景；</li>
+<li>能量采集、无线传感器等<strong>间歇性小功率</strong>负载（IET Power Electronics, 2022）；</li>
+<li>作为 PWM 芯片的附加轻载模式——多数芯片把 PSM 做成 PWM 的&quot;副模式&quot;，而非独立架构。</li>
+</ul>
+<h3 id="优缺点-5">优缺点
+</h3><ul>
+<li>✅ 开关次数直接减少，<strong>开关损耗与驱动损耗下降</strong>，轻载效率高；</li>
+<li>✅ 实现简单，一个比较器就能做；</li>
+<li>❌ <strong>输出纹波增大</strong>（TI TPS61175 datasheet 明确指出）；</li>
+<li>❌ 频谱出现低频分量：<mark>每两个脉冲跳一个，频谱上就会出现 f_s / 2 的谱线</mark>（ADI），EMI 更难处理；</li>
+<li>❌ 效率提升有限（ADI：跳脉冲主要把输出维持在区间内，节能效果温和）；</li>
+<li>❌ 负载突变时响应可能变慢。</li>
+</ul>
+<blockquote>
+<p><strong>缩写歧义提醒</strong>：PSM 在不同厂商文档里含义不完全一致——TI、Cadence、Altium 及多数期刊指 <strong>Pulse Skipping Modulation（跳脉冲调制）</strong>；而 ADI 的 AN-1125 中 PSM 指 <strong>Power-Save Mode（省电模式）</strong>，机制本质接近（都是轻载时停一段再恢复）。阅读时以波形描述为准。</p>
+</blockquote>
+<h1 id="三小结对比表">三、小结对比表
+</h1><div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>类别</th>
+<th>核心机制</th>
+<th>频率特性</th>
+<th>关键优缺点</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CCM</strong></td>
+<td>导通模式</td>
+<td>电感电流全程不归零</td>
+<td>恒频（配 PWM 时）</td>
+<td>电流应力小、纹波小 / 二极管有反向恢复损耗、轻载效率低</td>
+<td>中大功率、&gt;300 W 的 PFC</td>
+</tr>
+<tr>
+<td><strong>DCM</strong></td>
+<td>导通模式</td>
+<td>电流归零后死区等待</td>
+<td>与负载有关</td>
+<td>无反向恢复、轻载高效 / 峰值电流高、输出纹波大</td>
+<td>轻载、小功率、待机</td>
+</tr>
+<tr>
+<td><strong>BCM</strong></td>
+<td>导通模式</td>
+<td>电流到零立即开通</td>
+<td><strong>变频</strong></td>
+<td>兼具两者优点、可谷底开关 / EMI 难滤、需 ZCD</td>
+<td>≤300 W 的 PFC、QR 反激、LED</td>
+</tr>
+<tr>
+<td><strong>PWM</strong></td>
+<td>调制方式</td>
+<td>恒频，调占空比</td>
+<td><strong>恒频</strong></td>
+<td>EMI 可预测、纹波小 / 轻载效率低</td>
+<td>主电源、噪声敏感系统</td>
+</tr>
+<tr>
+<td><strong>PFM</strong></td>
+<td>调制方式</td>
+<td>恒定脉宽，调频率</td>
+<td><strong>变频</strong></td>
+<td>轻载效率高 / 噪声难滤、纹波大、可能啸叫</td>
+<td>便携设备轻载段</td>
+</tr>
+<tr>
+<td><strong>PSM</strong></td>
+<td>调制方式</td>
+<td>脉冲参数不变，丢脉冲</td>
+<td>表观降频</td>
+<td>开关次数少、实现简单 / 纹波大、出现 f_s/2 谱线</td>
+<td>待机、能量采集</td>
+</tr>
+</tbody>
+</table></div>
+<p>快速区分：<mark>判断电流模式看电感电流波形（有没有归零），判断调制方式看开关信号（脉宽变、频率变、还是丢脉冲）</mark>。两组概念可以自由组合，典型链路为：<strong>重载 CCM + PWM → 轻载 DCM + PFM / PSM</strong>。</p>
+<blockquote>
+<p><strong>待补充图片清单</strong>（请放入本目录 <code>content/post/CCM-DCM-BCM-PWM-PSM-PFM/</code>，图片说明均已标注&quot;示意图&quot;）：</p>
+<ol>
+<li><code>wave-modes-compare.png</code> — CCM / BCM / DCM 电感电流波形对比</li>
+<li><code>wave-dcm-deadtime.png</code> — DCM 三段式波形与死区时间</li>
+<li><code>wave-modulation-compare.png</code> — PWM / PFM / PSM 开关驱动波形对比</li>
+<li><code>wave-psm-skip.png</code> — 跳脉冲前后波形对比</li>
+</ol>
+</blockquote>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            最后更新于 2026-12-19
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script
+    src="https://giscus.app/client.js"
+    data-repo="Carring06/Carring06.github.io"
+    data-repo-id="R_kgDOTWvPbA"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOTWvPbM4DBPH5"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2026 车度空间Carring
+    </section>
+    
+    <section class="powerby">
+        
+            电子科技空间 <br/>
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

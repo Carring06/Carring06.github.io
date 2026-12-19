@@ -7,13 +7,325 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>车度空间Carring</copyright>
-        <lastBuildDate>Fri, 18 Dec 2026 21:59:49 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>CCM DCM BCM</title>
-        <link>https://Carring06.github.io/p/ccm-dcm-bcm/</link>
-        <pubDate>Fri, 18 Dec 2026 21:59:49 +0800</pubDate>
+        <lastBuildDate>Sat, 19 Dec 2026 08:00:00 +0800</lastBuildDate><atom:link href="https://Carring06.github.io/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>CCM、DCM、BCM、PWM、PSM、PFM 六个概念逐一介绍</title>
+        <link>https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/</link>
+        <pubDate>Sat, 19 Dec 2026 08:00:00 +0800</pubDate>
         
-        <guid>https://Carring06.github.io/p/ccm-dcm-bcm/</guid>
-        <description></description>
+        <guid>https://Carring06.github.io/p/ccm-dcm-bcm-pwm-psm-pfm/</guid>
+        <description>&lt;p&gt;开关电源的 datasheet 和应用笔记里，这六个缩写经常一起出现，很容易混为一谈。其实它们属于&lt;strong&gt;两个完全不同的维度&lt;/strong&gt;：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;CCM / DCM / BCM&lt;/strong&gt; 描述的是&lt;mark&gt;电感电流导通模式&lt;/mark&gt;——一个开关周期结束时，电感电流有没有降到零，是功率级&amp;quot;跑出来&amp;quot;的&lt;strong&gt;状态&lt;/strong&gt;；
+&lt;strong&gt;PWM / PFM / PSM&lt;/strong&gt; 描述的是&lt;mark&gt;调制控制方式&lt;/mark&gt;——控制器靠什么手段把能量送到输出端，是控制器主动选择的&lt;strong&gt;手段&lt;/strong&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;两者是&lt;strong&gt;正交&lt;/strong&gt;的：CCM 状态下既可以用 PWM 控，也可以用 PFM 控；反过来，控制器选的调制方式也会影响电感电流进入哪种模式。实际芯片里最常见的组合是：&lt;mark&gt;重载跑 CCM + PWM，负载减轻自动进入 DCM，控制器同步切到 PFM / PSM 降频省电&lt;/mark&gt;。&lt;/p&gt;
+&lt;p&gt;先记住一句话判据：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;想判断&lt;/th&gt;
+&lt;th&gt;看什么&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CCM / DCM / BCM&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;电感电流波形&lt;/strong&gt;：周期结束时电流归零了没有&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PWM / PFM / PSM&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;开关驱动信号&lt;/strong&gt;：是脉宽变、频率变、还是丢脉冲&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h1 id=&#34;一电感电流导通模式ccm--dcm--bcm&#34;&gt;一、电感电流导通模式：CCM / DCM / BCM
+&lt;/h1&gt;&lt;p&gt;这一类概念只回答一个问题：&lt;mark&gt;开关周期结束时，电感电流归零了没有&lt;/mark&gt;。它由负载电流和电流纹波共同决定，是电路的&lt;strong&gt;工作状态&lt;/strong&gt;，不是控制器随便&amp;quot;选&amp;quot;出来的。&lt;/p&gt;
+&lt;p&gt;以 Buck 为例，电感电流纹波为：&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;ΔI_L = (V_in − V_out) × D / (L × f_s)&lt;/mark&gt;&lt;/p&gt;
+&lt;p&gt;而 CCM 与 DCM 的分界（临界负载电流）为：&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;I_o,crit = ΔI_L / 2&lt;/mark&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;负载电流 &lt;strong&gt;I_o &amp;gt; ΔI_L / 2&lt;/strong&gt; → 电流谷值仍大于零 → &lt;strong&gt;CCM&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;负载电流 &lt;strong&gt;I_o &amp;lt; ΔI_L / 2&lt;/strong&gt; → 电流会触底归零 → &lt;strong&gt;DCM&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;恰好相等 → &lt;strong&gt;BCM&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;（以上为理想 Buck 在 CCM 下的标准结论，出自《Fundamentals of Power Electronics》第 5 章及各厂商应用笔记。）&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-modes-compare.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图1 CCM、BCM、DCM 电感电流波形对比（示意图，图片来源待补充）&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;!-- 图片占位：请将示意图命名为 wave-modes-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
+&lt;h2 id=&#34;ccmcontinuous-conduction-mode连续导通模式&#34;&gt;CCM（Continuous Conduction Mode，连续导通模式）
+&lt;/h2&gt;&lt;h3 id=&#34;定义&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流在整个开关周期内始终大于零&lt;/strong&gt;，从不归零，电流波形连续，故名&amp;quot;连续&amp;quot;。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点&#34;&gt;波形特点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;电感电流是&lt;strong&gt;叠加在直流分量上的三角波&lt;/strong&gt;，谷值 &amp;gt; 0；&lt;/li&gt;
+&lt;li&gt;Buck 在 CCM 下 &lt;mark&gt;D = V_out / V_in，占空比只由输入输出电压决定，与负载无关&lt;/mark&gt;；&lt;/li&gt;
+&lt;li&gt;纹波 ΔI_L 只与 V_in、V_out、L、f_s 有关，&lt;mark&gt;负载变化时纹波大小不变，变的只是电流的直流工作点&lt;/mark&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;适用场景&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;中大功率、大电流输出：服务器电源、电机驱动、车载 OBC 等；&lt;/li&gt;
+&lt;li&gt;对输出纹波和 EMI 要求严格的场合；&lt;/li&gt;
+&lt;li&gt;PFC 前级：TI 建议 &lt;mark&gt;单相 PFC 超过 300 W 应采用 CCM&lt;/mark&gt;（TM/BCM 方案在大功率下电流应力过大）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 同等输出功率下&lt;strong&gt;峰值电流与 RMS 电流最小&lt;/strong&gt;，器件应力低、导通损耗小；&lt;/li&gt;
+&lt;li&gt;✅ 输出纹波小，&lt;strong&gt;开关频率固定&lt;/strong&gt;，EMI 频谱干净、好滤波；&lt;/li&gt;
+&lt;li&gt;❌ 续流二极管在电流未过零时被硬关断，存在&lt;strong&gt;反向恢复损耗&lt;/strong&gt;，需快恢复二极管、肖特基或 GaN；&lt;/li&gt;
+&lt;li&gt;❌ 轻载时开关损耗占比上升，&lt;mark&gt;轻载效率明显下降&lt;/mark&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;dcmdiscontinuous-conduction-mode断续导通模式&#34;&gt;DCM（Discontinuous Conduction Mode，断续导通模式）
+&lt;/h2&gt;&lt;h3 id=&#34;定义-1&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流在每个开关周期内都会降到零&lt;/strong&gt;，并保持一段时间，电流波形断续，故名&amp;quot;断续&amp;quot;。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点-1&#34;&gt;波形特点
+&lt;/h3&gt;&lt;p&gt;一个开关周期分三段（TI 应用笔记 SLVAF38）：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;开关管导通 D1·Ts：电流从 0 线性上升到峰值；&lt;/li&gt;
+&lt;li&gt;开关管关断 D2·Ts：电流线性下降到 0；&lt;/li&gt;
+&lt;li&gt;剩余时间：&lt;strong&gt;开关管与续流管同时关断&lt;/strong&gt;，电感电流保持为 0，SW 节点理想情况下等于 V_in，实际会振荡——这段就是常说的&lt;strong&gt;死区时间&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;负载一变轻，纹波相对负载变大，&lt;mark&gt;负载电流小于 ΔI_L / 2 时自动进入 DCM&lt;/mark&gt;；&lt;/li&gt;
+&lt;li&gt;&lt;mark&gt;DCM 下占空比与负载有关&lt;/mark&gt;，开环时负载调整率差，必须靠闭环重新调整 D。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;适用场景-1&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;轻载、待机、小功率场合；&lt;/li&gt;
+&lt;li&gt;电池供电的便携设备，利用其轻载高效特性。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点-1&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 续流管在电流为零时关断，&lt;strong&gt;无反向恢复损耗&lt;/strong&gt;，可用普通二极管；&lt;/li&gt;
+&lt;li&gt;✅ 便于实现&lt;strong&gt;谷底开关（Valley Switching）&lt;/strong&gt;，降低开关管开通损耗；&lt;/li&gt;
+&lt;li&gt;✅ 轻载效率高；&lt;/li&gt;
+&lt;li&gt;❌ 同等输出功率下&lt;strong&gt;峰值电流与 RMS 电流最高&lt;/strong&gt;（Infineon 指出 DCM 峰值电流高于 CCM 与 CrCM），应力与导通损耗大；&lt;/li&gt;
+&lt;li&gt;❌ 输出纹波大，电流频谱分散。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-dcm-deadtime.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图2 DCM 的三段式波形与死区时间（示意图，图片来源待补充）&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;!-- 图片占位：请将示意图命名为 wave-dcm-deadtime.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
+&lt;h2 id=&#34;bcmboundary-conduction-mode边界导通模式&#34;&gt;BCM（Boundary Conduction Mode，边界导通模式）
+&lt;/h2&gt;&lt;h3 id=&#34;定义-2&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;电感电流恰好降到零的瞬间，立即开通下一个周期&lt;/strong&gt;，始终运行在 CCM 与 DCM 的分界线上，故名&amp;quot;边界&amp;quot;。&lt;/p&gt;
+&lt;p&gt;这个概念别名很多，容易查混：&lt;mark&gt;BCM = CrCM（Critical Conduction Mode，临界导通模式）= TM（Transition Mode，过渡模式）&lt;/mark&gt;，TI 应用笔记 SLUA896 明确三者等价。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点-2&#34;&gt;波形特点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;电流每周期从 0 起步、回到 0 立即重复，&lt;strong&gt;没有死区时间&lt;/strong&gt;（ADI AN-2583：BCM 与 DCM 的区别就在于此）；&lt;/li&gt;
+&lt;li&gt;&lt;mark&gt;BCM 是变频的&lt;/mark&gt;：负载变化时导通时间（通常恒定）不变、关断时间改变，开关频率随之变化；&lt;/li&gt;
+&lt;li&gt;电流降到零时开通，配合&lt;strong&gt;谷底开关&lt;/strong&gt;可实现软开关（TI：BCM 正是实现 valley switching 的基础）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;适用场景-2&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PFC&lt;/strong&gt;：中低功率，单相一般不超过 300 W，交错并联可扩展到 kW 级；&lt;/li&gt;
+&lt;li&gt;反激电源的&lt;strong&gt;准谐振（QR）模式&lt;/strong&gt;；&lt;/li&gt;
+&lt;li&gt;LED 驱动、小功率 DC-DC。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点-2&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 续流管&lt;strong&gt;零电流关断&lt;/strong&gt;，无反向恢复损耗，可选更便宜的二极管（ON Semi AN-8035）；&lt;/li&gt;
+&lt;li&gt;✅ 开关管&lt;strong&gt;零电流 / 谷底开通&lt;/strong&gt;，开关损耗低，适合高频化；&lt;/li&gt;
+&lt;li&gt;✅ PFC 中输入电流自然跟随输入电压，功率因数好；&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;变频&lt;/strong&gt;导致 EMI 滤波器难设计，频率落到 20 kHz 以下可能产生可闻啸叫；&lt;/li&gt;
+&lt;li&gt;❌ 峰值电流仍高于 CCM，大功率下 RMS 应力大；&lt;/li&gt;
+&lt;li&gt;❌ 需要额外的**零电流检测（ZCD）**电路或引脚。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&#34;二调制控制方式pwm--pfm--psm&#34;&gt;二、调制控制方式：PWM / PFM / PSM
+&lt;/h1&gt;&lt;p&gt;这一类概念回答的是另一个问题：&lt;mark&gt;控制器靠什么手段控制能量&lt;/mark&gt;。它们是控制器的设计选择，可以在同一颗芯片里并存、按负载自动切换。&lt;/p&gt;
+&lt;p&gt;三个词的差别一句话概括：&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;PWM 改&amp;quot;脉宽&amp;quot;（频率固定），PFM 改&amp;quot;频率&amp;quot;（脉宽固定），PSM 改&amp;quot;个数&amp;quot;（整包丢脉冲）&lt;/mark&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-modulation-compare.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图3 PWM、PFM、PSM 开关驱动波形对比（示意图，图片来源待补充）&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;!-- 图片占位：请将示意图命名为 wave-modulation-compare.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
+&lt;h2 id=&#34;pwmpulse-width-modulation脉宽调制&#34;&gt;PWM（Pulse Width Modulation，脉宽调制）
+&lt;/h2&gt;&lt;h3 id=&#34;定义-3&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;开关频率固定，通过调节占空比 D 来调节每个周期送出的能量&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点-3&#34;&gt;波形特点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;时序上是&lt;strong&gt;等间隔脉冲，脉宽可变&lt;/strong&gt;；&lt;/li&gt;
+&lt;li&gt;轻载时若强制连续（Force PWM / FCM），电感电流保持 CCM，同步整流下甚至允许电流反向；&lt;/li&gt;
+&lt;li&gt;负载变化时只调整 D，&lt;mark&gt;开关频率始终不变&lt;/mark&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;适用场景-3&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;中大负载、持续供电的主电源；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;对噪声敏感的系统&lt;/strong&gt;：音频、RF、精密模拟采样（ADI：PWM 是噪声性能最稳定、最可预测的架构，还可与外部时钟同步）；&lt;/li&gt;
+&lt;li&gt;需要通过 EMI 认证、希望谐波分布可预测的场合。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点-3&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 频率固定 → &lt;strong&gt;滤波器好设计、EMI 频谱可预测&lt;/strong&gt;，可外部时钟同步；&lt;/li&gt;
+&lt;li&gt;✅ 输出纹波小，瞬态响应可控；&lt;/li&gt;
+&lt;li&gt;✅ 电感电流可保持 CCM，电流应力小；&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;轻载效率低&lt;/strong&gt;：开关损耗与驱动损耗和负载无关，轻载时占比突出，待机功耗高。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;pfmpulse-frequency-modulation脉频调制&#34;&gt;PFM（Pulse Frequency Modulation，脉频调制）
+&lt;/h2&gt;&lt;h3 id=&#34;定义-4&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;固定导通时间（或关断时间），通过改变另一个时间来改变开关频率&lt;/strong&gt;，从而调节单位时间内送出的能量。负载越轻，频率越低。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点-4&#34;&gt;波形特点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;每个脉冲的&lt;strong&gt;宽度基本固定&lt;/strong&gt;，脉冲&lt;strong&gt;间隔随负载拉长&lt;/strong&gt;；&lt;/li&gt;
+&lt;li&gt;&lt;mark&gt;频率随负载连续变化&lt;/mark&gt;：重载频率升高，轻载频率降低；&lt;/li&gt;
+&lt;li&gt;轻载时脉冲发得越来越稀，等效频率不断下降。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;适用场景-4&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;电池供电、便携设备的&lt;strong&gt;轻载 / 待机段&lt;/strong&gt;（ADI：PFM 轻载效率远高于 PWM，是延长续航的常用手段）；&lt;/li&gt;
+&lt;li&gt;负载范围宽、需要全负载范围高效率的场景。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点-4&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 轻载时频率下降，&lt;strong&gt;开关损耗与驱动损耗同步下降&lt;/strong&gt;，轻载效率高；&lt;/li&gt;
+&lt;li&gt;✅ 静态电流小；&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;变频噪声难滤&lt;/strong&gt;，频谱连续；频率落入 20 kHz 以下可闻频段会&lt;strong&gt;啸叫&lt;/strong&gt;（ROHM）；&lt;/li&gt;
+&lt;li&gt;❌ 输出纹波比 PWM 大（ADI 实测可高 25% ~ 100%）；&lt;/li&gt;
+&lt;li&gt;❌ 瞬态响应相对较慢，EMI 认证更麻烦。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;注：ADI 应用笔记中提到，skip（跳脉冲）模式&amp;quot;有时被视为 PFM 的一种形式&amp;quot;，因此 PFM 与 PSM 的边界在各厂商文档中并不严格——读 datasheet 时要结合波形理解，不要只抠缩写。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;psmpulse-skipping-modulation跳脉冲调制&#34;&gt;PSM（Pulse Skipping Modulation，跳脉冲调制）
+&lt;/h2&gt;&lt;h3 id=&#34;定义-5&#34;&gt;定义
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;脉冲本身的参数不变（恒频或恒定导通时间），当输出电压足够高时，直接跳过一个或多个脉冲&lt;/strong&gt;，靠减少单位时间内的开关次数来减少能量输入。&lt;/p&gt;
+&lt;h3 id=&#34;波形特点-5&#34;&gt;波形特点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;正常脉冲之间&lt;strong&gt;整段静默&lt;/strong&gt;，脉冲成组（burst）出现，&lt;mark&gt;表观开关频率下降&lt;/mark&gt;；&lt;/li&gt;
+&lt;li&gt;触发条件因芯片而异，常见的有三种：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;最小导通时间限制&lt;/strong&gt;：负载轻到需要的导通时间小于芯片最小导通时间（如 TI TPS61175 的 60 ns），只能跳脉冲；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;峰值电流阈值&lt;/strong&gt;：电感峰值电流低于阈值（如 TI TPS54302 的 500 mA）即进入跳脉冲；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;反馈端过压比较器&lt;/strong&gt;：输出偏高就丢掉下一个脉冲（ADI 描述的典型实现）；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;跳脉冲期间 SW 节点呈现 &lt;strong&gt;DCM 特征&lt;/strong&gt;，表观频率随负载变轻进一步下降（TPS54302 datasheet）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&#34;https://Carring06.github.io/wave-psm-skip.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;图4 PSM 跳脉冲前后波形对比（示意图，图片来源待补充）&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;!-- 图片占位：请将示意图命名为 wave-psm-skip.png，放入本目录 content/post/CCM-DCM-BCM-PWM-PSM-PFM/ --&gt;
+&lt;h3 id=&#34;适用场景-5&#34;&gt;适用场景
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;轻载、待机、深度休眠场景；&lt;/li&gt;
+&lt;li&gt;能量采集、无线传感器等&lt;strong&gt;间歇性小功率&lt;/strong&gt;负载（IET Power Electronics, 2022）；&lt;/li&gt;
+&lt;li&gt;作为 PWM 芯片的附加轻载模式——多数芯片把 PSM 做成 PWM 的&amp;quot;副模式&amp;quot;，而非独立架构。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优缺点-5&#34;&gt;优缺点
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;✅ 开关次数直接减少，&lt;strong&gt;开关损耗与驱动损耗下降&lt;/strong&gt;，轻载效率高；&lt;/li&gt;
+&lt;li&gt;✅ 实现简单，一个比较器就能做；&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;输出纹波增大&lt;/strong&gt;（TI TPS61175 datasheet 明确指出）；&lt;/li&gt;
+&lt;li&gt;❌ 频谱出现低频分量：&lt;mark&gt;每两个脉冲跳一个，频谱上就会出现 f_s / 2 的谱线&lt;/mark&gt;（ADI），EMI 更难处理；&lt;/li&gt;
+&lt;li&gt;❌ 效率提升有限（ADI：跳脉冲主要把输出维持在区间内，节能效果温和）；&lt;/li&gt;
+&lt;li&gt;❌ 负载突变时响应可能变慢。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;缩写歧义提醒&lt;/strong&gt;：PSM 在不同厂商文档里含义不完全一致——TI、Cadence、Altium 及多数期刊指 &lt;strong&gt;Pulse Skipping Modulation（跳脉冲调制）&lt;/strong&gt;；而 ADI 的 AN-1125 中 PSM 指 &lt;strong&gt;Power-Save Mode（省电模式）&lt;/strong&gt;，机制本质接近（都是轻载时停一段再恢复）。阅读时以波形描述为准。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;三小结对比表&#34;&gt;三、小结对比表
+&lt;/h1&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;术语&lt;/th&gt;
+&lt;th&gt;类别&lt;/th&gt;
+&lt;th&gt;核心机制&lt;/th&gt;
+&lt;th&gt;频率特性&lt;/th&gt;
+&lt;th&gt;关键优缺点&lt;/th&gt;
+&lt;th&gt;典型场景&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;CCM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;导通模式&lt;/td&gt;
+&lt;td&gt;电感电流全程不归零&lt;/td&gt;
+&lt;td&gt;恒频（配 PWM 时）&lt;/td&gt;
+&lt;td&gt;电流应力小、纹波小 / 二极管有反向恢复损耗、轻载效率低&lt;/td&gt;
+&lt;td&gt;中大功率、&amp;gt;300 W 的 PFC&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;DCM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;导通模式&lt;/td&gt;
+&lt;td&gt;电流归零后死区等待&lt;/td&gt;
+&lt;td&gt;与负载有关&lt;/td&gt;
+&lt;td&gt;无反向恢复、轻载高效 / 峰值电流高、输出纹波大&lt;/td&gt;
+&lt;td&gt;轻载、小功率、待机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;BCM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;导通模式&lt;/td&gt;
+&lt;td&gt;电流到零立即开通&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;变频&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;兼具两者优点、可谷底开关 / EMI 难滤、需 ZCD&lt;/td&gt;
+&lt;td&gt;≤300 W 的 PFC、QR 反激、LED&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;PWM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;调制方式&lt;/td&gt;
+&lt;td&gt;恒频，调占空比&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;恒频&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;EMI 可预测、纹波小 / 轻载效率低&lt;/td&gt;
+&lt;td&gt;主电源、噪声敏感系统&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;PFM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;调制方式&lt;/td&gt;
+&lt;td&gt;恒定脉宽，调频率&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;变频&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;轻载效率高 / 噪声难滤、纹波大、可能啸叫&lt;/td&gt;
+&lt;td&gt;便携设备轻载段&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;PSM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;调制方式&lt;/td&gt;
+&lt;td&gt;脉冲参数不变，丢脉冲&lt;/td&gt;
+&lt;td&gt;表观降频&lt;/td&gt;
+&lt;td&gt;开关次数少、实现简单 / 纹波大、出现 f_s/2 谱线&lt;/td&gt;
+&lt;td&gt;待机、能量采集&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;快速区分：&lt;mark&gt;判断电流模式看电感电流波形（有没有归零），判断调制方式看开关信号（脉宽变、频率变、还是丢脉冲）&lt;/mark&gt;。两组概念可以自由组合，典型链路为：&lt;strong&gt;重载 CCM + PWM → 轻载 DCM + PFM / PSM&lt;/strong&gt;。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;待补充图片清单&lt;/strong&gt;（请放入本目录 &lt;code&gt;content/post/CCM-DCM-BCM-PWM-PSM-PFM/&lt;/code&gt;，图片说明均已标注&amp;quot;示意图&amp;quot;）：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;wave-modes-compare.png&lt;/code&gt; — CCM / BCM / DCM 电感电流波形对比&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;wave-dcm-deadtime.png&lt;/code&gt; — DCM 三段式波形与死区时间&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;wave-modulation-compare.png&lt;/code&gt; — PWM / PFM / PSM 开关驱动波形对比&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;wave-psm-skip.png&lt;/code&gt; — 跳脉冲前后波形对比&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;
+</description>
         </item>
         <item>
         <title>华芯微特开发板_反思</title>
