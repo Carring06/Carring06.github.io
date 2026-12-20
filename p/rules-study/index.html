@@ -420,14 +420,14 @@
 		data-flex-grow="212"
 		data-flex-basis="509px"
 	
->  <br>
-  上图是取自B站-赛博门外憨的视频，这里只拿来作为笔记，并未任何其他用途，下文出现的其他图片也只拿来作为笔记，望周知！   <br>
+></p>
+<p>  上图是取自B站-赛博门外憨的视频，这里只拿来作为笔记，并未任何其他用途，下文出现的其他图片也只拿来作为笔记，望周知！   <br>
   处于宏观世界的我们，对于PCB的板层结构，我们或许只会觉得只是用板压结构，也就是单纯的板与板进行叠压，大多数进行PCB绘制学习的人并不会进行深入的了解学习。当然，对于宏观世界的我们，PCB板层之间确实感觉没啥，但对于板子上的信号线来说，板层间是存在着一些奇妙的“器件特性”的。当然，当然，对于一些<strong>低速信号线</strong>，比如LED控制信号，按键控制信号又或是其他普通IO口信号，板层之间的器件特性是体现不出来的，在他们看来，板层之间也并不会有什么额外的“东东”。但是，当板子存在一些<strong>高速信号线</strong>，例如，LVDS，DDR的数据线，USB3.0等，对于他们来说，板与板之间，是存在层间寄生电容的，然后又因为其频率够快，层与层之间的电容容抗就会非常小（<strong>Xc = 1 / 2Πf</strong>），这样信号线就会沿着自身传播方向的正下方进行传输，也就是<mark>回流</mark>。写到这里，我要来<mark>纠正前面的一个错误</mark>，其实不管是<strong>低速信号</strong>还是<strong>高速信号</strong>，层间的寄生电容都是存在的，只是对于<strong>低速信号线</strong>来说，其<strong>频率低</strong>，则对应的<strong>层间电容容抗大</strong>，这也就导致了低速信号线的回流路径只能<strong>老老实实</strong>按着规定的路径走，而不是跟高速信号线那般直接从传播的路径的正下方进行回流。<br>
   也就是说，对于<strong>直流 / 频率低</strong>的信号来说， <strong>信号的流动</strong>是会<mark>从起点流经整条传输路径再回到起点的</mark>；但是对于<strong>频率高</strong>的信号来说， 由容抗公式可知， <strong>f 高， 容抗低</strong>， 而层与层之间又会有寄生电容，也叫做层间电容， 那么信号并不会说流经整个途径再回去远点的， 而是会在途经点正下方回流 （前提是正下方是个<strong>完整参考平面</strong>）。<mark>也就是说，如果有一个完整的参考平面的话，高速信号的回流是紧贴着信号线正下方的！</mark><br>
   这也就引出了<strong>信号完整性</strong>这个说法了。信号完整性一说，也就是让信号线（大多指高速信号）有一个<strong>完整的参考平面</strong>，这样就可以保证高速信号线能有一个完整的最短的回流路径。<br>
   而对于<strong>完整的参考平面</strong>一说，我们大多数是指一个<strong>完整的地平面</strong>作为高速信号线的参考，理想的情况就是高速信号线下方是一整块完整的地平面。但其实，一个<strong>完整的电源平面</strong>也是可以作为参考平面的【<mark>当然，一般来说电源会有多种，所以我们电源平面一般没办法一整块完整，所以我们要尽量将一些共同电源网络的信号放一块，然后再根据不同网络进行铺铜</mark>】。<br>
-  现在来以我的了解解说一下这两种平面的区别。通常来说，我们能使用地平面作为参考面就用<strong>地平面</strong>，<strong>万不得已</strong>才会选择去使用<strong>电源平面作为参考面</strong>。首先，<strong>高速信号线不会</strong>在乎什么<strong>电位大小</strong>，他只在乎往哪里走的<strong>寄生电感的最小</strong>，所以只要信号线下方有个<strong>完整平面</strong>，他都会紧贴其正下方传输的（<mark>其实如果信号层下方没参考平面，上方有也好像是可以的</mark>）。而如果是而如果是<strong>地平面</strong>作为参考平面，那么信号线也算是<strong>直接到达回流目的地</strong>了；而如果是<strong>电源平面</strong>作为参考平面，那么他在电源层回流后，还要要靠<strong>就近去耦电容</strong>跨到 GND，完成闭环。<br>
-<img src="/p/rules-study/%E8%8A%9C%E6%B9%96%E5%9B%9E%E6%B5%81%EF%BC%9F.png"
+  现在来以我的了解解说一下这两种平面的区别。通常来说，我们能使用地平面作为参考面就用<strong>地平面</strong>，<strong>万不得已</strong>才会选择去使用<strong>电源平面作为参考面</strong>。首先，<strong>高速信号线不会</strong>在乎什么<strong>电位大小</strong>，他只在乎往哪里走的<strong>寄生电感的最小</strong>，所以只要信号线下方有个<strong>完整平面</strong>，他都会紧贴其正下方传输的（<mark>其实如果信号层下方没参考平面，上方有也好像是可以的</mark>）。而如果是而如果是<strong>地平面</strong>作为参考平面，那么信号线也算是<strong>直接到达回流目的地</strong>了；而如果是<strong>电源平面</strong>作为参考平面，那么他在电源层回流后，还要要靠<strong>就近去耦电容</strong>跨到 GND，完成闭环。</p>
+<p><img src="/p/rules-study/%E8%8A%9C%E6%B9%96%E5%9B%9E%E6%B5%81%EF%BC%9F.png"
 	width="2559"
 	height="1418"
 	srcset="/p/rules-study/%E8%8A%9C%E6%B9%96%E5%9B%9E%E6%B5%81%EF%BC%9F_hu9381507263441623344.png 480w, /p/rules-study/%E8%8A%9C%E6%B9%96%E5%9B%9E%E6%B5%81%EF%BC%9F_hu11840976048817715625.png 1024w"
@@ -440,9 +440,9 @@
 		data-flex-grow="180"
 		data-flex-basis="433px"
 	
-><br>
-  而且，如果<strong>参考平面不会跨分割</strong>，那么信号线的回流路径并<strong>不会扩散</strong>到<strong>参考平面的其他地方</strong>，而只会紧贴着信号线<strong>正下方</strong>走。也就是说，如果我们能<strong>保证高速信号线之间的间距大于等于其要求时</strong>，信号之间的<strong>串扰就会减小许多</strong>！但如果跨分割了，那可就不好说了&hellip;  <br>
-<img src="/p/rules-study/image-1.png"
+></p>
+<p>  而且，如果<strong>参考平面不会跨分割</strong>，那么信号线的回流路径并<strong>不会扩散</strong>到<strong>参考平面的其他地方</strong>，而只会紧贴着信号线<strong>正下方</strong>走。也就是说，如果我们能<strong>保证高速信号线之间的间距大于等于其要求时</strong>，信号之间的<strong>串扰就会减小许多</strong>！但如果跨分割了，那可就不好说了&hellip;</p>
+<p><img src="/p/rules-study/image-1.png"
 	width="1758"
 	height="857"
 	srcset="/p/rules-study/image-1_hu16407088871283085918.png 480w, /p/rules-study/image-1_hu11781384353946510088.png 1024w"
@@ -455,11 +455,11 @@
 		data-flex-grow="205"
 		data-flex-basis="492px"
 	
->
-  那现在就来谈谈<strong>跨分割</strong>问题。如上图所示，倘若参考平面被一些走线，或者挖槽什么的割开一小段后，就称这个平面被跨分割了。当<strong>回流路径</strong>有<strong>切口</strong>时 （也就是完整参考平面被<strong>跨分割</strong>了）， 这个时候， 原本的回流路径就<strong>无法回流</strong>， 那么信号就会<strong>绕着走</strong>， 这一绕就导致了<strong>回流路径变长，进而导致路径上的寄生电感增加</strong>， 而且导致了<strong>阻抗不连续不匹配</strong>，信号传输干扰增加。 而在这个<strong>切囗两边</strong>也会形成<strong>压降</strong>， 这样也会导致<strong>瞬态电流的产生</strong>， 而这电流一产生， 就会在切口间隙中激发一个<strong>更大的电感</strong>【<mark>所以这也是我们一直强调的，<strong>要保证参考平面的完整性，不要跨分割</strong>！</mark>】 ，这个时候就会有一个电压噪声峰值，我们的信号也就被影响了。<br>
+></p>
+<p>  那现在就来谈谈<strong>跨分割</strong>问题。如上图所示，倘若参考平面被一些走线，或者挖槽什么的割开一小段后，就称这个平面被跨分割了。当<strong>回流路径</strong>有<strong>切口</strong>时 （也就是完整参考平面被<strong>跨分割</strong>了）， 这个时候， 原本的回流路径就<strong>无法回流</strong>， 那么信号就会<strong>绕着走</strong>， 这一绕就导致了<strong>回流路径变长，进而导致路径上的寄生电感增加</strong>， 而且导致了<strong>阻抗不连续不匹配</strong>，信号传输干扰增加。 而在这个<strong>切囗两边</strong>也会形成<strong>压降</strong>， 这样也会导致<strong>瞬态电流的产生</strong>， 而这电流一产生， 就会在切口间隙中激发一个<strong>更大的电感</strong>【<mark>所以这也是我们一直强调的，<strong>要保证参考平面的完整性，不要跨分割</strong>！</mark>】 ，这个时候就会有一个电压噪声峰值，我们的信号也就被影响了。<br>
   也就是说，这个<strong>切口</strong>会呈现<strong>电感特性</strong>。<strong>一方面</strong>，其激发的<strong>磁场</strong>会向旁边的信号线<strong>引入串扰</strong>；<strong>另一方面</strong>，当高速信号线遇到<strong>分割缝</strong>时，<strong>回流不能直接穿过缝隙</strong>，而是必须绕远路，而且因为高速信号的<strong>电流是随时间快速变化</strong>的，由公式<strong>U ＝ L × di/dt</strong>，自然而然，任何一条承载变化电流的导体环路，都会因为<strong>寄生电感</strong>而产生<strong>感应电压</strong>，所以在这个寄生电感两端就会有<strong>压降</strong>，导致了缝隙左右两块<strong>铜皮的电位不同</strong>，就表现为了切口两侧的<strong>压降</strong>。所以，我们一开始假定整个参考平面原本是<strong>等电位</strong>了，但是因为<strong>切口存在</strong>，导致了整个平面<strong>不再是等电位</strong>，就比如拿<strong>地平面</strong>来参考，高速信号的参考电位不再是0了，而是一个有噪声波动的电位，这也就使得高速信号引入了噪声。<mark>而如果是保证了完整参考平面，那么回流紧贴信号线正下方，路径很短，环路极小，整条平面近似等电位</mark>。<br>
-  下图所展示的就是因为参考平面跨分割而导致回流绕路而行的图片，<strong>绿色</strong>的为<strong>信号线</strong>，<strong>红色</strong>的为<strong>回流线</strong>，可以看到多条信号线的<strong>回流一同紧贴切口</strong>，这也就增加了信号线之间的<strong>回流串扰</strong>，这也是跨分割的影响之一。<br>
-<img src="/p/rules-study/%E7%BA%A2%E8%89%B2%E6%98%AF%E8%BF%99%E5%87%A0%E4%B8%AA%E5%AF%BC%E7%BA%BF%E7%9A%84%E5%9B%9E%E6%B5%81~~~.png"
+  下图所展示的就是因为参考平面跨分割而导致回流绕路而行的图片，<strong>绿色</strong>的为<strong>信号线</strong>，<strong>红色</strong>的为<strong>回流线</strong>，可以看到多条信号线的<strong>回流一同紧贴切口</strong>，这也就增加了信号线之间的<strong>回流串扰</strong>，这也是跨分割的影响之一。</p>
+<p><img src="/p/rules-study/%E7%BA%A2%E8%89%B2%E6%98%AF%E8%BF%99%E5%87%A0%E4%B8%AA%E5%AF%BC%E7%BA%BF%E7%9A%84%E5%9B%9E%E6%B5%81~~~.png"
 	width="756"
 	height="756"
 	srcset="/p/rules-study/%E7%BA%A2%E8%89%B2%E6%98%AF%E8%BF%99%E5%87%A0%E4%B8%AA%E5%AF%BC%E7%BA%BF%E7%9A%84%E5%9B%9E%E6%B5%81~~~_hu5434038041437534329.png 480w, /p/rules-study/%E7%BA%A2%E8%89%B2%E6%98%AF%E8%BF%99%E5%87%A0%E4%B8%AA%E5%AF%BC%E7%BA%BF%E7%9A%84%E5%9B%9E%E6%B5%81~~~_hu14845433149848050550.png 1024w"
@@ -472,10 +472,10 @@
 		data-flex-grow="100"
 		data-flex-basis="240px"
 	
->  <br>
-  由跨分割，我们又可以引入<strong>地弹</strong>这一说法了。这里先说明，<strong>地弹</strong>并非由<strong>参考平面跨分割</strong>直接产生；<strong>跨分割</strong>只会<strong>拉长</strong>回流路径、<strong>增大</strong>环路寄生电感，<strong>放大</strong>地弹噪声，并与地弹噪声相互叠加。那地弹是什么呢？又是怎么来的呢？地不是<strong>理想 0V</strong>，<strong>芯片地引脚、封装键合线、过孔、走线</strong>都存在<strong>寄生电感</strong>；大量 IO 同时<strong>翻转</strong>，瞬态变化电流 di/dt 流过电感，<strong>感应出电压尖峰</strong>，使芯片内部本地地相对 PCB 主地短暂抬高，这个地电位 “跳起来” 的现象就是地弹。而跨分割会放大地弹的原因是： <mark>跨分割导致回流路径被迫拉长一回流环路电感L变大同样di/dt下，V=L·di/dt噪声更大，地弹更猛</mark>。<br>
-  减小地弹的方法：①<strong>不要跨分割，不要搞砸回流路径</strong>；②<strong>不要共用回流路径</strong>；③<strong>就近放去耦电容，电容到VCC/GND过孔越短越好</strong>。<br>
-<img src="/p/rules-study/image-2.png"
+></p>
+<p>  由跨分割，我们又可以引入<strong>地弹</strong>这一说法了。这里先说明，<strong>地弹</strong>并非由<strong>参考平面跨分割</strong>直接产生；<strong>跨分割</strong>只会<strong>拉长</strong>回流路径、<strong>增大</strong>环路寄生电感，<strong>放大</strong>地弹噪声，并与地弹噪声相互叠加。那地弹是什么呢？又是怎么来的呢？地不是<strong>理想 0V</strong>，<strong>芯片地引脚、封装键合线、过孔、走线</strong>都存在<strong>寄生电感</strong>；大量 IO 同时<strong>翻转</strong>，瞬态变化电流 di/dt 流过电感，<strong>感应出电压尖峰</strong>，使芯片内部本地地相对 PCB 主地短暂抬高，这个地电位 “跳起来” 的现象就是地弹。而跨分割会放大地弹的原因是： <mark>跨分割导致回流路径被迫拉长一回流环路电感L变大同样di/dt下，V=L·di/dt噪声更大，地弹更猛</mark>。<br>
+  减小地弹的方法：①<strong>不要跨分割，不要搞砸回流路径</strong>；②<strong>不要共用回流路径</strong>；③<strong>就近放去耦电容，电容到VCC/GND过孔越短越好</strong>。</p>
+<p><img src="/p/rules-study/image-2.png"
 	width="1344"
 	height="668"
 	srcset="/p/rules-study/image-2_hu12663962646288760089.png 480w, /p/rules-study/image-2_hu11034506917660110978.png 1024w"
@@ -488,11 +488,11 @@
 		data-flex-grow="201"
 		data-flex-basis="482px"
 	
-><br>
-<video controls src="20261105-0243-45.5456670.mp4" title="欣赏"></video>
+></p>
+<p><video controls src="20261105-0243-45.5456670.mp4" title="欣赏"></video>
 <video controls src="20261105-0246-30.2775212.mp4" title="欣赏"></video></p>
-<p>  这里在贴几张图：
-<img src="/p/rules-study/%E6%9C%80%E7%9F%AD%E5%9B%9E%E6%B5%81%E8%B7%AF%E5%BE%84%E5%8E%9F%E6%9D%A5%E6%98%AF%E8%BF%99%E6%A0%B7%21.png"
+<p>  这里在贴几张图：</p>
+<p><img src="/p/rules-study/%E6%9C%80%E7%9F%AD%E5%9B%9E%E6%B5%81%E8%B7%AF%E5%BE%84%E5%8E%9F%E6%9D%A5%E6%98%AF%E8%BF%99%E6%A0%B7%21.png"
 	width="1590"
 	height="1605"
 	srcset="/p/rules-study/%E6%9C%80%E7%9F%AD%E5%9B%9E%E6%B5%81%E8%B7%AF%E5%BE%84%E5%8E%9F%E6%9D%A5%E6%98%AF%E8%BF%99%E6%A0%B7%21_hu8077473719249122281.png 480w, /p/rules-study/%E6%9C%80%E7%9F%AD%E5%9B%9E%E6%B5%81%E8%B7%AF%E5%BE%84%E5%8E%9F%E6%9D%A5%E6%98%AF%E8%BF%99%E6%A0%B7%21_hu2662998493080027006.png 1024w"
@@ -508,8 +508,8 @@
 ></p>
 <h2 id="割地问题">割地问题
 </h2><p>  那接下来谈谈<strong>割地</strong>问题。<br>
-  <strong>割地</strong>，这一说法其实是很常见的。例如在一块板子上，既有<strong>数字信号</strong>，又有<strong>模拟信号</strong>时，大多数人都会想着要进行<strong>分割地平面</strong>的处理，因为在<strong>认知</strong>里面，割地才能<strong>避免数字信号和模拟信号之间的干扰</strong>，而且，<strong>模拟信号</strong>一般比<strong>数字信号</strong>更容易被<strong>干扰</strong> ，也就是<strong>模拟信号抗干扰能力</strong>其实弱于<strong>数字信号</strong>。所以<strong>割地</strong>，成为了大多数人<strong>提高模拟信号抗干扰性</strong>的常用方法，如下图所示。<br>
-<img src="/p/rules-study/image-3.png"
+  <strong>割地</strong>，这一说法其实是很常见的。例如在一块板子上，既有<strong>数字信号</strong>，又有<strong>模拟信号</strong>时，大多数人都会想着要进行<strong>分割地平面</strong>的处理，因为在<strong>认知</strong>里面，割地才能<strong>避免数字信号和模拟信号之间的干扰</strong>，而且，<strong>模拟信号</strong>一般比<strong>数字信号</strong>更容易被<strong>干扰</strong> ，也就是<strong>模拟信号抗干扰能力</strong>其实弱于<strong>数字信号</strong>。所以<strong>割地</strong>，成为了大多数人<strong>提高模拟信号抗干扰性</strong>的常用方法，如下图所示。</p>
+<p><img src="/p/rules-study/image-3.png"
 	width="1137"
 	height="486"
 	srcset="/p/rules-study/image-3_hu15240961082752813957.png 480w, /p/rules-study/image-3_hu4973477110360628855.png 1024w"
@@ -522,12 +522,12 @@
 		data-flex-grow="233"
 		data-flex-basis="561px"
 	
-><br>
-  在十几年前，<strong>分地</strong>确实不会导致很高的<strong>EMI风险</strong>，但是如今的<strong>电子技术以及线路的信号频率大大提高</strong>，分地的话真有可能造成EMI<strong>辐射增加</strong>，还会导致其他问题。倘若你能保证板子上的信号都是<strong>低速</strong>，那割地造成的<strong>影响或许体现不出来</strong>，但如果是<strong>高速电路</strong>，那么就不是那么建议了。<br>
+></p>
+<p>  在十几年前，<strong>分地</strong>确实不会导致很高的<strong>EMI风险</strong>，但是如今的<strong>电子技术以及线路的信号频率大大提高</strong>，分地的话真有可能造成EMI<strong>辐射增加</strong>，还会导致其他问题。倘若你能保证板子上的信号都是<strong>低速</strong>，那割地造成的<strong>影响或许体现不出来</strong>，但如果是<strong>高速电路</strong>，那么就不是那么建议了。<br>
   而且对于一些<strong>技术大佬</strong>来说，无论是低速还是高速，他们都是不会<strong>轻易割地</strong>的。他们所采取的<strong>操作</strong>，是将两种不同信号的电路在布局时，<strong>分别放在板子对侧</strong>，也就是分为<strong>模拟区</strong>和<strong>数字区</strong>，尽量让<strong>两方远离</strong>开来【<mark>两个电路之间保持足够的间距，根据经验，就不需要分开地线</mark>】。然后走线的时候，<strong>数字信号线不要经过模拟区</strong>，要绕开走。<mark>也就是说并不是说一定要将<strong>数字地模拟地</strong>分开的，你应该有自己的主见</mark>。<br>
   其实割地操作还是有待斟酌的，如果真的需要割地，那么最好是在模拟和数字相互通信的地方进行连接。  <br>
-  其实不止<strong>数字地</strong>和<strong>模拟地</strong>，其实还有开关电源的<strong>功率地</strong>。在我的可调电源2.0中，我就将<strong>数字地</strong>和<strong>功率地</strong>分开了，效果确实不错，也很好隔离了开关噪声，但是对于<strong>别人</strong>来说，他们认为<strong>并不需要也不建议为</strong>开关电源进行割地处理。这一部分属于<strong>经验论</strong>，<strong>不分对错</strong>，但是我们最好要有自己的主见。<br>
-<img src="/p/rules-study/%E5%89%B2%E5%9C%B0%EF%BC%9F.png"
+  其实不止<strong>数字地</strong>和<strong>模拟地</strong>，其实还有开关电源的<strong>功率地</strong>。在我的可调电源2.0中，我就将<strong>数字地</strong>和<strong>功率地</strong>分开了，效果确实不错，也很好隔离了开关噪声，但是对于<strong>别人</strong>来说，他们认为<strong>并不需要也不建议为</strong>开关电源进行割地处理。这一部分属于<strong>经验论</strong>，<strong>不分对错</strong>，但是我们最好要有自己的主见。</p>
+<p><img src="/p/rules-study/%E5%89%B2%E5%9C%B0%EF%BC%9F.png"
 	width="1793"
 	height="1008"
 	srcset="/p/rules-study/%E5%89%B2%E5%9C%B0%EF%BC%9F_hu5081290978130000222.png 480w, /p/rules-study/%E5%89%B2%E5%9C%B0%EF%BC%9F_hu12175613791728209028.png 1024w"
@@ -543,8 +543,8 @@
 ></p>
 <h2 id="电源走线">电源走线
 </h2><p>  接下来，来说一说电源走线那些事。<br>
-  通常来讲，电源走线都是要宽于信号线，按经验说法，一般都是能粗就粗，能铺铜就铺铜的。如果走线太细，而电流太大，就会有如下图展示的问题。  <br>
-<img src="/p/rules-study/image-4.png"
+  通常来讲，电源走线都是要宽于信号线，按经验说法，一般都是能粗就粗，能铺铜就铺铜的。如果走线太细，而电流太大，就会有如下图展示的问题。</p>
+<p><img src="/p/rules-study/image-4.png"
 	width="1740"
 	height="528"
 	srcset="/p/rules-study/image-4_hu9871175203539302154.png 480w, /p/rules-study/image-4_hu12141751956959956339.png 1024w"
@@ -557,9 +557,9 @@
 		data-flex-grow="329"
 		data-flex-basis="790px"
 	
-><br>
-  下图是走线宽度的建议值。
-<img src="/p/rules-study/%E5%BB%BA%E8%AE%AE%E5%AE%BD%E5%BA%A6.png"
+></p>
+<p>  下图是走线宽度的建议值。</p>
+<p><img src="/p/rules-study/%E5%BB%BA%E8%AE%AE%E5%AE%BD%E5%BA%A6.png"
 	width="2468"
 	height="1254"
 	srcset="/p/rules-study/%E5%BB%BA%E8%AE%AE%E5%AE%BD%E5%BA%A6_hu11931776596618830843.png 480w, /p/rules-study/%E5%BB%BA%E8%AE%AE%E5%AE%BD%E5%BA%A6_hu305620030408177322.png 1024w"
@@ -572,9 +572,9 @@
 		data-flex-grow="196"
 		data-flex-basis="472px"
 	
-><br>
-  而且一般来说，内层的电源走线应该更粗一些，因为内层铜厚我们通常来说是选择0.5oz的。【铜厚指的是铜线的厚度】<br>
-<img src="/p/rules-study/image-5.png"
+></p>
+<p>  而且一般来说，内层的电源走线应该更粗一些，因为内层铜厚我们通常来说是选择0.5oz的。【铜厚指的是铜线的厚度】</p>
+<p><img src="/p/rules-study/image-5.png"
 	width="569"
 	height="123"
 	srcset="/p/rules-study/image-5_hu6248215871217899698.png 480w, /p/rules-study/image-5_hu9191845718178016136.png 1024w"
@@ -601,9 +601,9 @@
 		data-flex-grow="337"
 		data-flex-basis="810px"
 	
->
-  而且，当电源需要换层传输时，也是需要考虑过孔的载流能力的，一般会选择多放几个过孔提高载流能力。<br>
-<img src="/p/rules-study/%E8%BF%87%E5%AD%94%E8%BF%87%E7%94%B5%E6%B5%81.png"
+></p>
+<p>  而且，当电源需要换层传输时，也是需要考虑过孔的载流能力的，一般会选择多放几个过孔提高载流能力。</p>
+<p><img src="/p/rules-study/%E8%BF%87%E5%AD%94%E8%BF%87%E7%94%B5%E6%B5%81.png"
 	width="1481"
 	height="666"
 	srcset="/p/rules-study/%E8%BF%87%E5%AD%94%E8%BF%87%E7%94%B5%E6%B5%81_hu6334466244167489389.png 480w, /p/rules-study/%E8%BF%87%E5%AD%94%E8%BF%87%E7%94%B5%E6%B5%81_hu2865064701452354558.png 1024w"
@@ -618,8 +618,8 @@
 	
 ></p>
 <h2 id="图">图
-</h2><p>  接下来展示一些会话截图，我就不对其进行反复搬运了。<br>
-<img src="/p/rules-study/%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F%E6%88%91%E6%9C%89%E6%A8%A1%E6%8B%9F%E6%95%B0%E5%AD%97%E5%85%83%E4%BB%B6.png"
+</h2><p>  接下来展示一些会话截图，我就不对其进行反复搬运了。</p>
+<p><img src="/p/rules-study/%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F%E6%88%91%E6%9C%89%E6%A8%A1%E6%8B%9F%E6%95%B0%E5%AD%97%E5%85%83%E4%BB%B6.png"
 	width="2355"
 	height="855"
 	srcset="/p/rules-study/%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F%E6%88%91%E6%9C%89%E6%A8%A1%E6%8B%9F%E6%95%B0%E5%AD%97%E5%85%83%E4%BB%B6_hu4646171781742825444.png 480w, /p/rules-study/%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F%E6%88%91%E6%9C%89%E6%A8%A1%E6%8B%9F%E6%95%B0%E5%AD%97%E5%85%83%E4%BB%B6_hu6494984384158934226.png 1024w"

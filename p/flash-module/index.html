@@ -458,8 +458,8 @@
   模糊上来讲，单片机的内存可以分为 FLASH 区和 SRAM 区。FLASH 存储的数据掉电不丢失，我们通过编译器编译烧录进单片机的程序代码、常量都会存放在 FLASH；普通变量、运行临时参数存放在 SRAM 区，SRAM 通电期间可持续保存数据，一旦断电，数据会全部丢失。在全局变量前添加<code>const</code>关键字，该常量会存放至 FLASH，实现掉电数据不丢失。
 举个例子：全局定义<code>uint8_t A = 7;</code>，变量 A 的内存空间分配在 SRAM 区，链接器把初始值<code>7</code>放到 FLASH 的<code>.data</code>段，记录该数值的 FLASH 源地址；同时记录变量<code>A</code>的 SRAM 目标地址；单片机上电启动时，启动代码会自动把 FLASH 里的数值 7 拷贝到 SRAM 中 A 对应的地址。
 而全局定义<code>const uint8_t A = 7;</code>，变量对应的存储空间和数值 7 全部存放在 FLASH 只读段，不占用 SRAM，程序运行时直接读取 FLASH 数据，无需上电拷贝加载。  <br>
-  而在<a class="link" href="/p/full-code/#hal%e5%ba%93%e4%b8%8e%e6%a0%87%e5%87%86%e5%ba%93%e7%9a%84%e5%af%b9%e6%af%94" >HAL库与标准库的对比</a>提过，HAL库的代码比较冗杂,这就导致了使用HAL库进行编写的程序，FLASH的使用率就会比较高些。例如，在我进行Debug期间，FLASH的使用率高达95%以上，也就是64KB的FLASH内存已经使用了61KB左右了，如果在使用下去，内存就会发生溢出，可能会导致一些奇奇怪怪的BUG。而且，我们已经将最后1KB字节拿来存储数据了，实际可用内存已经不足2KB.所以我去对代码进行了优化删减，把一些不必要的代码删去，也把OLED模块的一些没用到的数据删去了(因为z这些数据加了const)。整改后FLASH的使用减少至55KB。但是，我又去对比一下标准库的使用情况，发现其仅使用了不到35KB.但是我的代码已经在做到了最简，我实在想不出哪些可以剔除。后面问了一下AI，发现是<strong>CMake开启了浮点数，导致了链接器把完整的软件浮点 printf 库（_printf_float）塞进 FLASH，用于支持 sprintf(&quot;%.2f&quot;, &hellip;) 这类浮点格式化输出。这个库本身就占 ~10KB（实测6KB）</strong>。所以，我将浮点数打印关了，但是浮点数打印又是当前工程需求的，所以，需要另辟蹊径！<br>
-<img src="/p/flash-module/image.png"
+  而在<a class="link" href="/p/full-code/#hal%e5%ba%93%e4%b8%8e%e6%a0%87%e5%87%86%e5%ba%93%e7%9a%84%e5%af%b9%e6%af%94" >HAL库与标准库的对比</a>提过，HAL库的代码比较冗杂,这就导致了使用HAL库进行编写的程序，FLASH的使用率就会比较高些。例如，在我进行Debug期间，FLASH的使用率高达95%以上，也就是64KB的FLASH内存已经使用了61KB左右了，如果在使用下去，内存就会发生溢出，可能会导致一些奇奇怪怪的BUG。而且，我们已经将最后1KB字节拿来存储数据了，实际可用内存已经不足2KB.所以我去对代码进行了优化删减，把一些不必要的代码删去，也把OLED模块的一些没用到的数据删去了(因为z这些数据加了const)。整改后FLASH的使用减少至55KB。但是，我又去对比一下标准库的使用情况，发现其仅使用了不到35KB.但是我的代码已经在做到了最简，我实在想不出哪些可以剔除。后面问了一下AI，发现是<strong>CMake开启了浮点数，导致了链接器把完整的软件浮点 printf 库（_printf_float）塞进 FLASH，用于支持 sprintf(&quot;%.2f&quot;, &hellip;) 这类浮点格式化输出。这个库本身就占 ~10KB（实测6KB）</strong>。所以，我将浮点数打印关了，但是浮点数打印又是当前工程需求的，所以，需要另辟蹊径！</p>
+<p><img src="/p/flash-module/image.png"
 	width="1977"
 	height="462"
 	srcset="/p/flash-module/image_hu9793557609342077978.png 480w, /p/flash-module/image_hu9259151382253610089.png 1024w"
@@ -472,8 +472,8 @@
 		data-flex-grow="427"
 		data-flex-basis="1027px"
 	
-><br>
-  最后，结合当前浮点数打印需求以及FLASH内存需要规划，我使用AI进行了浮点数打印函数的实现！使用这个函数，也能实现浮点数打印，还能节省FLASH内存！</p>
+></p>
+<p>  最后，结合当前浮点数打印需求以及FLASH内存需要规划，我使用AI进行了浮点数打印函数的实现！使用这个函数，也能实现浮点数打印，还能节省FLASH内存！</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">  1
@@ -806,14 +806,14 @@
 		data-flex-grow="293"
 		data-flex-basis="704px"
 	
-><br>
-<code>.text</code>：程序代码、函数指令、const 常量 / 字符串（对应 Keil 的 Code + RO-data），<strong>全部存 Flash</strong>。<br>
+></p>
+<p><code>.text</code>：程序代码、函数指令、const 常量 / 字符串（对应 Keil 的 Code + RO-data），<strong>全部存 Flash</strong>。<br>
 <code>.data</code>：带初始值的全局变量（对应 Keil RW-data），<strong>初始值存 Flash</strong>，上电启动代码拷贝到 SRAM。<br>
 <code>.bss</code>：未初始化 / 零初始化全局变量、堆、栈，<strong>只占用 SRAM，不占 Flash</strong>。<br>
 <mark>Flash 占用 = .text + .data</mark><br>
 5408+12=5420 字节≈5.29 KB</p>
-<p><strong>不懂可以多问问AI</strong>
-<img src="/p/flash-module/image-3.png"
+<p><strong>不懂可以多问问AI</strong></p>
+<p><img src="/p/flash-module/image-3.png"
 	width="1578"
 	height="1996"
 	srcset="/p/flash-module/image-3_hu13758940551899583997.png 480w, /p/flash-module/image-3_hu15161957028944230226.png 1024w"

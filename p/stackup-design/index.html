@@ -445,8 +445,8 @@
   介于现在的<strong>AI</strong>实在是方便，这里我就对这两个概念进行简单说明，大家如果实在是<strong>不理解</strong>，可以自行使用<strong>AI进行查明</strong>。 <br>
   所谓的<strong>芯板</strong>（Core），就是在<strong>硬板基材</strong>（大多数PCB的芯板基材是<strong>FR4</strong>）的两面进行过<strong>覆铜</strong>的一种基础板材【已经<strong>完全固化</strong>】;所谓的<strong>半固化片</strong>(PP)，就是一种可以将<strong>芯板和铜箔</strong>进行粘黏的<strong>胶片</strong>，他是高温下就会融化的，PP（半固化片）一般也是** FR4 体系的树脂**【<strong>预固化</strong>，加热加压才会融化再固化】。<br>
   上段所说的，“大多数PCB的芯板基材是<strong>FR4</strong>”中的大多数，就是说明还有<strong>其他基材选择</strong>的，而基材的<strong>选择</strong>，是和我们的板子<strong>性能特性指标紧密</strong>相关的。就拿我看过的一个<strong>大佬的视频</strong>说一下，他说，当板子上的信号属于那种<strong>信号频率大于6Gbps</strong>的<strong>高速信号</strong>时，他是<strong>不会</strong>使用<strong>FR4作为基材</strong>的，因为<strong>FR4的短板</strong>就是当<strong>信号频率越高</strong>时，<strong>介质损耗</strong>就会<strong>越大</strong>，那么<strong>信号的质量就会大大被削弱</strong>，如果我们还坚持使用FR4作基材，那么就会对<strong>信号完整性</strong>造成严重影响，所以这个时候，就需要选用其他<strong>低损耗基材</strong>来作为板子基材。<br>
-  科普一下两个概念，如下图：
-<img src="/p/stackup-design/image.png"
+  科普一下两个概念，如下图：</p>
+<p><img src="/p/stackup-design/image.png"
 	width="1278"
 	height="510"
 	srcset="/p/stackup-design/image_hu14432205832945021956.png 480w, /p/stackup-design/image_hu6397555657232560175.png 1024w"
@@ -477,8 +477,8 @@
 <p>  上图所示的就是一块六层板的层压结构，<br>
 <strong>独立铜箔  + PP（半固化片） + Core（芯板） + PP（半固化片） + Core（芯板） + PP（半固化片） + 独立铜箔</strong><br>
   两层独立铜箔作为顶层和底层，而两个芯板的各自两个覆铜面作为四个内层，加起来就为六层结构，<br>
-  之所以上面要给大家介绍<strong>层压结构</strong>，是因为<strong>层压结构</strong>对于板子<strong>性能</strong>也是有<strong>很大影响</strong>的，所以我们在<strong>设计板子</strong>的时候（这里特指<strong>多层板</strong>），不仅要<strong>考虑好各个层</strong>的作用（GND还是PWR还是信号层），也是要考虑要采用哪种<strong>层压方式</strong>，因为<strong>阻抗的计算</strong>，也是和叠层<strong>密切相关</strong>的。 <br>
-<img src="/p/stackup-design/%E5%B1%82%E5%8E%8B%E7%BB%93%E6%9E%84%E4%B9%9F%E5%92%8C%E7%89%A9%E7%90%86%E5%B1%82%E5%8E%8B%E6%9C%89%E5%85%B3%E5%93%9F.png"
+  之所以上面要给大家介绍<strong>层压结构</strong>，是因为<strong>层压结构</strong>对于板子<strong>性能</strong>也是有<strong>很大影响</strong>的，所以我们在<strong>设计板子</strong>的时候（这里特指<strong>多层板</strong>），不仅要<strong>考虑好各个层</strong>的作用（GND还是PWR还是信号层），也是要考虑要采用哪种<strong>层压方式</strong>，因为<strong>阻抗的计算</strong>，也是和叠层<strong>密切相关</strong>的。</p>
+<p><img src="/p/stackup-design/%E5%B1%82%E5%8E%8B%E7%BB%93%E6%9E%84%E4%B9%9F%E5%92%8C%E7%89%A9%E7%90%86%E5%B1%82%E5%8E%8B%E6%9C%89%E5%85%B3%E5%93%9F.png"
 	width="2238"
 	height="1416"
 	srcset="/p/stackup-design/%E5%B1%82%E5%8E%8B%E7%BB%93%E6%9E%84%E4%B9%9F%E5%92%8C%E7%89%A9%E7%90%86%E5%B1%82%E5%8E%8B%E6%9C%89%E5%85%B3%E5%93%9F_hu3880953997119970250.png 480w, /p/stackup-design/%E5%B1%82%E5%8E%8B%E7%BB%93%E6%9E%84%E4%B9%9F%E5%92%8C%E7%89%A9%E7%90%86%E5%B1%82%E5%8E%8B%E6%9C%89%E5%85%B3%E5%93%9F_hu14334105350606770502.png 1024w"
@@ -491,9 +491,9 @@
 		data-flex-grow="158"
 		data-flex-basis="379px"
 	
->
-  如上图所示，层与层之间的<strong>间距什么</strong>的，各个板厂都会有自己的<strong>工艺选项</strong>，这个也是应该重点关注的。而且还有<strong>假八层</strong>，如下图所示，这些都是根据需求来设计选择的，等到后面进企业后，也是要对这些要概念的。<br>
-<img src="/p/stackup-design/%E5%81%878%E5%B1%82.png"
+></p>
+<p>  如上图所示，层与层之间的<strong>间距什么</strong>的，各个板厂都会有自己的<strong>工艺选项</strong>，这个也是应该重点关注的。而且还有<strong>假八层</strong>，如下图所示，这些都是根据需求来设计选择的，等到后面进企业后，也是要对这些要概念的。</p>
+<p><img src="/p/stackup-design/%E5%81%878%E5%B1%82.png"
 	width="1814"
 	height="1259"
 	srcset="/p/stackup-design/%E5%81%878%E5%B1%82_hu4287058666626958278.png 480w, /p/stackup-design/%E5%81%878%E5%B1%82_hu3915637675334441720.png 1024w"
@@ -510,8 +510,8 @@
 <h2 id="阻抗与传输线">阻抗与传输线
 </h2><p>  介绍完层压结构，现在再来介绍一下<strong>阻抗与传输线</strong>。因为<strong>阻抗</strong>涉及到的内容比较多，所以，我先介绍一下<strong>传输线</strong>。</p>
 <h3 id="传输线">传输线
-</h3><p>  从<strong>物理结构</strong>上来说，<strong>传输线</strong>是由<strong>两条有一定长度的导线</strong>组成，一条是<strong>信号传播路径</strong>，另一条是<strong>信号返回路径</strong>。简单来说，<strong>传输线</strong>就是能够传输<strong>信号的连接线</strong>。比如<strong>电源线、视频线、USB连接线、PCB板上的走线等</strong>等，都可以称之为传输线。PCB 里两种最主流的<strong>平面传输线</strong>分别为，<strong>微带线</strong>和<strong>带状线</strong>。详细解释如下图。 <br>
-<img src="/p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF.png"
+</h3><p>  从<strong>物理结构</strong>上来说，<strong>传输线</strong>是由<strong>两条有一定长度的导线</strong>组成，一条是<strong>信号传播路径</strong>，另一条是<strong>信号返回路径</strong>。简单来说，<strong>传输线</strong>就是能够传输<strong>信号的连接线</strong>。比如<strong>电源线、视频线、USB连接线、PCB板上的走线等</strong>等，都可以称之为传输线。PCB 里两种最主流的<strong>平面传输线</strong>分别为，<strong>微带线</strong>和<strong>带状线</strong>。详细解释如下图。</p>
+<p><img src="/p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF.png"
 	width="1431"
 	height="1109"
 	srcset="/p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF_hu9212673404899129427.png 480w, /p/stackup-design/%E5%BE%AE%E5%B8%A6%E7%BA%BF%E4%B8%8E%E5%B8%A6%E7%8A%B6%E7%BA%BF_hu14668907364776454487.png 1024w"
@@ -524,11 +524,11 @@
 		data-flex-grow="129"
 		data-flex-basis="309px"
 	
->    <br>
-  从<mark>物理结构</mark>上看，一条具备<strong>信号路径</strong>与对应的<strong>回流参考路径</strong>的<strong>走线</strong>，本身就属于<strong>传输线</strong>。这个定义描述的是它固有的<strong>结构属性</strong>，不随信号频率、走线长短发生改变。从<mark>工程建模</mark>的角度来看，我们可以灵活选择分析模型。即使走线在结构上是传输线，如果走线长度远小于信号的有效波长（一般以<strong>有效波长的1/6</strong>作为参考门槛），就将该信号线视为<strong>非传输线</strong>，信号的传播延迟、反射效应微弱到可以忽略不计，这时就可以简化为集总参数电路来分析；当走线长度超过这个参考阈值之后，就将该信号线视为<strong>传输线</strong>，分布效应、信号反射不可忽视，就必须采用分布式传输线模型进行分析与设计。<br>
+></p>
+<p>  从<mark>物理结构</mark>上看，一条具备<strong>信号路径</strong>与对应的<strong>回流参考路径</strong>的<strong>走线</strong>，本身就属于<strong>传输线</strong>。这个定义描述的是它固有的<strong>结构属性</strong>，不随信号频率、走线长短发生改变。从<mark>工程建模</mark>的角度来看，我们可以灵活选择分析模型。即使走线在结构上是传输线，如果走线长度远小于信号的有效波长（一般以<strong>有效波长的1/6</strong>作为参考门槛），就将该信号线视为<strong>非传输线</strong>，信号的传播延迟、反射效应微弱到可以忽略不计，这时就可以简化为集总参数电路来分析；当走线长度超过这个参考阈值之后，就将该信号线视为<strong>传输线</strong>，分布效应、信号反射不可忽视，就必须采用分布式传输线模型进行分析与设计。<br>
   传输线上传输的信号是<strong>低频信号</strong>，假设是 <strong>1KHz</strong>，信号的<strong>波长</strong>就是 <strong>300 公里</strong> (假设信号速度为光速)，即使传输线长度有 <strong>1 米</strong>，相对于信号<strong>波长仍然很短</strong>，可以当作<strong>普通导线</strong>，<strong>传输线效应</strong>可以<strong>忽略</strong>。
-但是对于<strong>高速信号</strong>，假设频率 <strong>300MHz</strong>，波长缩短到 <strong>1 米</strong>；当<strong>走线长度</strong>和<strong>波长</strong>可比（走线长度通常超过 λ/20），线上<strong>不同位置电压电流</strong>不再相同，出现<strong>波动、反射</strong>，这时<strong>不能</strong>忽略传输线效应，属于长线，需要<strong>阻抗匹配</strong>。 <br>
-<img src="/p/stackup-design/image-2.png"
+但是对于<strong>高速信号</strong>，假设频率 <strong>300MHz</strong>，波长缩短到 <strong>1 米</strong>；当<strong>走线长度</strong>和<strong>波长</strong>可比（走线长度通常超过 λ/20），线上<strong>不同位置电压电流</strong>不再相同，出现<strong>波动、反射</strong>，这时<strong>不能</strong>忽略传输线效应，属于长线，需要<strong>阻抗匹配</strong>。</p>
+<p><img src="/p/stackup-design/image-2.png"
 	width="1332"
 	height="510"
 	srcset="/p/stackup-design/image-2_hu5343471177061328385.png 480w, /p/stackup-design/image-2_hu9915907281509064132.png 1024w"
@@ -557,8 +557,8 @@
 		data-flex-grow="232"
 		data-flex-basis="557px"
 	
->
-   <strong>阻抗</strong>是<strong>交流下</strong>电压与电流的<strong>比值</strong>，<strong>特征阻抗</strong>是均匀传输线特有的一类阻抗，它不是直流电阻，属于长线传输中的概念。信号在传输线中传输的过程中，在信号到达的一个点，传输线和参考平面之间会形成<strong>电场</strong>，由于<strong>电场的存在</strong>，会产生一个<strong>瞬间的小电流</strong>，这个<strong>瞬态电流</strong>随<strong>信号向前传播</strong>。同时<strong>信号</strong>也存在<strong>一定的电压</strong>，传输线上该点<strong>电压与瞬态电流</strong>的<strong>比值</strong>，就是我们提到的传输线的<strong>特征阻抗</strong>。这里要注意，特征阻抗是对于<strong>高频交流信号</strong>而言的，它只是等效比值，不是真实耗能电阻；对于直流信号，传输线只有一个直流电阻，这个值可能会远小于传输线的特征阻抗。<mark>信号在传输的过程中，如果传输路径上的<strong>特征阻抗发生变化</strong>，信号就会在<strong>阻抗不连续</strong>的结点产生<strong>反射</strong></mark>。这也就引入了<strong>控制阻抗匹配</strong>这一说法。<br>
+></p>
+<p>   <strong>阻抗</strong>是<strong>交流下</strong>电压与电流的<strong>比值</strong>，<strong>特征阻抗</strong>是均匀传输线特有的一类阻抗，它不是直流电阻，属于长线传输中的概念。信号在传输线中传输的过程中，在信号到达的一个点，传输线和参考平面之间会形成<strong>电场</strong>，由于<strong>电场的存在</strong>，会产生一个<strong>瞬间的小电流</strong>，这个<strong>瞬态电流</strong>随<strong>信号向前传播</strong>。同时<strong>信号</strong>也存在<strong>一定的电压</strong>，传输线上该点<strong>电压与瞬态电流</strong>的<strong>比值</strong>，就是我们提到的传输线的<strong>特征阻抗</strong>。这里要注意，特征阻抗是对于<strong>高频交流信号</strong>而言的，它只是等效比值，不是真实耗能电阻；对于直流信号，传输线只有一个直流电阻，这个值可能会远小于传输线的特征阻抗。<mark>信号在传输的过程中，如果传输路径上的<strong>特征阻抗发生变化</strong>，信号就会在<strong>阻抗不连续</strong>的结点产生<strong>反射</strong></mark>。这也就引入了<strong>控制阻抗匹配</strong>这一说法。<br>
   这里我给一个<strong>模糊不准确</strong>的概念，大家可以作为参考——<mark>电感抗是因为线路上的寄生电感产生了和信号传输方向相反的微小电流对高速信号进行了阻碍</mark>~</p>
 <h4 id="控制阻抗的目的">控制阻抗的目的
 </h4><p><img src="/p/stackup-design/%E9%98%BB%E6%8A%97%E4%B8%8D%E5%8C%B9%E9%85%8D%E4%BC%9A%E9%80%A0%E5%8F%8D%E5%B0%84.png"
@@ -590,8 +590,8 @@
 	
 ></p>
 <h4 id="阻抗的影响因素">阻抗的影响因素
-</h4><p>   <mark><strong>阻抗的影响因素如下图</strong></mark>。<br>
-<img src="/p/stackup-design/image-4.png"
+</h4><p>   <mark><strong>阻抗的影响因素如下图</strong></mark>。</p>
+<p><img src="/p/stackup-design/image-4.png"
 	width="1535"
 	height="776"
 	srcset="/p/stackup-design/image-4_hu8104602334772329506.png 480w, /p/stackup-design/image-4_hu14677206492340431598.png 1024w"
@@ -770,8 +770,8 @@
 	
 ></p>
 <h3 id="原则与注意事项">原则与注意事项
-</h3><p>  这里直接粘图了哈哈，记得看哟~ <br>
-<img src="/p/stackup-design/%E6%80%BB%E7%BB%93.png"
+</h3><p>  这里直接粘图了哈哈，记得看哟~</p>
+<p><img src="/p/stackup-design/%E6%80%BB%E7%BB%93.png"
 	width="2393"
 	height="1116"
 	srcset="/p/stackup-design/%E6%80%BB%E7%BB%93_hu14058326358406262960.png 480w, /p/stackup-design/%E6%80%BB%E7%BB%93_hu18137267681465154709.png 1024w"
@@ -828,8 +828,8 @@
 	
 ></p>
 <h2 id="四层板叠层推荐">四层板叠层推荐
-</h2><p>  因为<strong>4层板</strong>层叠结构组合并不是那么多种，所以这里就张贴几张图供大家看看，<strong>8层板、10层板</strong>大概也是一笔带过，而我会对<strong>6层板</strong>再进行详细撰写，因为本人觉得掌握了<strong>6层的思维</strong>，后续的<strong>更高层</strong>我们也能得心应手的！<br>
-<img src="/p/stackup-design/4%E5%B1%82%E6%9D%BF%E5%8F%A0%E5%B1%82%E6%8E%A8%E8%8D%90.png"
+</h2><p>  因为<strong>4层板</strong>层叠结构组合并不是那么多种，所以这里就张贴几张图供大家看看，<strong>8层板、10层板</strong>大概也是一笔带过，而我会对<strong>6层板</strong>再进行详细撰写，因为本人觉得掌握了<strong>6层的思维</strong>，后续的<strong>更高层</strong>我们也能得心应手的！</p>
+<p><img src="/p/stackup-design/4%E5%B1%82%E6%9D%BF%E5%8F%A0%E5%B1%82%E6%8E%A8%E8%8D%90.png"
 	width="2415"
 	height="1073"
 	srcset="/p/stackup-design/4%E5%B1%82%E6%9D%BF%E5%8F%A0%E5%B1%82%E6%8E%A8%E8%8D%90_hu12860956626852137549.png 480w, /p/stackup-design/4%E5%B1%82%E6%9D%BF%E5%8F%A0%E5%B1%82%E6%8E%A8%E8%8D%90_hu1836767217955440914.png 1024w"
@@ -854,8 +854,8 @@
 		data-flex-grow="307"
 		data-flex-basis="737px"
 	
-><br>
-  对于<strong>四层板</strong>的层叠结构，一般都是<strong>顶层底层</strong>走<strong>信号</strong>，中间两层一层为<strong>GND平面</strong>，另一个为<strong>电源层</strong>，如果<strong>顶层</strong>的<strong>信号线</strong>比较<strong>重要</strong>，那么<strong>GND层</strong>就紧贴<strong>顶层</strong>；反之同理。</p>
+></p>
+<p>  对于<strong>四层板</strong>的层叠结构，一般都是<strong>顶层底层</strong>走<strong>信号</strong>，中间两层一层为<strong>GND平面</strong>，另一个为<strong>电源层</strong>，如果<strong>顶层</strong>的<strong>信号线</strong>比较<strong>重要</strong>，那么<strong>GND层</strong>就紧贴<strong>顶层</strong>；反之同理。</p>
 <h2 id="六层板叠层推荐">六层板叠层推荐
 </h2><p><img src="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%841---%E5%9C%A8%E6%92%B0%E5%86%99%E7%AC%94%E8%AE%B0%E6%97%B6%E8%AE%B0%E5%BE%97%E5%88%86%E6%9E%90%E8%BF%99%E4%B8%AA%E7%BB%93%E6%9E%84%E7%9A%84%E4%BC%98%E7%BC%BA%E7%82%B9.png"
 	width="1878"
@@ -870,10 +870,10 @@
 		data-flex-grow="213"
 		data-flex-basis="513px"
 	
->
-  上图<strong>六层板</strong>结构，我们可以看到的是，<strong>顶层/底层</strong>和<strong>GND平面/PWR平面</strong>紧贴在一起，这样<strong>顶层/底层的信号</strong>就会有较为<strong>完整的参考平面</strong>，所以可以在<strong>顶层/底层</strong>布一些<strong>重要的信号线</strong>，而又因为<strong>GND平面的参考效果比PWR好</strong>，所以<strong>顶层</strong>布重要信号线<strong>优于</strong>底层。<strong>不足的是</strong>，该结构的<strong>PWR层和GND层</strong>离得有点<strong>远</strong>，这样会导致PWR层和GND层之间的<strong>寄生电容变小</strong>，<strong>平板电容容值</strong>会变<strong>小</strong>（<strong>具体原因自行查明</strong>），而这个电容的<strong>作用</strong>是：<mark><strong>以快速给高速器件提供瞬态电流，降低电源阻抗（PDN 电源完整性），抑制电源噪声</strong></mark>。当这个平板电容<strong>容值小</strong>时，<strong>降低电源阻抗的效果就会变差</strong>。<br>
-  而且，该结构的两个<strong>内层信号层</strong>挨在一起，这样会<strong>加剧信号</strong>之间的<strong>串扰</strong>，所以如果要在这两层走信号线时，应该采取<strong>正交走线</strong>！<br>
-<img src="/p/stackup-design/%E6%AD%A3%E4%BA%A4%E8%B5%B0%E7%BA%BF%E7%9A%84%E5%90%AB%E4%B9%89.png"
+></p>
+<p>  上图<strong>六层板</strong>结构，我们可以看到的是，<strong>顶层/底层</strong>和<strong>GND平面/PWR平面</strong>紧贴在一起，这样<strong>顶层/底层的信号</strong>就会有较为<strong>完整的参考平面</strong>，所以可以在<strong>顶层/底层</strong>布一些<strong>重要的信号线</strong>，而又因为<strong>GND平面的参考效果比PWR好</strong>，所以<strong>顶层</strong>布重要信号线<strong>优于</strong>底层。<strong>不足的是</strong>，该结构的<strong>PWR层和GND层</strong>离得有点<strong>远</strong>，这样会导致PWR层和GND层之间的<strong>寄生电容变小</strong>，<strong>平板电容容值</strong>会变<strong>小</strong>（<strong>具体原因自行查明</strong>），而这个电容的<strong>作用</strong>是：<mark><strong>以快速给高速器件提供瞬态电流，降低电源阻抗（PDN 电源完整性），抑制电源噪声</strong></mark>。当这个平板电容<strong>容值小</strong>时，<strong>降低电源阻抗的效果就会变差</strong>。<br>
+  而且，该结构的两个<strong>内层信号层</strong>挨在一起，这样会<strong>加剧信号</strong>之间的<strong>串扰</strong>，所以如果要在这两层走信号线时，应该采取<strong>正交走线</strong>！</p>
+<p><img src="/p/stackup-design/%E6%AD%A3%E4%BA%A4%E8%B5%B0%E7%BA%BF%E7%9A%84%E5%90%AB%E4%B9%89.png"
 	width="1452"
 	height="860"
 	srcset="/p/stackup-design/%E6%AD%A3%E4%BA%A4%E8%B5%B0%E7%BA%BF%E7%9A%84%E5%90%AB%E4%B9%89_hu5164021786479522824.png 480w, /p/stackup-design/%E6%AD%A3%E4%BA%A4%E8%B5%B0%E7%BA%BF%E7%9A%84%E5%90%AB%E4%B9%89_hu15823466783417595296.png 1024w"
@@ -914,11 +914,11 @@
 		data-flex-grow="162"
 		data-flex-basis="389px"
 	
->
-  上图的结构，一眼就看出来<strong>信号层</strong>之间<strong>紧贴</strong>在一起，所以必须采取<strong>正交走线</strong>【<mark>针对于存在高速信号的情景，若只有低速信号则好像不会引起太大串扰</mark>】，否则信号之间<strong>场与场的串扰</strong>会<strong>加剧</strong>。<br>
+></p>
+<p>  上图的结构，一眼就看出来<strong>信号层</strong>之间<strong>紧贴</strong>在一起，所以必须采取<strong>正交走线</strong>【<mark>针对于存在高速信号的情景，若只有低速信号则好像不会引起太大串扰</mark>】，否则信号之间<strong>场与场的串扰</strong>会<strong>加剧</strong>。<br>
   上图结构的<strong>PWR和GND层</strong>紧贴在一起，这一点不错！一般如果<strong>电源网络分配</strong>是<strong>重点</strong>的话，就应该让<strong>PWR层和GND</strong>层<strong>紧贴</strong>。<br>
-  可以看到，这个结构的<strong>内层信号层</strong>有<strong>参考平面</strong>，而<strong>外层</strong>两个信号层却<strong>没有</strong>，而且GND<strong>平面</strong>层与PWR<strong>平面</strong>层并未发挥对信号层构成<strong>电磁屏蔽保护</strong>的作用。采用这个结构时，尽量让<strong>高速信号</strong>走<strong>内层</strong>，<strong>低速</strong>走<strong>外层</strong>。
-<img src="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%843.png"
+  可以看到，这个结构的<strong>内层信号层</strong>有<strong>参考平面</strong>，而<strong>外层</strong>两个信号层却<strong>没有</strong>，而且GND<strong>平面</strong>层与PWR<strong>平面</strong>层并未发挥对信号层构成<strong>电磁屏蔽保护</strong>的作用。采用这个结构时，尽量让<strong>高速信号</strong>走<strong>内层</strong>，<strong>低速</strong>走<strong>外层</strong>。</p>
+<p><img src="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%843.png"
 	width="1818"
 	height="1146"
 	srcset="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%843_hu5197218782099616774.png 480w, /p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%843_hu12917717244653842262.png 1024w"
@@ -931,11 +931,11 @@
 		data-flex-grow="158"
 		data-flex-basis="380px"
 	
->
-  而现在所展示的这个结构，对<strong>信号层</strong>就非常<strong>友好</strong>。每个<strong>信号层</strong>都会有一个<strong>参考平面</strong>（而且都有<strong>GND平面</strong>做参考） ，而且<strong>电源平面层</strong>与<strong>地平面层</strong>也挨在一起，<strong>紧密耦合</strong>，<strong>信号层之间</strong>相互<strong>隔离****不容易</strong>发生<strong>串扰</strong>，<strong>内层的信号层</strong>，受到<strong>两层地平面层</strong>和<strong>一层电源平面层</strong>的<strong>屏蔽保护</strong>。<br>
+></p>
+<p>  而现在所展示的这个结构，对<strong>信号层</strong>就非常<strong>友好</strong>。每个<strong>信号层</strong>都会有一个<strong>参考平面</strong>（而且都有<strong>GND平面</strong>做参考） ，而且<strong>电源平面层</strong>与<strong>地平面层</strong>也挨在一起，<strong>紧密耦合</strong>，<strong>信号层之间</strong>相互<strong>隔离****不容易</strong>发生<strong>串扰</strong>，<strong>内层的信号层</strong>，受到<strong>两层地平面层</strong>和<strong>一层电源平面层</strong>的<strong>屏蔽保护</strong>。<br>
   <strong>唯一的缺点</strong>是<strong>外层信号没有受到电层屏蔽保护，可用于布线的信号层也少了一层</strong>。<br>
-  <strong>尽管如此</strong>，这个方案对信号线的<strong>保护最好</strong>，在<strong>信号完整性和EMC方面的性能</strong>也是<strong>最好</strong>。
-<img src="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%844.png"
+  <strong>尽管如此</strong>，这个方案对信号线的<strong>保护最好</strong>，在<strong>信号完整性和EMC方面的性能</strong>也是<strong>最好</strong>。</p>
+<p><img src="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%844.png"
 	width="1962"
 	height="1029"
 	srcset="/p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%844_hu1018787103496650347.png 480w, /p/stackup-design/%E5%85%AD%E5%B1%82%E5%8F%A0%E5%B1%82%E7%BB%93%E6%9E%844_hu8263730241776370495.png 1024w"
@@ -948,10 +948,10 @@
 		data-flex-grow="190"
 		data-flex-basis="457px"
 	
->
-  上图结构仅是将结构3的<strong>PWR层</strong>与<strong>层5GND层</strong>进行了<strong>互换</strong>，这样使得<strong>内层信号层</strong>得到的<strong>更好的保护</strong>，所以<strong>高速信号****重点</strong>走在<strong>内层信号层</strong>。<br>
-  <strong>缺点</strong>是<strong>底层信号层</strong>状态<strong>更差</strong>了，因为他在<strong>最外层</strong>，缺少了<strong>大面积地平面</strong>的<strong>屏蔽</strong>，而且与之相邻的是<strong>电源平面</strong>，信号<strong>回流路径阻抗</strong>要<strong>差于</strong>直接与<strong>地平面耦合</strong>的情况。<br>
-<img src="/p/stackup-design/image-12.png"
+></p>
+<p>  上图结构仅是将结构3的<strong>PWR层</strong>与<strong>层5GND层</strong>进行了<strong>互换</strong>，这样使得<strong>内层信号层</strong>得到的<strong>更好的保护</strong>，所以<strong>高速信号****重点</strong>走在<strong>内层信号层</strong>。<br>
+  <strong>缺点</strong>是<strong>底层信号层</strong>状态<strong>更差</strong>了，因为他在<strong>最外层</strong>，缺少了<strong>大面积地平面</strong>的<strong>屏蔽</strong>，而且与之相邻的是<strong>电源平面</strong>，信号<strong>回流路径阻抗</strong>要<strong>差于</strong>直接与<strong>地平面耦合</strong>的情况。</p>
+<p><img src="/p/stackup-design/image-12.png"
 	width="1581"
 	height="1695"
 	srcset="/p/stackup-design/image-12_hu15029008869151087156.png 480w, /p/stackup-design/image-12_hu9200829607090348156.png 1024w"
@@ -1040,8 +1040,8 @@
 <h2 id="其他">其他
 </h2><h3 id="高速信号换层">高速信号换层
 </h3><p>  <mark><strong>借助“接地过孔”桥接平面，正向与返回路径之间的环路面积得以受限，场扩散被降至最低！！！</strong></mark><br>
-  <mark><strong>如果要将高速信号换层，那么就得在信号过孔旁放一个接地过孔。</strong></mark>
-<img src="/p/stackup-design/%E5%80%9F%E5%8A%A9%E2%80%9C%E6%8E%A5%E5%9C%B0%E8%BF%87%E5%AD%94%E2%80%9D%E6%A1%A5%E6%8E%A5%E5%B9%B3%E9%9D%A2%EF%BC%8C%E6%AD%A3%E5%90%91%E4%B8%8E%E8%BF%94%E5%9B%9E%E8%B7%AF%E5%BE%84%E4%B9%8B%E9%97%B4%E7%9A%84%E7%8E%AF%E8%B7%AF%E9%9D%A2%E7%A7%AF%E5%BE%97%E4%BB%A5%E5%8F%97%E9%99%90%EF%BC%8C%E5%9C%BA%E6%89%A9%E6%95%A3%E8%A2%AB%E9%99%8D%E8%87%B3%E6%9C%80%E4%BD%8E%EF%BC%81%EF%BC%81%EF%BC%81.png"
+  <mark><strong>如果要将高速信号换层，那么就得在信号过孔旁放一个接地过孔。</strong></mark></p>
+<p><img src="/p/stackup-design/%E5%80%9F%E5%8A%A9%E2%80%9C%E6%8E%A5%E5%9C%B0%E8%BF%87%E5%AD%94%E2%80%9D%E6%A1%A5%E6%8E%A5%E5%B9%B3%E9%9D%A2%EF%BC%8C%E6%AD%A3%E5%90%91%E4%B8%8E%E8%BF%94%E5%9B%9E%E8%B7%AF%E5%BE%84%E4%B9%8B%E9%97%B4%E7%9A%84%E7%8E%AF%E8%B7%AF%E9%9D%A2%E7%A7%AF%E5%BE%97%E4%BB%A5%E5%8F%97%E9%99%90%EF%BC%8C%E5%9C%BA%E6%89%A9%E6%95%A3%E8%A2%AB%E9%99%8D%E8%87%B3%E6%9C%80%E4%BD%8E%EF%BC%81%EF%BC%81%EF%BC%81.png"
 	width="1761"
 	height="1011"
 	srcset="/p/stackup-design/%E5%80%9F%E5%8A%A9%E2%80%9C%E6%8E%A5%E5%9C%B0%E8%BF%87%E5%AD%94%E2%80%9D%E6%A1%A5%E6%8E%A5%E5%B9%B3%E9%9D%A2%EF%BC%8C%E6%AD%A3%E5%90%91%E4%B8%8E%E8%BF%94%E5%9B%9E%E8%B7%AF%E5%BE%84%E4%B9%8B%E9%97%B4%E7%9A%84%E7%8E%AF%E8%B7%AF%E9%9D%A2%E7%A7%AF%E5%BE%97%E4%BB%A5%E5%8F%97%E9%99%90%EF%BC%8C%E5%9C%BA%E6%89%A9%E6%95%A3%E8%A2%AB%E9%99%8D%E8%87%B3%E6%9C%80%E4%BD%8E%EF%BC%81%EF%BC%81%EF%BC%81_hu4414506905804129742.png 480w, /p/stackup-design/%E5%80%9F%E5%8A%A9%E2%80%9C%E6%8E%A5%E5%9C%B0%E8%BF%87%E5%AD%94%E2%80%9D%E6%A1%A5%E6%8E%A5%E5%B9%B3%E9%9D%A2%EF%BC%8C%E6%AD%A3%E5%90%91%E4%B8%8E%E8%BF%94%E5%9B%9E%E8%B7%AF%E5%BE%84%E4%B9%8B%E9%97%B4%E7%9A%84%E7%8E%AF%E8%B7%AF%E9%9D%A2%E7%A7%AF%E5%BE%97%E4%BB%A5%E5%8F%97%E9%99%90%EF%BC%8C%E5%9C%BA%E6%89%A9%E6%95%A3%E8%A2%AB%E9%99%8D%E8%87%B3%E6%9C%80%E4%BD%8E%EF%BC%81%EF%BC%81%EF%BC%81_hu6119904305524750198.png 1024w"
@@ -1056,8 +1056,8 @@
 	
 ></p>
 <h3 id="跨分割造成的问题">跨分割造成的问题
-</h3><p>  <mark><strong>跨分割时会造成阻抗变大，信号反射，对外EMI辐射增大</strong></mark>。<br>
-<img src="/p/stackup-design/%E8%B7%A8%E5%88%86%E5%89%B2%E9%80%A0%E6%88%90%E7%9A%84%E9%97%AE%E9%A2%98.png"
+</h3><p>  <mark><strong>跨分割时会造成阻抗变大，信号反射，对外EMI辐射增大</strong></mark>。</p>
+<p><img src="/p/stackup-design/%E8%B7%A8%E5%88%86%E5%89%B2%E9%80%A0%E6%88%90%E7%9A%84%E9%97%AE%E9%A2%98.png"
 	width="1260"
 	height="842"
 	srcset="/p/stackup-design/%E8%B7%A8%E5%88%86%E5%89%B2%E9%80%A0%E6%88%90%E7%9A%84%E9%97%AE%E9%A2%98_hu3866303597520549473.png 480w, /p/stackup-design/%E8%B7%A8%E5%88%86%E5%89%B2%E9%80%A0%E6%88%90%E7%9A%84%E9%97%AE%E9%A2%98_hu4652846846080242131.png 1024w"

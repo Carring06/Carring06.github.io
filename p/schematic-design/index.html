@@ -499,8 +499,8 @@
 </h2><h3 id="xl6019升压">XL6019升压
 </h3><p><a class="link" href="https://item.szlcsc.com/datasheet/XL6019E1/74131.html"  target="_blank" rel="noopener"
     >-&gt;XL6019数据手册&lt;-</a></p>
-<p>  详细的芯片信息，大家可以去看数据手册，我这里仅说明一下他的原理图设计。<br>
-<img src="/p/schematic-design/image-5.png"
+<p>  详细的芯片信息，大家可以去看数据手册，我这里仅说明一下他的原理图设计。</p>
+<p><img src="/p/schematic-design/image-5.png"
 	width="1397"
 	height="861"
 	srcset="/p/schematic-design/image-5_hu2163986555183315187.png 480w, /p/schematic-design/image-5_hu4278241888752983971.png 1024w"
@@ -515,8 +515,8 @@
 	
 ></p>
 <p>  我们在画原理图的时候，都是要打开数据手册进行查找相关的电路连接部分，如上图所示。大家直接照着画其实就OK的。<br>
-  由原理图我们知道，Vout=1.25*(1+R2/R1)，即输出电压的大小和R2,R1的电阻值紧密相关。所以，要实现可调升压，仅需要将R1,R2其中一端换成滑动电阻器就行。根据公式，R2作为分子，R2越大，Vout就越大，所以，应该选择在R2端加滑动变阻器。建议在滑动电阻器那端再串上一个1K/2K的保护电阻，保证当滑动电阻器为0时，该路上有阻值，可以达到限流效果。如下图我画的原理图，可以参考一下。<br>
-<img src="/p/schematic-design/image-6.png"
+  由原理图我们知道，Vout=1.25*(1+R2/R1)，即输出电压的大小和R2,R1的电阻值紧密相关。所以，要实现可调升压，仅需要将R1,R2其中一端换成滑动电阻器就行。根据公式，R2作为分子，R2越大，Vout就越大，所以，应该选择在R2端加滑动变阻器。建议在滑动电阻器那端再串上一个1K/2K的保护电阻，保证当滑动电阻器为0时，该路上有阻值，可以达到限流效果。如下图我画的原理图，可以参考一下。</p>
+<p><img src="/p/schematic-design/image-6.png"
 	width="835"
 	height="738"
 	srcset="/p/schematic-design/image-6_hu4898619066130901440.png 480w, /p/schematic-design/image-6_hu4272487302459868771.png 1024w"
@@ -533,8 +533,8 @@
 <h3 id="lm2596降压">LM2596降压
 </h3><p><a class="link" href="https://item.szlcsc.com/datasheet/LM2596S-ADJ%28UMW%29/324083.html"  target="_blank" rel="noopener"
     >-&gt;LM2596数据手册&lt;-</a>  <br>
-  其实，如果想要降低开销，那我们也可以使用XL6019来降压，这样就不用花多一分钱去买另一款芯片了，当然，这边一份交给大家完成。因为两种芯片我目前都还有库存。<br>
-<img src="/p/schematic-design/image-7.png"
+  其实，如果想要降低开销，那我们也可以使用XL6019来降压，这样就不用花多一分钱去买另一款芯片了，当然，这边一份交给大家完成。因为两种芯片我目前都还有库存。</p>
+<p><img src="/p/schematic-design/image-7.png"
 	width="1275"
 	height="470"
 	srcset="/p/schematic-design/image-7_hu15537014333232116634.png 480w, /p/schematic-design/image-7_hu13804846796222916840.png 1024w"
@@ -561,10 +561,10 @@
 		data-flex-grow="127"
 		data-flex-basis="306px"
 	
->
-  原理图也照着数据手册画其实就可以了。其实看原理图，我们会发现他和BUCK电路很像，因为其实他就是BUCK电路，只是电子开关MOS管集成在芯片内部而已。<br>
-  有了原理图其实还不够，我们应该知道输出电压的计算公式，数据手册肯定是有给的。上图已经有公式了。可调降压的原理也和可调升压同理。下图是我画的原理图，大家可作参考。<br>
-<img src="/p/schematic-design/image-9.png"
+></p>
+<p>  原理图也照着数据手册画其实就可以了。其实看原理图，我们会发现他和BUCK电路很像，因为其实他就是BUCK电路，只是电子开关MOS管集成在芯片内部而已。<br>
+  有了原理图其实还不够，我们应该知道输出电压的计算公式，数据手册肯定是有给的。上图已经有公式了。可调降压的原理也和可调升压同理。下图是我画的原理图，大家可作参考。</p>
+<p><img src="/p/schematic-design/image-9.png"
 	width="924"
 	height="680"
 	srcset="/p/schematic-design/image-9_hu4256342987161308106.png 480w, /p/schematic-design/image-9_hu6650042107996288414.png 1024w"
@@ -577,8 +577,8 @@
 		data-flex-grow="135"
 		data-flex-basis="326px"
 	
-><br>
-  其实我感觉，上图这个原理图的滑动变阻器接的不是那么好，我感觉XL6019那个原理图的接法比较好。因为上图这么接的话，滑动变阻器的阻值会同时影响反馈引脚上端阻值以及下端阻值，所以图中的计算公式其实就不太正确了，应该是VCC_DOWN_OUT = 1.23 * [1 + R滑/(1K + 20K-R滑）]。但是实际测试下来，LM2596可调降压功能也确实没问题。如果按公式计算的话，理论值是可以到25V，但因为是降压芯片，输出电压最大值肯定小于输入电压，所以我的降压变化确实是在1.23到12V左右。</p>
+></p>
+<p>  其实我感觉，上图这个原理图的滑动变阻器接的不是那么好，我感觉XL6019那个原理图的接法比较好。因为上图这么接的话，滑动变阻器的阻值会同时影响反馈引脚上端阻值以及下端阻值，所以图中的计算公式其实就不太正确了，应该是VCC_DOWN_OUT = 1.23 * [1 + R滑/(1K + 20K-R滑）]。但是实际测试下来，LM2596可调降压功能也确实没问题。如果按公式计算的话，理论值是可以到25V，但因为是降压芯片，输出电压最大值肯定小于输入电压，所以我的降压变化确实是在1.23到12V左右。</p>
 <h3 id="ldo降压至33v">LDO降压至3.3V
 </h3><p>  详细请看<a class="link" href="https://carring06.github.io/p/summary1/#%E7%94%B5%E6%B1%A0%E4%BE%9B%E7%94%B5%E9%83%A8%E5%88%86"  target="_blank" rel="noopener"
     >-&gt;AMS1117-3.3&lt;-</a></p>
@@ -596,9 +596,9 @@
 		data-flex-grow="138"
 		data-flex-basis="333px"
 	
-><br>
-  该原理图中，MBRD1045二极管发挥了一个我意想不到的作用，就是防止外部电压电流倒灌。其实这个问题造成的原因是我的12V合路设计的不好。<br>
-<img src="/p/schematic-design/image-11.png"
+></p>
+<p>  该原理图中，MBRD1045二极管发挥了一个我意想不到的作用，就是防止外部电压电流倒灌。其实这个问题造成的原因是我的12V合路设计的不好。</p>
+<p><img src="/p/schematic-design/image-11.png"
 	width="1944"
 	height="700"
 	srcset="/p/schematic-design/image-11_hu16080898981012732896.png 480w, /p/schematic-design/image-11_hu4649290983749098742.png 1024w"
@@ -611,9 +611,9 @@
 		data-flex-grow="277"
 		data-flex-basis="666px"
 	
-> <br>
-  虽然说，我有意识到，需要加二极管防止倒灌，但是实际绘制时，我并没有对此进行处理。才导致了，在我只接入DC+12V时，在MBRD1045二极管的负极处也检测到了12V。还好MBRD1045二极管的反向耐压值为45V，如果倒灌电压大于45V，那么在使用过程中，该二极管就会被反向击穿（如果只是电击穿，那断电后该二极管还可以恢复正常严重的话会造成二次击穿，也就是热击穿，这是不可逆的）。<br>
-<img src="/p/schematic-design/image-12.png"
+></p>
+<p>  虽然说，我有意识到，需要加二极管防止倒灌，但是实际绘制时，我并没有对此进行处理。才导致了，在我只接入DC+12V时，在MBRD1045二极管的负极处也检测到了12V。还好MBRD1045二极管的反向耐压值为45V，如果倒灌电压大于45V，那么在使用过程中，该二极管就会被反向击穿（如果只是电击穿，那断电后该二极管还可以恢复正常严重的话会造成二次击穿，也就是热击穿，这是不可逆的）。</p>
+<p><img src="/p/schematic-design/image-12.png"
 	width="1046"
 	height="119"
 	srcset="/p/schematic-design/image-12_hu16079519829260665213.png 480w, /p/schematic-design/image-12_hu12481937732415881535.png 1024w"
