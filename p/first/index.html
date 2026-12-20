@@ -10,7 +10,7 @@
 <meta property='og:description' content="车度空间Carring 开启我之行 两个常用的hugo指令 （1）hugo server -D：预览含草稿的站点（日常开发首选）； （2）hugo new content post/你">
 <meta property='og:url' content='https://Carring06.github.io/p/first/'>
 <meta property='og:site_name' content='车度空间'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-07-13T18:09:17&#43;08:00'/><meta property='article:modified_time' content='2026-10-02T00:00:00&#43;00:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-07-13T18:09:17&#43;08:00'/><meta property='article:modified_time' content='2026-12-20T00:00:00&#43;00:00'/>
 <meta name="twitter:title" content="First">
 <meta name="twitter:description" content="车度空间Carring 开启我之行 两个常用的hugo指令 （1）hugo server -D：预览含草稿的站点（日常开发首选）； （2）hugo new content post/你">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -339,6 +339,7 @@
       </ol>
     </li>
     <li><a href="#改动记录手机端视频修复--关于页2026-10-02">改动记录：手机端视频修复 + 关于页（2026-10-02）</a></li>
+    <li><a href="#图片插入注意事项点击放大失效的根因与写法2026-12-20">图片插入注意事项：点击放大失效的根因与写法（2026-12-20）</a></li>
   </ol>
 </nav>
         </div>
@@ -394,12 +395,12 @@
 
 
             <time class="article-time--modified">
-                最后更新于 2026-10-02
+                最后更新于 2026-12-20
             </time>
         </div>
         
         <div>
-            <span class="article-time--words">📝 1337 字</span>
+            <span class="article-time--words">📝 2085 字</span>
         </div>
         
         <div>
@@ -595,6 +596,128 @@
 </li>
 <li><input disabled="" type="checkbox"> git push 部署后手机实测播放</li>
 </ul>
+<h2 id="图片插入注意事项点击放大失效的根因与写法2026-12-20">图片插入注意事项：点击放大失效的根因与写法（2026-12-20）
+</h2><p><strong>问题现象：</strong> 部分图片能点击放大（PhotoSwipe），部分不能；能放大的下方还带图注。</p>
+<p><strong>根因：</strong> Stack 主题的 <code>assets/ts/gallery.ts</code> 只处理<strong>段落里除图片外没有任何文字</strong>的 <code>&lt;p&gt;</code>——图片一旦和文字被 Markdown 合进同一段，JS 直接跳过，不包 <code>&lt;figure&gt;</code>、不绑点击事件。而 Markdown 中<strong>图片行和文字行之间没有空行时，会被合并进同一个段落</strong>。</p>
+<p><strong>黄金规则：图片单独成段——图片行的上一行和下一行都必须是空行。</strong></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gh"># 正确：图片前后各有一个空行 ✅
+</span></span></span><span class="line"><span class="cl"><span class="gh"></span>这段文字说明完了。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">![<span class="nt">6层板组成</span>](<span class="na">image-1.png</span>)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">下一段文字继续。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gh"># 错误：图片被文字吞进同一段，无法放大 ❌
+</span></span></span><span class="line"><span class="cl"><span class="gh"></span>这段文字说明完了。
+</span></span><span class="line"><span class="cl">![<span class="nt">6层板组成</span>](<span class="na">image-1.png</span>)
+</span></span><span class="line"><span class="cl">下一段文字继续。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>多图排版速查：</strong></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gh"># 两图并排（组内不加空行，整组前后要有空行）
+</span></span></span><span class="line"><span class="cl"><span class="gh"></span>文字说明。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">![<span class="nt">图1</span>](<span class="na">a.png</span>)
+</span></span><span class="line"><span class="cl">![<span class="nt">图2</span>](<span class="na">b.png</span>)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">文字继续。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gh"># 两图上下堆叠（每张图之间加空行）
+</span></span></span><span class="line"><span class="cl"><span class="gh"></span>文字说明。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">![<span class="nt">图1</span>](<span class="na">a.png</span>)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">![<span class="nt">图2</span>](<span class="na">b.png</span>)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">文字继续。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>检查清单：</strong></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>注意事项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>图片前后各留一个空行</strong></td>
+<td>最关键，99% 的问题都是这个</td>
+</tr>
+<tr>
+<td>2</td>
+<td>想<strong>并排</strong></td>
+<td>图片行之间<strong>不加</strong>空行，整组前后仍要有空行</td>
+</tr>
+<tr>
+<td>3</td>
+<td>想<strong>堆叠</strong></td>
+<td>图片行<strong>之间加</strong>空行，每图独立成段</td>
+</tr>
+<tr>
+<td>4</td>
+<td>alt 文字（<code>[]</code> 里的）照常写</td>
+<td>变成图注，不影响放大；空 alt 也没关系</td>
+</tr>
+<tr>
+<td>5</td>
+<td>图片行同一行不写任何其他文字</td>
+<td>标点、<code>&amp;emsp;</code>、链接都不行，孤立的 <code>!</code> 等符号也算文字</td>
+</tr>
+<tr>
+<td>6</td>
+<td>写完本地 <code>hugo server -D</code> 预览</td>
+<td><strong>点一下图片</strong>，能弹出放大即写对了</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>历史修复（2026-12-20，commit <code>232e8dd</code>）：</strong> 全站 22 篇、103 张因缺空行而无法放大的图片已补空行修复；另修复 <code>可调电源模块_序言</code> 中 <code>!![</code> 多余感叹号笔误 1 处。修复后全站 323 张图片全部可点击放大。</p>
 
 </section>
 
@@ -624,7 +747,7 @@
 
 
         <span>
-            最后更新于 2026-10-02
+            最后更新于 2026-12-20
         </span>
     </section></footer>
 
